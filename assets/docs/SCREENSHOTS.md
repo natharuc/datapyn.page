@@ -4,7 +4,7 @@ Guia de screenshots para documentação e site do DataPyn Tauri.
 
 ## Capturas atuais do site
 
-As páginas usam capturas reais da interface Tauri, feitas em **23/12/2026** com o **frontend 1.1.2**, em português e em inglês. Os bancos foram criados só para isso, com dados inventados: uma loja com 2.486.310 pedidos no SQL Server e as campanhas de marketing no PostgreSQL.
+As páginas usam capturas reais da interface Tauri, feitas em **23/12/2026** com o **frontend 1.2.0**, em português e em inglês. Os bancos foram criados só para isso, com dados inventados: uma loja com 2.486.310 pedidos no SQL Server e as campanhas de marketing no PostgreSQL.
 
 Os arquivos ficam em `assets/app/` e seguem o padrão `nome-idioma.webp`. O sufixo `-m` é o recorte para telas de até 760 px.
 
@@ -21,7 +21,7 @@ Os arquivos ficam em `assets/app/` e seguem o padrão `nome-idioma.webp`. O sufi
 | `connection-*`, `ssh-*` | Janelas de conexão e de túnel SSH | Documentação |
 | `autocomplete-*`, `parameters-*` | Editor SQL e parâmetros | Documentação |
 | `to-table-*`, `script-*` | Exportar para tabela e gerar script SQL | Documentação |
-| `share.png` | Imagem de compartilhamento do site, montada com um quadro do filme | Links em redes e mensagens |
+| `share.png` | Imagem de compartilhamento do site, montada com a captura de um `SELECT` e do resultado dele | Links em redes e mensagens |
 
 Ao trocar uma imagem, atualize também `width`, `height` e o texto alternativo no HTML.
 

@@ -15,7 +15,7 @@
   <meta property="og:image" content="https://datapyn.com/assets/app/share.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="DataPyn with a SQL block and, below it, a Python block that uses its result">
+  <meta property="og:image:alt" content="DataPyn with a SQL query and, below it, the table with the 931,607 rows it returned">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/datapyn_logo.svg" type="image/svg+xml">
   <link rel="alternate icon" href="assets/datapyn-logo.ico">
@@ -23,10 +23,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&family=Ubuntu+Mono:wght@400;700&display=swap">
-  <link rel="stylesheet" href="css/site.css?v=2">
+  <link rel="stylesheet" href="css/site.css?v=3">
   <script src="js/releases.js?v=2" defer></script>
   <script src="js/site.js?v=2" defer></script>
-  <script src="js/home.js?v=2" defer></script>
+  <script src="js/home.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip" href="#main"><span lang="pt-BR">Ir para o conteúdo</span><span lang="en">Skip to content</span></a>
@@ -97,17 +97,17 @@
           <div class="film-screen">
             <picture lang="pt-BR">
               <source media="(max-width: 760px)" srcset="assets/app/film-pt-m.webp">
-              <img src="assets/app/film-pt.webp" width="2640" height="1892" loading="lazy" alt="Tela do DataPyn: um bloco SQL chamado vendas busca os pedidos desde julho, um bloco Python agrupa vendas por dia e canal, e o gráfico de área aparece no painel de resultados.">
+              <img src="assets/app/film-pt.webp" width="2880" height="2064" loading="lazy" alt="Tela do DataPyn: um bloco SQL chamado vendas busca os pedidos desde julho, um bloco Python agrupa vendas por dia e canal, e o gráfico de área aparece no painel de resultados.">
             </picture>
             <picture lang="en">
               <source media="(max-width: 760px)" srcset="assets/app/film-en-m.webp">
-              <img src="assets/app/film-en.webp" width="2640" height="1892" loading="lazy" alt="DataPyn window: a SQL block named sales fetches the orders since July, a Python block groups sales by day and channel, and the area chart shows up in the results panel.">
+              <img src="assets/app/film-en.webp" width="2880" height="2064" loading="lazy" alt="DataPyn window: a SQL block named sales fetches the orders since July, a Python block groups sales by day and channel, and the area chart shows up in the results panel.">
             </picture>
             <video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
           </div>
           <figcaption>
-            <span lang="pt-BR">Gravação do DataPyn 1.1.2 com dados fictícios: 931.607 linhas lidas de um SQL Server. As esperas foram encurtadas.</span>
-            <span lang="en">Recording of DataPyn 1.1.2 with made-up data: 931,607 rows read from SQL Server. Waits were shortened.</span>
+            <span lang="pt-BR">Gravação do DataPyn 1.2.0 com dados fictícios: 931.607 linhas lidas de um SQL Server. As esperas foram encurtadas.</span>
+            <span lang="en">Recording of DataPyn 1.2.0 with made-up data: 931,607 rows read from SQL Server. Waits were shortened.</span>
           </figcaption>
         </figure>
       </div>
@@ -163,12 +163,12 @@ total.sort_values().plot.barh()</code></pre>
         <div class="beside">
           <div>
             <picture lang="pt-BR">
-              <source media="(max-width: 760px)" srcset="assets/app/two-databases-pt-m.webp" width="1200" height="1313">
-              <img class="shot" src="assets/app/two-databases-pt.webp" width="1800" height="1740" loading="lazy" alt="Três blocos na mesma aba: vendas lê o SQL Server, midia lê o PostgreSQL e retorno divide um pelo outro em Python. O resultado lista o retorno por canal, de 13,65 no WhatsApp a 3,8 no marketplace.">
+              <source media="(max-width: 760px)" srcset="assets/app/two-databases-pt-m.webp" width="1200" height="1350">
+              <img class="shot" src="assets/app/two-databases-pt.webp" width="1800" height="1806" loading="lazy" alt="Três blocos na mesma aba: vendas lê o SQL Server, midia lê o PostgreSQL e retorno divide um pelo outro em Python. O resultado lista o retorno por canal, de 13,65 no WhatsApp a 3,8 no marketplace.">
             </picture>
             <picture lang="en">
-              <source media="(max-width: 760px)" srcset="assets/app/two-databases-en-m.webp" width="1200" height="1313">
-              <img class="shot" src="assets/app/two-databases-en.webp" width="1800" height="1740" loading="lazy" alt="Three blocks in one tab: sales reads SQL Server, ads reads PostgreSQL and roas divides one by the other in Python. The result lists the return per channel, from 13.65 on WhatsApp to 3.8 on the marketplace.">
+              <source media="(max-width: 760px)" srcset="assets/app/two-databases-en-m.webp" width="1200" height="1350">
+              <img class="shot" src="assets/app/two-databases-en.webp" width="1800" height="1806" loading="lazy" alt="Three blocks in one tab: sales reads SQL Server, ads reads PostgreSQL and roas divides one by the other in Python. The result lists the return per channel, from 13.65 on WhatsApp to 3.8 on the marketplace.">
             </picture>
           </div>
           <div class="text big apart">
@@ -279,12 +279,12 @@ total.sort_values().plot.barh()</code></pre>
           </div>
           <div>
           <picture lang="pt-BR">
-            <source media="(max-width: 760px)" srcset="assets/app/safety-pt-m.webp" width="949" height="1030">
-            <img class="shot" src="assets/app/safety-pt.webp" width="1356" height="712" loading="lazy" alt="Janela Confirmar execução SQL, na conexão Loja: DELETE em clientes, sem WHERE, todas as linhas. O WHERE está comentado no código. Botões Cancelar e Executar.">
+            <source media="(max-width: 760px)" srcset="assets/app/safety-pt-m.webp" width="984" height="776">
+            <img class="shot" src="assets/app/safety-pt.webp" width="1360" height="680" loading="lazy" alt="Janela Confirmar execução SQL, na conexão Loja: DELETE em clientes, sem WHERE, todas as linhas. O WHERE está comentado no código. Botões Cancelar e Executar.">
           </picture>
           <picture lang="en">
-            <source media="(max-width: 760px)" srcset="assets/app/safety-en-m.webp" width="949" height="1030">
-            <img class="shot" src="assets/app/safety-en.webp" width="1356" height="712" loading="lazy" alt="Confirm SQL execution dialog, on the Store connection: DELETE on customers, without WHERE, every row. The WHERE is commented out in the code. Cancel and Run buttons.">
+            <source media="(max-width: 760px)" srcset="assets/app/safety-en-m.webp" width="984" height="776">
+            <img class="shot" src="assets/app/safety-en.webp" width="1360" height="680" loading="lazy" alt="Confirm SQL execution dialog, on the Store connection: DELETE on customers, without WHERE, every row. The WHERE is commented out in the code. Cancel and Run buttons.">
           </picture>
           </div>
         </div>
@@ -300,12 +300,12 @@ total.sort_values().plot.barh()</code></pre>
       </div>
       <figure class="strip">
         <picture lang="pt-BR">
-          <source media="(max-width: 760px)" srcset="assets/app/grid-pt-m.webp" width="1200" height="884">
-          <img src="assets/app/grid-pt.webp" width="2700" height="884" loading="lazy" alt="Grade de resultados rolada até a linha 2.486.310, com a coluna valor inteira selecionada e o resumo ao lado: soma 274.705.859,7, média 110,487373 e mediana 95,31.">
+          <source media="(max-width: 760px)" srcset="assets/app/grid-pt-m.webp" width="1200" height="858">
+          <img src="assets/app/grid-pt.webp" width="2960" height="858" loading="lazy" alt="Grade de resultados rolada até a linha 2.486.310, com a coluna valor inteira selecionada e o resumo ao lado: soma 274.705.859,7, média 110,487373 e mediana 95,31.">
         </picture>
         <picture lang="en">
-          <source media="(max-width: 760px)" srcset="assets/app/grid-en-m.webp" width="1200" height="884">
-          <img src="assets/app/grid-en.webp" width="2700" height="884" loading="lazy" alt="Result grid scrolled to row 2,486,310, with the whole amount column selected and its summary on the side: sum 274,705,859.7, mean 110.487373 and median 95.31.">
+          <source media="(max-width: 760px)" srcset="assets/app/grid-en-m.webp" width="1200" height="858">
+          <img src="assets/app/grid-en.webp" width="2960" height="858" loading="lazy" alt="Result grid scrolled to row 2,486,310, with the whole amount column selected and its summary on the side: sum 274,705,859.7, mean 110.487373 and median 95.31.">
         </picture>
       </figure>
       <div class="wrap">
@@ -332,12 +332,12 @@ total.sort_values().plot.barh()</code></pre>
             </p>
           </div>
           <picture lang="pt-BR">
-            <source media="(max-width: 760px)" srcset="assets/app/chart-pt-m.webp" width="1230" height="1085">
-            <img class="shot" src="assets/app/chart-pt.webp" width="2200" height="896" loading="lazy" alt="Gráfico de barras empilhadas montado no DataPyn: vendas por mês e canal, de julho de 2025 a novembro de 2026.">
+            <source media="(max-width: 760px)" srcset="assets/app/chart-pt-m.webp" width="1288" height="1148">
+            <img class="shot" src="assets/app/chart-pt.webp" width="2200" height="976" loading="lazy" alt="Gráfico de barras empilhadas montado no DataPyn: vendas por mês e canal, de julho de 2025 a novembro de 2026.">
           </picture>
           <picture lang="en">
-            <source media="(max-width: 760px)" srcset="assets/app/chart-en-m.webp" width="1230" height="1163">
-            <img class="shot" src="assets/app/chart-en.webp" width="2200" height="896" loading="lazy" alt="Stacked bar chart built in DataPyn: sales by month and channel, from July 2025 to November 2026.">
+            <source media="(max-width: 760px)" srcset="assets/app/chart-en-m.webp" width="1288" height="1148">
+            <img class="shot" src="assets/app/chart-en.webp" width="2200" height="976" loading="lazy" alt="Stacked bar chart built in DataPyn: sales by month and channel, from July 2025 to November 2026.">
           </picture>
         </div>
 
@@ -362,12 +362,12 @@ total.sort_values().plot.barh()</code></pre>
         </div>
         <figure>
           <picture lang="pt-BR">
-            <source media="(max-width: 760px)" srcset="assets/app/pynia-pt-m.webp" width="804" height="800">
-            <img class="shot" src="assets/app/pynia-pt.webp" width="2480" height="1680" loading="lazy" alt="DataPyn no tema escuro com o painel da Pynia. À pergunta “Qual canal deu mais retorno desde julho?”, ela responde que cada R$ 1 investido no WhatsApp voltou R$ 13,65 em vendas e diz que deixou a conta no bloco retorno, visível ao lado.">
+            <source media="(max-width: 760px)" srcset="assets/app/pynia-pt-m.webp" width="814" height="744">
+            <img class="shot" src="assets/app/pynia-pt.webp" width="2480" height="1860" loading="lazy" alt="DataPyn no tema escuro com o painel da Pynia. À pergunta “Qual canal deu mais retorno desde julho?”, ela responde que cada R$ 1 investido no WhatsApp voltou R$ 13,65 em vendas e diz que deixou a conta no bloco retorno, visível ao lado.">
           </picture>
           <picture lang="en">
-            <source media="(max-width: 760px)" srcset="assets/app/pynia-en-m.webp" width="804" height="800">
-            <img class="shot" src="assets/app/pynia-en.webp" width="2480" height="1680" loading="lazy" alt="DataPyn in dark theme with the Pynia panel. Asked “Which channel paid off best since July?”, it answers that every $1 spent on WhatsApp brought back $13.65 in sales and says the math is in the roas block, shown beside it.">
+            <source media="(max-width: 760px)" srcset="assets/app/pynia-en-m.webp" width="814" height="744">
+            <img class="shot" src="assets/app/pynia-en.webp" width="2480" height="1860" loading="lazy" alt="DataPyn in dark theme with the Pynia panel. Asked “Which channel paid off best since July?”, it answers that every $1 spent on WhatsApp brought back $13.65 in sales and says the math is in the roas block, shown beside it.">
           </picture>
           <figcaption class="note">
             <span lang="pt-BR">Demonstração com dados fictícios. O texto da resposta foi roteirizado para esta imagem; o bloco e os números são do DataPyn.</span>
@@ -409,12 +409,12 @@ total.sort_values().plot.barh()</code></pre>
         </div>
         <div>
           <picture lang="pt-BR">
-            <source media="(max-width: 760px)" srcset="assets/app/rule-pt-m.webp" width="987" height="1333">
-            <img class="shot" src="assets/app/rule-pt.webp" width="1696" height="1480" loading="lazy" alt="Configuração de uma notificação com o título Pedidos travados, a mensagem “{{rows}} pedidos sem pagamento há mais de 2 horas” e uma regra: se {{rows}} for igual a 0, suprimir a notificação.">
+            <source media="(max-width: 760px)" srcset="assets/app/rule-pt-m.webp" width="792" height="1284">
+            <img class="shot" src="assets/app/rule-pt.webp" width="1700" height="1736" loading="lazy" alt="Configuração de uma notificação com o título Pedidos travados, a mensagem “{{rows}} pedidos sem pagamento há mais de 2 horas” e uma regra: se {{rows}} for igual a 0, suprimir a notificação.">
           </picture>
           <picture lang="en">
-            <source media="(max-width: 760px)" srcset="assets/app/rule-en-m.webp" width="987" height="1333">
-            <img class="shot" src="assets/app/rule-en.webp" width="1696" height="1480" loading="lazy" alt="Settings for a notification titled Stuck orders, with the message “{{rows}} orders unpaid for over 2 hours” and one rule: if {{rows}} equals 0, suppress the notification.">
+            <source media="(max-width: 760px)" srcset="assets/app/rule-en-m.webp" width="792" height="1284">
+            <img class="shot" src="assets/app/rule-en.webp" width="1700" height="1736" loading="lazy" alt="Settings for a notification titled Stuck orders, with the message “{{rows}} orders unpaid for over 2 hours” and one rule: if {{rows}} equals 0, suppress the notification.">
           </picture>
         </div>
       </div>
@@ -429,12 +429,12 @@ total.sort_values().plot.barh()</code></pre>
         <div class="beside">
           <div>
             <picture lang="pt-BR">
-              <source media="(max-width: 760px)" srcset="assets/app/entity-pt-m.webp" width="1222" height="1230">
-              <img class="shot" src="assets/app/entity-pt.webp" width="2080" height="1250" loading="lazy" alt="Informações da tabela pedidos: 2.486.310 linhas, 126,2 MB, 7 colunas, 3 índices, a chave primária id e a chave estrangeira para clientes.">
+              <source media="(max-width: 760px)" srcset="assets/app/entity-pt-m.webp" width="1140" height="1202">
+              <img class="shot" src="assets/app/entity-pt.webp" width="2076" height="1298" loading="lazy" alt="Informações da tabela pedidos: 2.486.310 linhas, 126,2 MB, 7 colunas, 3 índices, a chave primária id e a chave estrangeira para clientes.">
             </picture>
             <picture lang="en">
-              <source media="(max-width: 760px)" srcset="assets/app/entity-en-m.webp" width="1222" height="1230">
-              <img class="shot" src="assets/app/entity-en.webp" width="2080" height="1250" loading="lazy" alt="Details of the orders table: 2,486,310 rows, 131.38 MB, 7 columns, 3 indexes, the primary key id and the foreign key to customers.">
+              <source media="(max-width: 760px)" srcset="assets/app/entity-en-m.webp" width="1140" height="1202">
+              <img class="shot" src="assets/app/entity-en.webp" width="2076" height="1298" loading="lazy" alt="Details of the orders table: 2,486,310 rows, 131.38 MB, 7 columns, 3 indexes, the primary key id and the foreign key to customers.">
             </picture>
           </div>
           <div class="text big apart">
