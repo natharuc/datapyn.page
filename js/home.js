@@ -10,10 +10,10 @@
 
     // When each step starts in each recording, in seconds.
     const CHAPTERS = {
-      'pt': { sql: 0, name: 4.82, run: 6.28, python: 10.39, chart: 15.55 },
-      'en': { sql: 0, name: 5.02, run: 6.39, python: 10.59, chart: 15.8 },
-      'pt-m': { sql: 0, name: 4.82, run: 6.28, python: 11.11, chart: 16.71 },
-      'en-m': { sql: 0, name: 5.02, run: 6.39, python: 11.49, chart: 17.05 },
+      'pt': { sql: 0, name: 4.82, run: 6.28, python: 9.94, chart: 15.1 },
+      'en': { sql: 0, name: 5.02, run: 6.39, python: 10.14, chart: 15.35 },
+      'pt-m': { sql: 0, name: 4.82, run: 6.28, python: 10.75, chart: 16.35 },
+      'en-m': { sql: 0, name: 5.02, run: 6.39, python: 10.77, chart: 16.33 },
     };
 
     const video = film.querySelector('video');

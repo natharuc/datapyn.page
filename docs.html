@@ -15,7 +15,7 @@
   <meta property="og:image" content="https://datapyn.com/assets/app/share.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="DataPyn with a SQL block and, below it, a Python block that uses its result">
+  <meta property="og:image:alt" content="DataPyn with a SQL query and, below it, the table with the 931,607 rows it returned">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/datapyn_logo.svg" type="image/svg+xml">
   <link rel="alternate icon" href="assets/datapyn-logo.ico">
@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&family=Ubuntu+Mono:wght@400;700&display=swap">
-  <link rel="stylesheet" href="css/site.css?v=2">
+  <link rel="stylesheet" href="css/site.css?v=3">
   <link rel="stylesheet" href="css/docs.css?v=2">
   <script src="js/releases.js?v=2" defer></script>
   <script src="js/site.js?v=2" defer></script>
@@ -61,8 +61,8 @@
       <div class="wrap">
         <h1><span lang="pt-BR">Documentação</span><span lang="en">Documentation</span></h1>
         <p class="big">
-          <span lang="pt-BR">Como usar o DataPyn 1.1.2, na ordem em que você costuma precisar.</span>
-          <span lang="en">How to use DataPyn 1.1.2, in the order you usually need it.</span>
+          <span lang="pt-BR">Como usar o DataPyn 1.2.0, na ordem em que você costuma precisar.</span>
+          <span lang="en">How to use DataPyn 1.2.0, in the order you usually need it.</span>
         </p>
       </div>
     </section>
@@ -160,7 +160,7 @@ WHERE created_at &gt;= '2026-07-01'</code></pre></div>
         <div lang="en">
           <p>Get the file for your system from the <a href="downloads.html">downloads page</a>. The commands and requirements for each one are there too.</p>
           <p>Python and the database drivers are inside. The exception is the Microsoft ODBC driver, which SQL Server uses for SQL login, Windows authentication and Microsoft Entra. The Windows installer brings it. With the ZIP, on Linux and on macOS you install it separately.</p>
-          <p>To change the interface language, the theme or the fonts, open <b>Settings</b> (<kbd>Ctrl+,</kbd>). They are all on the first tab.</p>
+          <p>To change the interface language, the theme or the fonts, open <b>Settings</b> (<kbd>Ctrl+,</kbd>) and go to <b>Appearance and editor</b>.</p>
         </div>
       </section>
 
@@ -174,8 +174,8 @@ WHERE created_at &gt;= '2026-07-01'</code></pre></div>
           </ol>
           <figure class="narrow">
             <picture>
-              <source media="(max-width: 760px)" srcset="assets/app/connection-pt-m.webp" width="760" height="1548">
-              <img class="shot" src="assets/app/connection-pt.webp" width="1016" height="1540" loading="lazy" alt="Janela Conectar ao banco com os dados de um PostgreSQL chamado Marketing: servidor, porta 5432, banco, usuário, senha, schema, TLS e túnel SSH.">
+              <source media="(max-width: 760px)" srcset="assets/app/connection-pt-m.webp" width="764" height="1700">
+              <img class="shot" src="assets/app/connection-pt.webp" width="1056" height="1656" loading="lazy" alt="Janela Conectar ao banco com os dados de um PostgreSQL chamado Marketing: servidor, porta 5432, banco, usuário, senha, schema, TLS e túnel SSH.">
             </picture>
           </figure>
           <h4>Guardar a conexão</h4>
@@ -184,18 +184,18 @@ WHERE created_at &gt;= '2026-07-01'</code></pre></div>
         </div>
         <div lang="en">
           <ol>
-            <li>Click the connection button on the tab toolbar, or press <kbd>Ctrl+Shift+D</kbd>.</li>
-            <li>Pick the database type and fill in the fields. If you already have a URI or a .NET or ODBC string, open <b>Paste connection string</b> and let it fill them for you.</li>
+            <li>Click <b>Connect to a database</b> on the tab toolbar, or press <kbd>Ctrl+Shift+D</kbd>.</li>
+            <li>Pick the database type and fill in the fields. If you already have a URI or a .NET or ODBC string, open <b>Paste connection string</b> and click <b>Fill fields</b>.</li>
             <li>Click <b>Test connection</b>, then <b>Connect</b>. The connection applies to the whole tab, and each SQL block can switch to its own.</li>
           </ol>
           <figure class="narrow">
             <picture>
-              <source media="(max-width: 760px)" srcset="assets/app/connection-en-m.webp" width="760" height="1548">
-              <img class="shot" src="assets/app/connection-en.webp" width="1016" height="1540" loading="lazy" alt="Connect to a database dialog with the details of a PostgreSQL connection named Marketing: server, port 5432, database, user, password, schema, TLS and SSH tunnel.">
+              <source media="(max-width: 760px)" srcset="assets/app/connection-en-m.webp" width="764" height="1700">
+              <img class="shot" src="assets/app/connection-en.webp" width="1056" height="1656" loading="lazy" alt="Connect to a database dialog with the details of a PostgreSQL connection named Marketing: server, port 5432, database, user, password, schema, TLS and SSH tunnel.">
             </picture>
           </figure>
           <h4>Keep the connection</h4>
-          <p>The steps above connect that tab only. To use it again later, click <b>New connection</b> in the <b>Connections</b> panel. It is the same form, plus a group, a color and an option to save the password in your operating system’s vault.</p>
+          <p>The steps above connect that tab only. To use it again later, click <b>New connection</b> in the <b>Connections</b> panel. It is the same form, plus a group, a color and the <b>Save password</b> option, which keeps the password in your operating system’s vault.</p>
           <p>Double-click a saved connection to connect the current tab. Hold <kbd>Ctrl</kbd> to open a new tab instead. <b>Manage connections</b> (<kbd>Ctrl+Shift+M</kbd>) imports and exports the list, always without passwords.</p>
         </div>
       </section>
@@ -209,8 +209,8 @@ WHERE created_at &gt;= '2026-07-01'</code></pre></div>
           <p>No cabeçalho de cada bloco SQL você escolhe conexão, banco e schema. Também dá para arrastar uma conexão do painel e soltar em cima do bloco.</p>
           <figure>
             <picture>
-              <source media="(max-width: 760px)" srcset="assets/app/two-databases-pt-m.webp" width="1200" height="1313">
-              <img class="shot" src="assets/app/two-databases-pt.webp" width="1800" height="1740" loading="lazy" alt="Três blocos na mesma aba: vendas lê o SQL Server, midia lê o PostgreSQL e retorno divide um pelo outro em Python. O resultado lista o retorno por canal, de 13,65 no WhatsApp a 3,8 no marketplace.">
+              <source media="(max-width: 760px)" srcset="assets/app/two-databases-pt-m.webp" width="1200" height="1350">
+              <img class="shot" src="assets/app/two-databases-pt.webp" width="1800" height="1806" loading="lazy" alt="Três blocos na mesma aba: vendas lê o SQL Server, midia lê o PostgreSQL e retorno divide um pelo outro em Python. O resultado lista o retorno por canal, de 13,65 no WhatsApp a 3,8 no marketplace.">
             </picture>
           </figure>
           <h4>Organizar a pilha</h4>
@@ -223,8 +223,8 @@ WHERE created_at &gt;= '2026-07-01'</code></pre></div>
           <p>The header of each SQL block is where you pick connection, database and schema. You can also drag a connection from the panel and drop it on the block.</p>
           <figure>
             <picture>
-              <source media="(max-width: 760px)" srcset="assets/app/two-databases-en-m.webp" width="1200" height="1313">
-              <img class="shot" src="assets/app/two-databases-en.webp" width="1800" height="1740" loading="lazy" alt="Three blocks in one tab: sales reads SQL Server, ads reads PostgreSQL and roas divides one by the other in Python. The result lists the return per channel, from 13.65 on WhatsApp to 3.8 on the marketplace.">
+              <source media="(max-width: 760px)" srcset="assets/app/two-databases-en-m.webp" width="1200" height="1350">
+              <img class="shot" src="assets/app/two-databases-en.webp" width="1800" height="1806" loading="lazy" alt="Three blocks in one tab: sales reads SQL Server, ads reads PostgreSQL and roas divides one by the other in Python. The result lists the return per channel, from 13.65 on WhatsApp to 3.8 on the marketplace.">
             </picture>
           </figure>
           <h4>Arrange the stack</h4>
@@ -276,8 +276,8 @@ customers.groupby("state").size()</code></pre></div>
           <p>O autocomplete conhece as tabelas, as colunas, os aliases e as CTEs do banco conectado, no dialeto dele. Erros de sintaxe aparecem enquanto você digita, em uma barra embaixo do bloco. Clicar nela leva ao ponto do erro.</p>
           <figure>
             <picture>
-              <source media="(max-width: 760px)" srcset="assets/app/autocomplete-pt-m.webp" width="880" height="660">
-              <img class="shot bare cropped" src="assets/app/autocomplete-pt.webp" width="1596" height="732" loading="lazy" alt="Bloco SQL com a lista de colunas da tabela pedidos aberta depois de “p.”. Embaixo, a barra avisa: 1 erro de sintaxe, linha 2, coluna 14.">
+              <source media="(max-width: 760px)" srcset="assets/app/autocomplete-pt-m.webp" width="900" height="756">
+              <img class="shot bare cropped" src="assets/app/autocomplete-pt.webp" width="1604" height="756" loading="lazy" alt="Bloco SQL com a lista de colunas da tabela pedidos aberta depois de “p.”. Embaixo, a barra avisa: 1 erro de sintaxe, linha 2, coluna 14.">
             </picture>
           </figure>
           <p><kbd>Ctrl+Espaço</kbd> abre as sugestões a qualquer momento, <kbd>Ctrl+Shift+F</kbd> formata o código e <kbd>Ctrl+H</kbd> busca e substitui.</p>
@@ -285,19 +285,19 @@ customers.groupby("state").size()</code></pre></div>
           <p>Com o cursor no nome de uma tabela, <kbd>Alt+F1</kbd> mostra colunas, índices, chaves e a definição. O número de linhas é a estimativa do catálogo do banco, sem rodar um <code>COUNT</code>.</p>
           <figure>
             <picture>
-              <source media="(max-width: 760px)" srcset="assets/app/entity-pt-m.webp" width="1222" height="1230">
-              <img class="shot" src="assets/app/entity-pt.webp" width="2080" height="1250" loading="lazy" alt="Informações da tabela pedidos: 2.486.310 linhas, 126,2 MB, 7 colunas, 3 índices, a chave primária id e a chave estrangeira para clientes.">
+              <source media="(max-width: 760px)" srcset="assets/app/entity-pt-m.webp" width="1140" height="1202">
+              <img class="shot" src="assets/app/entity-pt.webp" width="2076" height="1298" loading="lazy" alt="Informações da tabela pedidos: 2.486.310 linhas, 126,2 MB, 7 colunas, 3 índices, a chave primária id e a chave estrangeira para clientes.">
             </picture>
           </figure>
-          <h4>Object Explorer</h4>
-          <p>O painel <b>Object Explorer</b> lista os objetos do banco do bloco em foco. Pelo menu de cada um você abre um <code>SELECT</code> das primeiras 1000 linhas, vê o <code>CREATE</code>, gera o script de <code>DROP</code> e <code>CREATE</code> ou insere o nome no bloco, com as aspas que o dialeto pede.</p>
+          <h4>Explorador</h4>
+          <p>O painel <b>Explorador</b> lista os objetos do banco do bloco em foco. Pelo menu de cada um você abre um <code>SELECT</code> das primeiras 1000 linhas, vê o <code>CREATE</code>, gera o script de <code>DROP</code> e <code>CREATE</code> ou insere o nome no bloco, com as aspas que o dialeto pede.</p>
         </div>
         <div lang="en">
           <p>Autocomplete knows the tables, columns, aliases and CTEs of the connected database, in its own dialect. Syntax errors show up as you type, in a bar below the block. Click it to jump to the error.</p>
           <figure>
             <picture>
-              <source media="(max-width: 760px)" srcset="assets/app/autocomplete-en-m.webp" width="880" height="660">
-              <img class="shot bare cropped" src="assets/app/autocomplete-en.webp" width="1596" height="732" loading="lazy" alt="SQL block with the column list of the orders table open after “o.”. Below it, the bar says: 1 syntax error, line 2, column 13.">
+              <source media="(max-width: 760px)" srcset="assets/app/autocomplete-en-m.webp" width="900" height="756">
+              <img class="shot bare cropped" src="assets/app/autocomplete-en.webp" width="1604" height="756" loading="lazy" alt="SQL block with the column list of the orders table open after “o.”. Below it, the bar says: 1 syntax error, line 2, column 13.">
             </picture>
           </figure>
           <p><kbd>Ctrl+Space</kbd> opens suggestions at any time, <kbd>Ctrl+Shift+F</kbd> formats the code and <kbd>Ctrl+H</kbd> finds and replaces.</p>
@@ -305,12 +305,12 @@ customers.groupby("state").size()</code></pre></div>
           <p>With the cursor on a table name, <kbd>Alt+F1</kbd> shows columns, indexes, keys and the definition. The row count is the estimate kept in the database catalog, so no <code>COUNT</code> is run.</p>
           <figure>
             <picture>
-              <source media="(max-width: 760px)" srcset="assets/app/entity-en-m.webp" width="1222" height="1230">
-              <img class="shot" src="assets/app/entity-en.webp" width="2080" height="1250" loading="lazy" alt="Details of the orders table: 2,486,310 rows, 131.38 MB, 7 columns, 3 indexes, the primary key id and the foreign key to customers.">
+              <source media="(max-width: 760px)" srcset="assets/app/entity-en-m.webp" width="1140" height="1202">
+              <img class="shot" src="assets/app/entity-en.webp" width="2076" height="1298" loading="lazy" alt="Details of the orders table: 2,486,310 rows, 131.38 MB, 7 columns, 3 indexes, the primary key id and the foreign key to customers.">
             </picture>
           </figure>
-          <h4>Object Explorer</h4>
-          <p>The <b>Object Explorer</b> panel lists the objects of the focused block’s database. From each object’s menu you can open a <code>SELECT</code> of the first 1000 rows, see its <code>CREATE</code>, generate a <code>DROP</code> and <code>CREATE</code> script or insert the name into the block, quoted the way the dialect wants.</p>
+          <h4>Explorer</h4>
+          <p>The <b>Explorer</b> panel lists the objects of the focused block’s database. From each object’s menu you can open a <code>SELECT</code> of the first 1000 rows, see its <code>CREATE</code>, generate a <code>DROP</code> and <code>CREATE</code> script or insert the name into the block, quoted the way the dialect wants.</p>
         </div>
       </section>
 
@@ -320,8 +320,8 @@ customers.groupby("state").size()</code></pre></div>
           <p>Escreva <code>@nome</code> na consulta e o DataPyn cria um campo para preencher embaixo do código. Com <code>{{nome}}</code>, o valor é compartilhado por todos os blocos da aba, inclusive os de Python.</p>
           <figure>
             <picture>
-              <source media="(max-width: 760px)" srcset="assets/app/parameters-pt-m.webp" width="872" height="968">
-              <img class="shot bare" src="assets/app/parameters-pt.webp" width="1596" height="780" loading="lazy" alt="Bloco pedidos_por_uf com @desde, @status e @ufs no SQL. Embaixo, os campos: A partir de 01/07/2026, Status entregue e Estados com SP, MG e RJ marcados.">
+              <source media="(max-width: 760px)" srcset="assets/app/parameters-pt-m.webp" width="900" height="876">
+              <img class="shot bare" src="assets/app/parameters-pt.webp" width="1604" height="818" loading="lazy" alt="Bloco pedidos_por_uf com @desde, @status e @ufs no SQL. Embaixo, os campos: A partir de 01/07/2026, Status entregue e Estados com SP, MG e RJ marcados.">
             </picture>
           </figure>
           <p>Em <b>Configurar</b>, escolha o rótulo, o tipo e o jeito de preencher: valor livre, uma opção de uma lista ou várias, para usar com <code>IN</code>. Os tipos são texto, inteiro, decimal, booleano, data, data e hora e UUID. Uma data pode começar em <code>hoje</code> ou <code>agora</code>.</p>
@@ -331,12 +331,12 @@ customers.groupby("state").size()</code></pre></div>
           <p>Write <code>@name</code> in the query and DataPyn adds a field to fill in below the code. With <code>{{name}}</code>, the value is shared by every block in the tab, Python blocks included.</p>
           <figure>
             <picture>
-              <source media="(max-width: 760px)" srcset="assets/app/parameters-en-m.webp" width="872" height="968">
-              <img class="shot bare" src="assets/app/parameters-en.webp" width="1596" height="780" loading="lazy" alt="orders_by_state block with @since, @status and @states in the SQL. Below it, the fields: Since 12/12/2026, Status delivered and States with CA, TX and NY selected.">
+              <source media="(max-width: 760px)" srcset="assets/app/parameters-en-m.webp" width="900" height="876">
+              <img class="shot bare" src="assets/app/parameters-en.webp" width="1604" height="818" loading="lazy" alt="orders_by_state block with @since, @status and @states in the SQL. Below it, the fields: Since 12/12/2026, Status delivered and States with CA, TX and NY selected.">
             </picture>
           </figure>
           <p>Click <b>Configure</b> to choose the label, the type and how it is filled in: free value, one option from a list, or several, for use with <code>IN</code>. Types are text, integer, decimal, boolean, date, date and time, and UUID. A date can start as today or now.</p>
-          <p>Values reach the driver as parameters, with no text pasted into the SQL. If your script declares its own <code>@</code> variables, clear the checkbox next to <b>SQL parameters</b> in that block.</p>
+          <p>Values reach the driver as parameters, with no text pasted into the SQL. If your script declares its own <code>@</code> variables, clear <b>Use parameters</b> in that block.</p>
         </div>
       </section>
 
@@ -346,8 +346,8 @@ customers.groupby("state").size()</code></pre></div>
           <p><code>DELETE</code>, <code>UPDATE</code>, <code>TRUNCATE</code>, <code>DROP</code>, <code>MERGE</code> e mudanças de estrutura pedem confirmação antes de rodar. O aviso mostra a conexão, o banco e cada comando, e destaca quando falta o <code>WHERE</code>.</p>
           <figure class="mid">
             <picture>
-              <source media="(max-width: 760px)" srcset="assets/app/safety-pt-m.webp" width="949" height="1030">
-              <img class="shot" src="assets/app/safety-pt.webp" width="1356" height="712" loading="lazy" alt="Janela Confirmar execução SQL, na conexão Loja: DELETE em clientes, sem WHERE, todas as linhas. O WHERE está comentado no código. Botões Cancelar e Executar.">
+              <source media="(max-width: 760px)" srcset="assets/app/safety-pt-m.webp" width="984" height="776">
+              <img class="shot" src="assets/app/safety-pt.webp" width="1360" height="680" loading="lazy" alt="Janela Confirmar execução SQL, na conexão Loja: DELETE em clientes, sem WHERE, todas as linhas. O WHERE está comentado no código. Botões Cancelar e Executar.">
             </picture>
           </figure>
           <ul>
@@ -363,8 +363,8 @@ customers.groupby("state").size()</code></pre></div>
           <p><code>DELETE</code>, <code>UPDATE</code>, <code>TRUNCATE</code>, <code>DROP</code>, <code>MERGE</code> and structure changes ask for confirmation before they run. The dialog shows the connection, the database and each command, and points out a missing <code>WHERE</code>.</p>
           <figure class="mid">
             <picture>
-              <source media="(max-width: 760px)" srcset="assets/app/safety-en-m.webp" width="949" height="1030">
-              <img class="shot" src="assets/app/safety-en.webp" width="1356" height="712" loading="lazy" alt="Confirm SQL execution dialog, on the Store connection: DELETE on customers, without WHERE, every row. The WHERE is commented out in the code. Cancel and Run buttons.">
+              <source media="(max-width: 760px)" srcset="assets/app/safety-en-m.webp" width="984" height="776">
+              <img class="shot" src="assets/app/safety-en.webp" width="1360" height="680" loading="lazy" alt="Confirm SQL execution dialog, on the Store connection: DELETE on customers, without WHERE, every row. The WHERE is commented out in the code. Cancel and Run buttons.">
             </picture>
           </figure>
           <ul>
@@ -501,8 +501,8 @@ LIMIT 100</code></pre></div>
           </ol>
           <figure class="narrow">
             <picture>
-              <source media="(max-width: 760px)" srcset="assets/app/ssh-pt-m.webp" width="760" height="1252">
-              <img class="shot" src="assets/app/ssh-pt.webp" width="1016" height="1216" loading="lazy" alt="Janela Novo túnel SSH: nome Servidor de salto, servidor ssh.exemplo.com.br, porta 22, usuário ana, autenticação por chave privada e passphrase opcional.">
+              <source media="(max-width: 760px)" srcset="assets/app/ssh-pt-m.webp" width="764" height="1320">
+              <img class="shot" src="assets/app/ssh-pt.webp" width="1056" height="1292" loading="lazy" alt="Janela Novo túnel SSH: nome Servidor de salto, servidor ssh.exemplo.com.br, porta 22, usuário ana, autenticação por chave privada e passphrase opcional.">
             </picture>
           </figure>
           <p>A senha e a passphrase ficam no cofre do sistema. O arquivo da chave continua onde está, e o <code>ssh-agent</code> não é usado.</p>
@@ -516,8 +516,8 @@ LIMIT 100</code></pre></div>
           </ol>
           <figure class="narrow">
             <picture>
-              <source media="(max-width: 760px)" srcset="assets/app/ssh-en-m.webp" width="760" height="1252">
-              <img class="shot" src="assets/app/ssh-en.webp" width="1016" height="1216" loading="lazy" alt="New SSH tunnel dialog: name Jump server, server ssh.example.com, port 22, user ana, private key authentication and an optional passphrase.">
+              <source media="(max-width: 760px)" srcset="assets/app/ssh-en-m.webp" width="764" height="1320">
+              <img class="shot" src="assets/app/ssh-en.webp" width="1056" height="1248" loading="lazy" alt="New SSH tunnel dialog: name Jump server, server ssh.example.com, port 22, user ana, private key authentication and an optional passphrase.">
             </picture>
           </figure>
           <p>The password and the passphrase stay in your system’s vault. The key file stays where it is, and <code>ssh-agent</code> is not used.</p>
@@ -545,7 +545,7 @@ LIMIT 100</code></pre></div>
         <div lang="pt-BR">
           <p>A grade abre com as primeiras 100 linhas. <b>Mostrar todas</b> traz o resto, mesmo em resultados de milhões de linhas. O limite inicial fica em <b>Configurações → Geral</b>.</p>
           <p>Clique no cabeçalho para selecionar a coluna e na seta para ordenar. O botão direito filtra e formata como número, moeda, percentual ou data. O campo <b>Filtrar valores…</b> procura em todas as colunas.</p>
-          <figure class="mid"><img class="shot" src="assets/app/grid-pt-m.webp" width="1200" height="884" loading="lazy" alt="Coluna valor inteira selecionada na grade e, ao lado, o Resumo: 2.486.310 linhas, soma 274.705.859,7, média 110,487373, mínimo 5,14, máximo 1.383,52 e mediana 95,31."></figure>
+          <figure class="mid"><img class="shot" src="assets/app/grid-pt-m.webp" width="1200" height="858" loading="lazy" alt="Coluna valor inteira selecionada na grade e, ao lado, o Resumo: 2.486.310 linhas, soma 274.705.859,7, média 110,487373, mínimo 5,14, máximo 1.383,52 e mediana 95,31."></figure>
           <p>O <b>Resumo</b> acompanha a seleção: soma, média, mediana, mínimo, máximo, desvio padrão, nulos e valores distintos.</p>
           <p><kbd>Ctrl+C</kbd> copia a seleção e <kbd>Ctrl+Shift+C</kbd> copia com os cabeçalhos, até 200 mil células. O menu <b>Copiar</b> também monta JSON e <code>INSERT</code>.</p>
           <h4>Variáveis</h4>
@@ -554,7 +554,7 @@ LIMIT 100</code></pre></div>
         <div lang="en">
           <p>The grid opens with the first 100 rows. <b>Show all</b> brings in the rest, even for results with millions of rows. The starting limit is in <b>Settings → General</b>.</p>
           <p>Click a header to select the column and its arrow to sort. Right-click to filter or to format as number, currency, percentage or date. <b>Filter values…</b> searches every column.</p>
-          <figure class="mid"><img class="shot" src="assets/app/grid-en-m.webp" width="1200" height="884" loading="lazy" alt="The whole amount column selected in the grid and, beside it, its summary: 2,486,310 rows, sum 274,705,859.7, mean 110.487373 and median 95.31."></figure>
+          <figure class="mid"><img class="shot" src="assets/app/grid-en-m.webp" width="1200" height="858" loading="lazy" alt="The whole amount column selected in the grid and, beside it, its summary: 2,486,310 rows, sum 274,705,859.7, mean 110.487373 and median 95.31."></figure>
           <p>The <b>Summary</b> follows your selection: sum, mean, median, minimum, maximum, standard deviation, nulls and distinct values.</p>
           <p><kbd>Ctrl+C</kbd> copies the selection and <kbd>Ctrl+Shift+C</kbd> copies it with headers, up to 200,000 cells. The <b>Copy</b> menu also builds JSON and <code>INSERT</code> statements.</p>
           <h4>Variables</h4>
@@ -566,13 +566,13 @@ LIMIT 100</code></pre></div>
         <h3><span lang="pt-BR">Gráficos</span><span lang="en">Charts</span></h3>
         <div lang="pt-BR">
           <p>No painel de resultados, clique em <b>Gráfico</b> e escolha o tipo e as colunas. Há barras, linhas, área, dispersão e pizza, com soma, média, mediana, contagem, mínimo ou máximo.</p>
-          <figure class="mid"><img class="shot" src="assets/app/chart-pt-m.webp" width="1230" height="1085" loading="lazy" alt="Gráfico de barras empilhadas montado no DataPyn: vendas por mês e canal, de julho de 2025 a novembro de 2026."></figure>
+          <figure class="mid"><img class="shot" src="assets/app/chart-pt-m.webp" width="1288" height="1148" loading="lazy" alt="Gráfico de barras empilhadas montado no DataPyn: vendas por mês e canal, de julho de 2025 a novembro de 2026."></figure>
           <p>A conta usa o resultado inteiro, ou só o que você filtrou ou selecionou. Dá para agrupar, empilhar e mostrar em percentual, com até 50 colunas no eixo Y.</p>
           <p>O gráfico fica salvo na aba e sai como PNG, JPG, HTML ou JSON. Se preferir código, figuras do Plotly e do matplotlib feitas em um bloco Python aparecem no mesmo painel.</p>
         </div>
         <div lang="en">
           <p>In the results panel, click <b>Chart</b> and pick the type and the columns. There are bar, line, area, scatter and pie charts, with sum, mean, median, count, minimum or maximum.</p>
-          <figure class="mid"><img class="shot" src="assets/app/chart-en-m.webp" width="1230" height="1163" loading="lazy" alt="Stacked bar chart built in DataPyn: sales by month and channel, from July 2025 to November 2026."></figure>
+          <figure class="mid"><img class="shot" src="assets/app/chart-en-m.webp" width="1288" height="1148" loading="lazy" alt="Stacked bar chart built in DataPyn: sales by month and channel, from July 2025 to November 2026."></figure>
           <p>The math uses the whole result, or just what you filtered or selected. You can group, stack and show percentages, with up to 50 columns on the Y axis.</p>
           <p>The chart is saved with the tab and exports to PNG, JPG, HTML or JSON. If you prefer code, Plotly and matplotlib figures made in a Python block show up in the same panel.</p>
         </div>
@@ -590,16 +590,16 @@ LIMIT 100</code></pre></div>
           <p><b>Para tabela</b> manda o DataFrame para uma tabela de qualquer conexão relacional. Se ela já existir, você escolhe entre falhar, acrescentar e substituir.</p>
           <figure>
             <picture>
-              <source media="(max-width: 760px)" srcset="assets/app/to-table-pt-m.webp" width="792" height="1212">
-              <img class="shot" src="assets/app/to-table-pt.webp" width="1596" height="936" loading="lazy" alt="Janela Exportar para tabela: o DataFrame pedidos_por_uf, com 15 linhas e 4 colunas, vai para a tabela pedidos_por_uf do PostgreSQL Marketing, acrescentando se ela existir, em lotes de 1000 linhas.">
+              <source media="(max-width: 760px)" srcset="assets/app/to-table-pt-m.webp" width="796" height="1376">
+              <img class="shot" src="assets/app/to-table-pt.webp" width="1600" height="1032" loading="lazy" alt="Janela Exportar para tabela: o DataFrame pedidos_por_uf, com 15 linhas e 3 colunas, vai para a tabela pedidos_por_uf do PostgreSQL Marketing, acrescentando se ela existir, em lotes de 1000 linhas.">
             </picture>
           </figure>
           <h4>Gerar o script</h4>
           <p><b>Gerar SQL</b> monta o <code>CREATE TABLE</code> e os <code>INSERT</code>s no dialeto que você escolher: SQL Server, PostgreSQL, MySQL, MariaDB, SQLite ou Databricks. Nada é executado: o texto vai para a área de transferência, um arquivo ou um bloco novo.</p>
           <figure>
             <picture>
-              <source media="(max-width: 760px)" srcset="assets/app/script-pt-m.webp" width="792" height="1948">
-              <img class="shot" src="assets/app/script-pt.webp" width="1596" height="1604" loading="lazy" alt="Janela Gerar script SQL com o dialeto postgresql e a opção CREATE TABLE + INSERT. A prévia mostra a criação da tabela pedidos_por_uf e os primeiros INSERTs.">
+              <source media="(max-width: 760px)" srcset="assets/app/script-pt-m.webp" width="796" height="2108">
+              <img class="shot" src="assets/app/script-pt.webp" width="1600" height="1684" loading="lazy" alt="Janela Gerar script SQL com o dialeto postgresql e a opção CREATE TABLE + INSERT. A prévia mostra a criação da tabela pedidos_por_uf e os primeiros INSERTs.">
             </picture>
           </figure>
           <h4>Levar a análise</h4>
@@ -616,21 +616,21 @@ LIMIT 100</code></pre></div>
           <p><b>To table</b> sends the DataFrame to a table in any relational connection. If the table exists, you choose between fail, append and replace.</p>
           <figure>
             <picture>
-              <source media="(max-width: 760px)" srcset="assets/app/to-table-en-m.webp" width="792" height="1212">
-              <img class="shot" src="assets/app/to-table-en.webp" width="1596" height="936" loading="lazy" alt="Export to table dialog: the orders_by_state DataFrame, 15 rows by 4 columns, goes to the orders_by_state table of the Marketing PostgreSQL connection, appending if it exists, in batches of 1000 rows.">
+              <source media="(max-width: 760px)" srcset="assets/app/to-table-en-m.webp" width="796" height="1376">
+              <img class="shot" src="assets/app/to-table-en.webp" width="1600" height="1032" loading="lazy" alt="Export to table dialog: the orders_by_state DataFrame, 15 rows by 3 columns, goes to the orders_by_state table of the Marketing PostgreSQL connection, appending if it exists, in batches of 1000 rows.">
             </picture>
           </figure>
           <h4>Generate the script</h4>
           <p><b>Generate SQL</b> builds the <code>CREATE TABLE</code> and the <code>INSERT</code> statements in the dialect you choose: SQL Server, PostgreSQL, MySQL, MariaDB, SQLite or Databricks. Nothing is executed: the text goes to the clipboard, a file or a new block.</p>
           <figure>
             <picture>
-              <source media="(max-width: 760px)" srcset="assets/app/script-en-m.webp" width="792" height="1880">
-              <img class="shot" src="assets/app/script-en.webp" width="1596" height="1604" loading="lazy" alt="Generate SQL script dialog with the postgresql dialect and CREATE TABLE + INSERT selected. The preview shows the orders_by_state table being created and the first INSERT statements.">
+              <source media="(max-width: 760px)" srcset="assets/app/script-en-m.webp" width="796" height="2108">
+              <img class="shot" src="assets/app/script-en.webp" width="1600" height="1684" loading="lazy" alt="Generate SQL script dialog with the postgresql dialect and CREATE TABLE + INSERT selected. The preview shows the orders_by_state table being created and the first INSERT statements.">
             </picture>
           </figure>
           <h4>Take the analysis with you</h4>
           <p><kbd>Ctrl+Shift+E</kbd> exports the tab as a Python script, SQL or a Jupyter notebook. The Python script uses SQLAlchemy and gets the database URL from outside, with no password in the code.</p>
-          <p>At the end of the <b>Variables</b> panel, you can export several DataFrames to Parquet at once.</p>
+          <p>At the end of the <b>Variables</b> panel, <b>Export variables</b> saves several DataFrames to Parquet at once.</p>
         </div>
       </section>
 
@@ -659,7 +659,7 @@ LIMIT 100</code></pre></div>
           <p>Com uma <a href="#notifications">notificação</a>, isso vira um vigia: a consulta roda a cada cinco minutos e só avisa quando encontra alguma coisa. O DataPyn precisa ficar aberto.</p>
         </div>
         <div lang="en">
-          <p>On the tab toolbar, type the interval in seconds and click the button next to it. The tab runs every block at that pace until you click it again. The countdown starts when the previous round ends, so rounds never overlap.</p>
+          <p>On the tab toolbar, type the interval in seconds and click <b>Repeat</b>. The tab runs every block at that pace until you click <b>Stop repeating</b>. The countdown starts when the previous round ends, so rounds never overlap.</p>
           <p>With a <a href="#notifications">notification</a>, this becomes a lookout: the query runs every five minutes and only speaks up when it finds something. DataPyn has to stay open.</p>
         </div>
       </section>
@@ -667,23 +667,23 @@ LIMIT 100</code></pre></div>
       <section id="notifications">
         <h3><span lang="pt-BR">Notificações</span><span lang="en">Notifications</span></h3>
         <div lang="pt-BR">
-          <p>Quando uma execução termina e você está em outra aba ou em outro programa, o DataPyn avisa. Clicar no aviso leva ao bloco que rodou, sem executar de novo. O sino, no menu, guarda os últimos 100.</p>
+          <p>Quando uma execução termina e você está em outra aba ou em outro programa, o DataPyn avisa. Clicar no aviso leva ao bloco que rodou, sem executar de novo. O sino, no alto da janela, guarda os últimos 100.</p>
           <p>Dentro do sino, <b>Configurar notificações</b> dá a cada aba um título, uma mensagem e regras próprias. O aviso também pode ir para o Telegram e por e-mail.</p>
           <figure>
             <picture>
-              <source media="(max-width: 760px)" srcset="assets/app/rule-pt-m.webp" width="987" height="1333">
-              <img class="shot" src="assets/app/rule-pt.webp" width="1696" height="1480" loading="lazy" alt="Configuração de uma notificação com o título Pedidos travados, a mensagem “{{rows}} pedidos sem pagamento há mais de 2 horas” e uma regra: se {{rows}} for igual a 0, suprimir a notificação.">
+              <source media="(max-width: 760px)" srcset="assets/app/rule-pt-m.webp" width="792" height="1284">
+              <img class="shot" src="assets/app/rule-pt.webp" width="1700" height="1736" loading="lazy" alt="Configuração de uma notificação com o título Pedidos travados, a mensagem “{{rows}} pedidos sem pagamento há mais de 2 horas” e uma regra: se {{rows}} for igual a 0, suprimir a notificação.">
             </picture>
           </figure>
           <p>O texto aceita campos como <code>{{rows}}</code>, <code>{{block_name}}</code>, <code>{{connection}}</code>, <code>{{error}}</code> e <code>{{result[0][0]}}</code>, além de qualquer variável da sessão. As regras são lidas na ordem, e <b>Suprimir notificação</b> silencia todos os canais.</p>
         </div>
         <div lang="en">
-          <p>When a run finishes and you are in another tab or another program, DataPyn lets you know. Clicking the notification takes you to the block that ran, without running it again. The bell in the menu keeps the last 100.</p>
+          <p>When a run finishes and you are in another tab or another program, DataPyn lets you know. Clicking the notification takes you to the block that ran, without running it again. The bell at the top of the window keeps the last 100.</p>
           <p>Inside the bell, <b>Configure notifications</b> gives each tab its own title, message and rules. The notification can also go to Telegram and by email.</p>
           <figure>
             <picture>
-              <source media="(max-width: 760px)" srcset="assets/app/rule-en-m.webp" width="987" height="1333">
-              <img class="shot" src="assets/app/rule-en.webp" width="1696" height="1480" loading="lazy" alt="Settings for a notification titled Stuck orders, with the message “{{rows}} orders unpaid for over 2 hours” and one rule: if {{rows}} equals 0, suppress the notification.">
+              <source media="(max-width: 760px)" srcset="assets/app/rule-en-m.webp" width="792" height="1284">
+              <img class="shot" src="assets/app/rule-en.webp" width="1700" height="1736" loading="lazy" alt="Settings for a notification titled Stuck orders, with the message “{{rows}} orders unpaid for over 2 hours” and one rule: if {{rows}} equals 0, suppress the notification.">
             </picture>
           </figure>
           <p>The text takes fields such as <code>{{rows}}</code>, <code>{{block_name}}</code>, <code>{{connection}}</code>, <code>{{error}}</code> and <code>{{result[0][0]}}</code>, plus any variable in the session. Rules are read in order, and <b>Suppress notification</b> silences every channel.</p>
@@ -751,12 +751,12 @@ LIMIT 100</code></pre></div>
         <h3>Chat</h3>
         <div lang="pt-BR">
           <p>Cada aba tem a sua conversa. Você pode anexar até quatro arquivos, de até 4 MB cada, colar uma imagem e, quando o agente oferece, escolher o modelo e o nível de raciocínio.</p>
-          <figure class="narrow"><img class="shot" src="assets/app/pynia-pt-m.webp" width="804" height="800" loading="lazy" alt="Painel da Pynia. À pergunta “Qual canal deu mais retorno desde julho?”, ela responde que cada R$ 1 investido no WhatsApp voltou R$ 13,65 em vendas e diz que deixou a conta no bloco retorno."><figcaption>Demonstração com dados fictícios e resposta roteirizada.</figcaption></figure>
+          <figure class="narrow"><img class="shot" src="assets/app/pynia-pt-m.webp" width="814" height="744" loading="lazy" alt="Painel da Pynia. À pergunta “Qual canal deu mais retorno desde julho?”, ela responde que cada R$ 1 investido no WhatsApp voltou R$ 13,65 em vendas e diz que deixou a conta no bloco retorno."><figcaption>Demonstração com dados fictícios e resposta roteirizada.</figcaption></figure>
           <p>O código da resposta vem com os botões <b>Copiar</b> e <b>Novo bloco</b>. Quando o agente pede permissão, aparece um cartão com <b>Permitir uma vez</b> e <b>Recusar</b>. O painel <b>Saída Pynia</b> mostra cada passo enquanto ele trabalha.</p>
         </div>
         <div lang="en">
           <p>Each tab has its own conversation. You can attach up to four files, up to 4 MB each, paste an image and, when the agent offers it, choose the model and the reasoning level.</p>
-          <figure class="narrow"><img class="shot" src="assets/app/pynia-en-m.webp" width="804" height="800" loading="lazy" alt="Pynia panel. Asked “Which channel paid off best since July?”, it answers that every $1 spent on WhatsApp brought back $13.65 in sales and says the math is in the roas block."><figcaption>Demo with made-up data and a scripted answer.</figcaption></figure>
+          <figure class="narrow"><img class="shot" src="assets/app/pynia-en-m.webp" width="814" height="744" loading="lazy" alt="Pynia panel. Asked “Which channel paid off best since July?”, it answers that every $1 spent on WhatsApp brought back $13.65 in sales and says the math is in the roas block."><figcaption>Demo with made-up data and a scripted answer.</figcaption></figure>
           <p>Code in the answer comes with <b>Copy</b> and <b>New block</b> buttons. When the agent asks for permission, a card shows up with <b>Allow once</b> and <b>Reject</b>. The <b>Pynia Output</b> panel shows each step while it works.</p>
         </div>
       </section>
@@ -824,7 +824,7 @@ LIMIT 100</code></pre></div>
           <p>O autocomplete de tabelas, colunas e Python não depende disso. Ele roda no seu computador e continua funcionando sem agente nenhum.</p>
         </div>
         <div lang="en">
-          <p>On the first tab of <b>Settings</b>, turn on Pynia’s inline suggestions to see the rest of the code in gray as you type. <kbd>Tab</kbd> accepts it and <kbd>Ctrl+.</kbd> asks for a suggestion right away.</p>
+          <p>In <b>Settings → Appearance and editor</b>, turn on <b>Pynia inline suggestions</b> to see the rest of the code in gray as you type. <kbd>Tab</kbd> accepts it and <kbd>Ctrl+.</kbd> asks for a suggestion right away.</p>
           <p>Autocomplete for tables, columns and Python does not depend on this. It runs on your computer and keeps working with no agent at all.</p>
         </div>
       </section>
