@@ -2,163 +2,312 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Downloads — DataPyn Tauri</title>
-  <meta name="description" content="Download the latest DataPyn Tauri release for Windows x64, Linux x86_64, and macOS Apple Silicon. Python is included.">
-  <link rel="icon" type="image/x-icon" href="assets/datapyn-logo.ico">
-  <link rel="stylesheet" href="css/site.css">
-  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-pt="Baixar o DataPyn para Windows, Linux e macOS">Download DataPyn for Windows, Linux and macOS</title>
+  <meta name="description" content="DataPyn installers and portable files for Windows, Linux and macOS, with the steps for each system. Python is included." data-pt="Instaladores e versões portáteis do DataPyn para Windows, Linux e macOS, com os passos de cada sistema. O Python já vem junto." data-pt-attr="content">
+  <link rel="canonical" href="https://datapyn.com/downloads.html">
+  <meta name="theme-color" content="#3369ff">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DataPyn">
+  <meta property="og:url" content="https://datapyn.com/downloads.html">
+  <meta property="og:title" content="Download DataPyn for Windows, Linux and macOS">
+  <meta property="og:description" content="Installers and portable files, with the steps for each system. Python is included.">
+  <meta property="og:image" content="https://datapyn.com/assets/app/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="DataPyn with a SQL block and, below it, a Python block that uses its result">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/datapyn_logo.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="assets/datapyn-logo.ico">
+  <script src="js/lang.js?v=2"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&family=Ubuntu+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/site.css?v=2">
+  <script src="js/releases.js?v=2" defer></script>
+  <script src="js/site.js?v=2" defer></script>
 </head>
 <body>
-  <div class="bg-mesh" aria-hidden="true"></div>
-  <div class="bg-grid" aria-hidden="true"></div>
+  <a class="skip" href="#main"><span lang="pt-BR">Ir para o conteúdo</span><span lang="en">Skip to content</span></a>
 
-  <header class="nav">
-    <div class="nav-inner">
-      <a href="index.html" class="brand">
-        <img src="assets/datapyn_logo.svg" alt="" width="28" height="28">
-        DataPyn
-      </a>
-
-      <nav class="nav-links" aria-label="Main">
-        <a href="index.html#features" data-i18n="nav.features">Features</a>
-        <a href="index.html#pynia" data-i18n="nav.pynia">Pynia</a>
-        <a href="index.html#databases" data-i18n="nav.databases">Databases</a>
-        <a href="docs.html" data-i18n="nav.docs">Docs</a>
-        <a href="downloads.html" data-i18n="nav.downloads">Downloads</a>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="./">DataPyn</a>
+      <nav class="site-nav" id="site-nav" aria-label="Main" data-pt="Principal" data-pt-attr="aria-label">
+        <a href="index.html#databases"><span lang="pt-BR">Bancos</span><span lang="en">Databases</span></a>
+        <a href="index.html#pynia">Pynia</a>
+        <a href="docs.html"><span lang="pt-BR">Documentação</span><span lang="en">Docs</span></a>
+        <a href="downloads.html" aria-current="page">Downloads</a>
+        <a href="https://github.com/natharuc/datapyn">GitHub</a>
       </nav>
-
-      <div class="nav-actions">
-        <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" data-lang="en" class="active">EN</button>
-          <button type="button" data-lang="pt">PT</button>
-        </div>
-        <a href="https://github.com/natharuc/datapyn" target="_blank" rel="noopener" class="icon-btn" aria-label="GitHub">
-          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 .75a11.25 11.25 0 0 0-3.558 21.924c.563.104.768-.244.768-.543 0-.267-.01-.974-.015-1.912-3.13.68-3.79-1.508-3.79-1.508-.512-1.301-1.25-1.647-1.25-1.647-1.023-.7.077-.686.077-.686 1.13.08 1.726 1.16 1.726 1.16 1.005 1.724 2.637 1.226 3.28.938.103-.73.393-1.226.715-1.508-2.499-.284-5.126-1.25-5.126-5.563 0-1.229.44-2.233 1.16-3.02-.116-.285-.503-1.43.11-2.98 0 0 .945-.303 3.094 1.153a10.784 10.784 0 0 1 5.632 0c2.15-1.456 3.094-1.153 3.094-1.153.613 1.55.226 2.695.111 2.98.722.787 1.159 1.791 1.159 3.02 0 4.324-2.631 5.276-5.137 5.554.404.348.764 1.035.764 2.085 0 1.507-.014 2.723-.014 3.092 0 .302.203.653.774.542A11.25 11.25 0 0 0 12 .75Z"/></svg>
-        </a>
-        <a id="download-btn-nav" href="downloads.html" class="btn btn-primary" style="padding:8px 14px;font-size:0.8rem">
-          <span id="download-text-nav" data-i18n="nav.download">Download</span>
-        </a>
-        <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer">
-          <i data-lucide="menu" style="width:22px;height:22px"></i>
-        </button>
+      <div class="langs" role="group" aria-label="Language" data-pt="Idioma" data-pt-attr="aria-label">
+        <button type="button" data-lang="pt" lang="pt" aria-label="Português">PT</button>
+        <button type="button" data-lang="en" lang="en-US" aria-label="English">EN</button>
       </div>
+      <a class="btn" data-cta href="downloads.html"><span lang="pt-BR">Baixar</span><span lang="en">Download</span></a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="sr-only"><span lang="pt-BR">Menu do site</span><span lang="en">Site menu</span></span>
+        <svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" aria-hidden="true"><path d="M3 6.5h18M3 12h18M3 17.5h18"/></svg>
+        <svg class="close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+      </button>
     </div>
   </header>
 
-  <div id="mobile-drawer" class="mobile-drawer">
-    <a href="index.html#features" data-i18n="nav.features">Features</a>
-    <a href="index.html#pynia" data-i18n="nav.pynia">Pynia</a>
-    <a href="index.html#databases" data-i18n="nav.databases">Databases</a>
-    <a href="docs.html" data-i18n="nav.docs">Docs</a>
-    <a href="downloads.html" data-i18n="nav.downloads">Downloads</a>
-  </div>
+  <main id="main">
 
-  <main>
-    <section class="section dl-hero">
-      <div class="container">
-        <div class="section-head">
-          <h1 data-i18n="dl.title">Downloads</h1>
-          <p data-i18n="dl.sub">The current DataPyn desktop app, built with Tauri. Python and its database libraries are included.</p>
+    <section class="opening">
+      <div class="wrap">
+        <h1>
+          <span lang="pt-BR">DataPyn <span data-version>1.1.2</span> para Windows, Linux e macOS</span>
+          <span lang="en">DataPyn <span data-version>1.1.2</span> for Windows, Linux and macOS</span>
+        </h1>
+        <div class="hero-row">
+          <div class="big" id="release-status" role="status">
+            <p>
+              <span lang="pt-BR">Publicada em <span data-published="pt-BR">15 de dezembro de 2026</span>. O Python e as bibliotecas de dados já vêm no arquivo. Veja <a data-release-link href="https://github.com/natharuc/datapyn/releases/tag/tauri-v1.1.2">o que mudou</a> ou <a href="https://github.com/natharuc/datapyn/releases">todas as versões</a>.</span>
+              <span lang="en">Released on <span data-published="en-US">December 15, 2026</span>. Python and the data libraries are inside the file. See <a data-release-link href="https://github.com/natharuc/datapyn/releases/tag/tauri-v1.1.2">what changed</a> or <a href="https://github.com/natharuc/datapyn/releases">every release</a>.</span>
+            </p>
+            <p class="when-stale">
+              <span lang="pt-BR">O GitHub não respondeu agora, então pode existir uma versão mais nova que esta.</span>
+              <span lang="en">GitHub did not answer just now, so there may be a newer release than this one.</span>
+            </p>
+          </div>
+          <div class="get">
+            <a class="btn has-installer" data-cta href="#windows">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 1.5v9M4.25 7 8 10.75 11.75 7M2 14.5h12"/></svg>
+              <span lang="pt-BR">Baixar para <span data-os-name>Windows</span></span><span lang="en">Download for <span data-os-name>Windows</span></span>
+            </a>
+            <p class="has-installer" data-cta-size>500 MB</p>
+            <p class="lacks-installer">
+              <span lang="pt-BR">O DataPyn roda no computador. Abra esta página nele ou escolha um arquivo abaixo.</span>
+              <span lang="en">DataPyn runs on a computer. Open this page there or pick a file below.</span>
+            </p>
+          </div>
         </div>
+      </div>
+    </section>
 
-        <div class="release-summary">
-          <span class="badge">Tauri</span>
-          <span id="release-status" role="status" aria-live="polite">Latest Tauri release · v1.0.2</span>
-          <a id="dl-release-link" href="https://github.com/natharuc/datapyn/releases/tag/tauri-v1.0.2" class="docs-link" target="_blank" rel="noopener" data-i18n="dl.release.notes">Release notes</a>
+    <section class="system" id="windows" data-os="windows">
+      <div class="wrap system-grid">
+        <div>
+          <h2>Windows</h2>
+          <p class="big">
+            <span lang="pt-BR">10 ou 11, x64</span><span lang="en">10 or 11, x64</span>
+            <span class="yours"><span lang="pt-BR">Seu sistema</span><span lang="en">Your system</span></span>
+          </p>
+          <ul class="packages">
+            <li data-asset-row><a data-asset="windows" href="https://github.com/natharuc/datapyn/releases/download/tauri-v1.1.2/DataPyn-Tauri-1.1.2-windows-x86_64-setup.exe"><span lang="pt-BR">Instalador</span><span lang="en">Installer</span> (.exe)</a><span data-size="windows">500 MB</span></li>
+            <li data-asset-row><a data-asset="windowsZip" href="https://github.com/natharuc/datapyn/releases/download/tauri-v1.1.2/DataPyn-Tauri-1.1.2-windows-x86_64.zip"><span lang="pt-BR">Portátil</span><span lang="en">Portable</span> (.zip)</a><span data-size="windowsZip">207 MB</span></li>
+          </ul>
         </div>
-
-        <div class="dl-grid">
-          <article class="dl-card" data-os="windows">
-            <span class="badge dl-detected-badge" hidden data-i18n="dl.your_os">Your system</span>
-            <h2 data-i18n="dl.windows.title">Windows</h2>
-            <p class="dl-arch" data-i18n="dl.windows.arch">x64 · Windows 10/11</p>
-            <p class="dl-note" data-i18n="dl.windows.note">The setup prepares WebView2 and Microsoft ODBC when needed. For the ZIP, keep datapyn-desktop.exe and datapyn-runtime.exe together; WebView2 and ODBC are prerequisites.</p>
-            <div class="dl-actions">
-              <a id="dl-btn-windows" href="https://github.com/natharuc/datapyn/releases/download/tauri-v1.0.2/DataPyn-Tauri-1.0.2-windows-x86_64-setup.exe" class="btn btn-primary" target="_blank" rel="noopener">
-                <i data-lucide="download" style="width:16px;height:16px"></i>
-                <span data-i18n="dl.windows.primary">Download Setup.exe</span>
-              </a>
-              <a id="dl-btn-windows-zip" href="https://github.com/natharuc/datapyn/releases/download/tauri-v1.0.2/DataPyn-Tauri-1.0.2-windows-x86_64.zip" class="btn btn-ghost" target="_blank" rel="noopener" data-i18n="dl.windows.zip">Portable ZIP</a>
-            </div>
-          </article>
-
-          <article class="dl-card" data-os="macos">
-            <span class="badge dl-detected-badge" hidden data-i18n="dl.your_os">Your system</span>
-            <h2 data-i18n="dl.macos.title">macOS</h2>
-            <p class="dl-arch" data-i18n="dl.macos.arch">Apple Silicon (arm64) · macOS 14+</p>
-            <p class="dl-note" data-i18n="dl.macos.note">Open the DMG and copy DataPyn Tauri to Applications. This build is not notarized; if macOS blocks it, allow it in System Settings → Privacy &amp; Security.</p>
-            <div class="dl-actions">
-              <a id="dl-btn-macos" href="https://github.com/natharuc/datapyn/releases/download/tauri-v1.0.2/DataPyn-Tauri-1.0.2-darwin-aarch64.dmg" class="btn btn-primary" target="_blank" rel="noopener">
-                <i data-lucide="download" style="width:16px;height:16px"></i>
-                <span data-i18n="dl.macos.primary">Download .dmg</span>
-              </a>
-            </div>
-          </article>
-
-          <article class="dl-card dl-card--wide" data-os="linux">
-            <span class="badge dl-detected-badge" hidden data-i18n="dl.your_os">Your system</span>
-            <h2 data-i18n="dl.linux.title">Linux</h2>
-            <p class="dl-arch" data-i18n="dl.linux.arch">x86_64 · Ubuntu 22.04+ base</p>
-            <p class="dl-note" data-i18n="dl.linux.note">Choose DEB for Ubuntu/Debian, or AppImage/tar.gz for other compatible x86_64 desktops. The DEB and tar.gz launchers prepare a user-managed installation without FUSE. SQL Server via ODBC needs the native Microsoft driver.</p>
-            <div class="dl-formats">
-              <a id="dl-btn-linux-deb" data-linux-format="linuxDeb" href="https://github.com/natharuc/datapyn/releases/download/tauri-v1.0.2/DataPyn-Tauri-1.0.2-linux-x86_64.deb" class="btn btn-ghost" target="_blank" rel="noopener">
-                <i data-lucide="download" style="width:16px;height:16px"></i>
-                <span data-i18n="dl.linux.deb">Ubuntu / Debian (.deb)</span>
-              </a>
-              <a id="dl-btn-linux-appimage" data-linux-format="linuxAppImage" href="https://github.com/natharuc/datapyn/releases/download/tauri-v1.0.2/DataPyn-Tauri-1.0.2-linux-x86_64.AppImage" class="btn btn-ghost" target="_blank" rel="noopener">
-                <i data-lucide="download" style="width:16px;height:16px"></i>
-                <span data-i18n="dl.linux.appimage">AppImage</span>
-              </a>
-              <a id="dl-btn-linux-tar" href="https://github.com/natharuc/datapyn/releases/download/tauri-v1.0.2/DataPyn-Tauri-1.0.2-linux-x86_64.tar.gz" class="btn btn-ghost" target="_blank" rel="noopener" data-i18n="dl.linux.tarball">Portable tar.gz</a>
-            </div>
-          </article>
+        <div class="how">
+          <h3><span lang="pt-BR">Com o instalador</span><span lang="en">With the installer</span></h3>
+          <p>
+            <span lang="pt-BR">Abra o arquivo e siga as telas. O WebView2 e o driver ODBC 18 da Microsoft vêm dentro. A permissão de administrador só aparece se o computador ainda não tiver o ODBC 17 ou 18.</span>
+            <span lang="en">Open the file and follow the screens. WebView2 and the Microsoft ODBC 18 driver are inside. The administrator prompt only shows up if the computer has neither ODBC 17 nor ODBC 18.</span>
+          </p>
+          <p>
+            <span lang="pt-BR">O app fica instalado para o seu usuário e entra no “Abrir com” dos arquivos <code>.sql</code> e <code>.dpw</code>.</span>
+            <span lang="en">The app is installed for your user and joins the “Open with” menu for <code>.sql</code> and <code>.dpw</code> files.</span>
+          </p>
+          <p>
+            <span lang="pt-BR">Se o SmartScreen avisar que não reconhece o editor, <a href="#check">confira o SHA-256</a> e siga em “Mais informações” e “Executar assim mesmo”.</span>
+            <span lang="en">If SmartScreen says it does not recognize the publisher, <a href="#check">check the SHA-256</a> and go to “More info”, then “Run anyway”.</span>
+          </p>
+          <h3><span lang="pt-BR">Com o ZIP</span><span lang="en">With the ZIP</span></h3>
+          <p>
+            <span lang="pt-BR">Extraia em uma pasta em que você possa gravar e abra <code>datapyn-desktop.exe</code>. O <code>datapyn-runtime.exe</code> tem de ficar ao lado dele. WebView2 e ODBC 17 ou 18 precisam estar instalados.</span>
+            <span lang="en">Extract it to a folder you can write to and open <code>datapyn-desktop.exe</code>. Keep <code>datapyn-runtime.exe</code> next to it. WebView2 and ODBC 17 or 18 have to be installed already.</span>
+          </p>
         </div>
-        <p style="margin:20px 0 0">
-          <a id="dl-btn-checksums" href="https://github.com/natharuc/datapyn/releases/download/tauri-v1.0.2/SHA256SUMS.txt" class="docs-link" target="_blank" rel="noopener" data-i18n="dl.checksums">Verify downloads (SHA256)</a>
-        </p>
+      </div>
+    </section>
 
-        <div id="dl-source" class="dl-source">
-          <h2 data-i18n="dl.source.title">From source</h2>
-          <p class="dl-note" data-i18n="dl.source.desc">Development requires Node.js 22, Rust 1.90+, Python 3.12+, uv, and your platform’s native dependencies.</p>
-          <pre><code>git clone https://github.com/natharuc/datapyn.git
+    <section class="system" id="linux" data-os="linux">
+      <div class="wrap system-grid">
+        <div>
+          <h2>Linux</h2>
+          <p class="big">
+            <span lang="pt-BR">x86_64, Ubuntu 22.04 ou mais novo e equivalentes</span><span lang="en">x86_64, Ubuntu 22.04 or newer and equivalents</span>
+            <span class="yours"><span lang="pt-BR">Seu sistema</span><span lang="en">Your system</span></span>
+          </p>
+          <ul class="packages">
+            <li data-asset-row><a data-asset="linuxDeb" href="https://github.com/natharuc/datapyn/releases/download/tauri-v1.1.2/DataPyn-Tauri-1.1.2-linux-x86_64.deb">Ubuntu, Debian (.deb)</a><span data-size="linuxDeb">352 MB</span></li>
+            <li data-asset-row><a data-asset="linuxAppImage" href="https://github.com/natharuc/datapyn/releases/download/tauri-v1.1.2/DataPyn-Tauri-1.1.2-linux-x86_64.AppImage">AppImage</a><span data-size="linuxAppImage">356 MB</span></li>
+            <li data-asset-row><a data-asset="linuxTarball" href="https://github.com/natharuc/datapyn/releases/download/tauri-v1.1.2/DataPyn-Tauri-1.1.2-linux-x86_64.tar.gz"><span lang="pt-BR">Portátil</span><span lang="en">Portable</span> (.tar.gz)</a><span data-size="linuxTarball">355 MB</span></li>
+          </ul>
+        </div>
+        <div class="how">
+          <h3>.deb</h3>
+          <div class="cmd">
+            <pre><code id="cmd-deb">sudo apt install ./<span data-file="linuxDeb">DataPyn-Tauri-1.1.2-linux-x86_64.deb</span></code></pre>
+            <button type="button" data-copy="cmd-deb"><span class="when-idle"><span lang="pt-BR">Copiar</span><span lang="en">Copy</span></span><span class="when-done"><span lang="pt-BR">Copiado</span><span lang="en">Copied</span></span></button>
+          </div>
+          <p>
+            <span lang="pt-BR">No menu de aplicativos ele se chama DataPyn Tauri. No terminal, <code>datapyn-tauri</code>.</span>
+            <span lang="en">In the application menu it is called DataPyn Tauri. In a terminal, <code>datapyn-tauri</code>.</span>
+          </p>
+          <h3>AppImage</h3>
+          <div class="cmd">
+            <pre><code id="cmd-appimage">chmod +x <span data-file="linuxAppImage">DataPyn-Tauri-1.1.2-linux-x86_64.AppImage</span>
+./<span data-file="linuxAppImage">DataPyn-Tauri-1.1.2-linux-x86_64.AppImage</span></code></pre>
+            <button type="button" data-copy="cmd-appimage"><span class="when-idle"><span lang="pt-BR">Copiar</span><span lang="en">Copy</span></span><span class="when-done"><span lang="pt-BR">Copiado</span><span lang="en">Copied</span></span></button>
+          </div>
+          <p>
+            <span lang="pt-BR">Se o sistema não tiver FUSE, comece a segunda linha com <code>APPIMAGE_EXTRACT_AND_RUN=1</code>.</span>
+            <span lang="en">If the system has no FUSE, start the second line with <code>APPIMAGE_EXTRACT_AND_RUN=1</code>.</span>
+          </p>
+          <h3>.tar.gz</h3>
+          <div class="cmd">
+            <pre><code id="cmd-tar">tar xzf <span data-file="linuxTarball">DataPyn-Tauri-1.1.2-linux-x86_64.tar.gz</span>
+./DataPyn-Tauri/datapyn-tauri</code></pre>
+            <button type="button" data-copy="cmd-tar"><span class="when-idle"><span lang="pt-BR">Copiar</span><span lang="en">Copy</span></span><span class="when-done"><span lang="pt-BR">Copiado</span><span lang="en">Copied</span></span></button>
+          </div>
+          <h3><span lang="pt-BR">SQL Server e senhas salvas</span><span lang="en">SQL Server and saved passwords</span></h3>
+          <p>
+            <span lang="pt-BR">Login SQL e Microsoft Entra usam o driver <code>msodbcsql18</code>, que sai do <a href="https://learn.microsoft.com/en-us/sql/connect/odbc/linux-mac/installing-the-microsoft-odbc-driver-for-sql-server">repositório da Microsoft</a> para a sua distribuição.</span>
+            <span lang="en">SQL login and Microsoft Entra use the <code>msodbcsql18</code> driver, which comes from the <a href="https://learn.microsoft.com/en-us/sql/connect/odbc/linux-mac/installing-the-microsoft-odbc-driver-for-sql-server">Microsoft repository</a> for your distribution.</span>
+          </p>
+          <p>
+            <span lang="pt-BR">Para guardar senhas, a sessão precisa de um cofre, como o <code>gnome-keyring</code>. Sem ele você ainda conecta, digitando a senha a cada vez.</span>
+            <span lang="en">Saving passwords takes a system vault such as <code>gnome-keyring</code>. Without one you can still connect by typing the password each time.</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="system" id="macos" data-os="macos">
+      <div class="wrap system-grid">
+        <div>
+          <h2>macOS</h2>
+          <p class="big">
+            <span lang="pt-BR">14 ou mais novo, Apple Silicon</span><span lang="en">14 or newer, Apple Silicon</span>
+            <span class="yours"><span lang="pt-BR">Seu sistema</span><span lang="en">Your system</span></span>
+          </p>
+          <ul class="packages">
+            <li data-asset-row><a data-asset="macos" href="https://github.com/natharuc/datapyn/releases/download/tauri-v1.1.2/DataPyn-Tauri-1.1.2-darwin-aarch64.dmg">DMG</a><span data-size="macos">206 MB</span></li>
+          </ul>
+        </div>
+        <div class="how">
+          <h3><span lang="pt-BR">Primeira abertura</span><span lang="en">First launch</span></h3>
+          <ol>
+            <li>
+              <span lang="pt-BR">Abra o DMG e copie o DataPyn Tauri para Aplicativos.</span>
+              <span lang="en">Open the DMG and copy DataPyn Tauri to Applications.</span>
+            </li>
+            <li>
+              <span lang="pt-BR">Tente abrir. O macOS vai recusar, porque esta versão não é notarizada pela Apple.</span>
+              <span lang="en">Try to open it. macOS will refuse, because this build is not notarized by Apple.</span>
+            </li>
+            <li>
+              <span lang="pt-BR">Vá em Ajustes do Sistema, “Privacidade e Segurança”, e escolha “Abrir Mesmo Assim”.</span>
+              <span lang="en">Go to System Settings, “Privacy &amp; Security”, and choose “Open Anyway”.</span>
+            </li>
+          </ol>
+          <h3>SQL Server</h3>
+          <p>
+            <span lang="pt-BR">Login SQL e Microsoft Entra usam o driver ODBC da Microsoft, instalado pelo Homebrew. A última linha já aceita a licença do driver. O <code>brew trust</code> só existe do Homebrew 6.0 em diante.</span>
+            <span lang="en">SQL login and Microsoft Entra use the Microsoft ODBC driver, installed with Homebrew. The last line accepts the driver license. <code>brew trust</code> only exists from Homebrew 6.0 on.</span>
+          </p>
+          <div class="cmd">
+            <pre><code id="cmd-brew">brew tap microsoft/mssql-release https://github.com/Microsoft/homebrew-mssql-release
+brew trust microsoft/mssql-release
+brew update
+HOMEBREW_ACCEPT_EULA=Y brew install msodbcsql18</code></pre>
+            <button type="button" data-copy="cmd-brew"><span class="when-idle"><span lang="pt-BR">Copiar</span><span lang="en">Copy</span></span><span class="when-done"><span lang="pt-BR">Copiado</span><span lang="en">Copied</span></span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="system plain">
+      <div class="wrap system-grid">
+        <h2>
+          <span lang="pt-BR">As próximas versões chegam pelo app.</span>
+          <span lang="en">New versions arrive inside the app.</span>
+        </h2>
+        <div class="how">
+          <p class="big">
+            <span lang="pt-BR">O DataPyn procura versão nova ao abrir e a cada seis horas. Você clica para baixar, continua trabalhando e instala quando quiser. Se houver consulta rodando, a instalação espera.</span>
+            <span lang="en">DataPyn looks for a new version when it opens and every six hours. You click to download, keep working and install when it suits you. If a query is running, the installation waits.</span>
+          </p>
+          <p>
+            <span lang="pt-BR">Atualizar ou desinstalar não apaga conexões, abas nem configurações.</span>
+            <span lang="en">Updating or uninstalling does not delete connections, tabs or settings.</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="system" id="check">
+      <div class="wrap system-grid">
+        <div>
+          <h2><span lang="pt-BR">Conferir o arquivo</span><span lang="en">Check the file</span></h2>
+          <ul class="packages">
+            <li data-asset-row><a data-asset="checksums" href="https://github.com/natharuc/datapyn/releases/download/tauri-v1.1.2/SHA256SUMS.txt">SHA256SUMS.txt</a></li>
+          </ul>
+        </div>
+        <div class="how">
+          <p>
+            <span lang="pt-BR">Cada versão publica o SHA-256 de todos os arquivos. Rode o comando do seu sistema na pasta do download e compare com a linha do seu arquivo.</span>
+            <span lang="en">Each release publishes the SHA-256 of every file. Run the command for your system in the download folder and compare it with the line for your file.</span>
+          </p>
+          <h3>Windows (PowerShell)</h3>
+          <div class="cmd">
+            <pre><code id="cmd-sum-win">Get-FileHash .\<span data-file="windows">DataPyn-Tauri-1.1.2-windows-x86_64-setup.exe</span></code></pre>
+            <button type="button" data-copy="cmd-sum-win"><span class="when-idle"><span lang="pt-BR">Copiar</span><span lang="en">Copy</span></span><span class="when-done"><span lang="pt-BR">Copiado</span><span lang="en">Copied</span></span></button>
+          </div>
+          <h3>Linux</h3>
+          <div class="cmd">
+            <pre><code id="cmd-sum-linux">sha256sum --check --ignore-missing SHA256SUMS.txt</code></pre>
+            <button type="button" data-copy="cmd-sum-linux"><span class="when-idle"><span lang="pt-BR">Copiar</span><span lang="en">Copy</span></span><span class="when-done"><span lang="pt-BR">Copiado</span><span lang="en">Copied</span></span></button>
+          </div>
+          <h3>macOS</h3>
+          <div class="cmd">
+            <pre><code id="cmd-sum-mac">shasum -a 256 <span data-file="macos">DataPyn-Tauri-1.1.2-darwin-aarch64.dmg</span></code></pre>
+            <button type="button" data-copy="cmd-sum-mac"><span class="when-idle"><span lang="pt-BR">Copiar</span><span lang="en">Copy</span></span><span class="when-done"><span lang="pt-BR">Copiado</span><span lang="en">Copied</span></span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="system source" id="source">
+      <div class="wrap system-grid">
+        <div>
+          <h2><span lang="pt-BR">Compilar do código</span><span lang="en">Build from source</span></h2>
+          <p>
+            <span lang="pt-BR">Você vai precisar de Node.js 22, Rust 1.90 ou mais novo, Python 3.12 ou mais novo e <a href="https://docs.astral.sh/uv/">uv</a>, além das dependências nativas do seu sistema.</span>
+            <span lang="en">You will need Node.js 22, Rust 1.90 or newer, Python 3.12 or newer and <a href="https://docs.astral.sh/uv/">uv</a>, plus the native dependencies of your system.</span>
+          </p>
+          <p>
+            <a href="https://github.com/natharuc/datapyn/blob/main/AGENTS.md#project"><span lang="pt-BR">Guia de desenvolvimento no GitHub</span><span lang="en">Development guide on GitHub</span></a>
+          </p>
+        </div>
+        <div class="how">
+          <div class="cmd">
+            <pre><code id="cmd-source">git clone https://github.com/natharuc/datapyn.git
 cd datapyn
 uv sync --dev --frozen
 npm --prefix desktop ci
 npm --prefix desktop run desktop:dev</code></pre>
-          <p style="margin:16px 0 0">
-            <a href="https://github.com/natharuc/datapyn/blob/main/AGENTS.md#project" class="docs-link" target="_blank" rel="noopener" data-i18n="dl.source.requirements">Development prerequisites</a>
-            ·
-            <a href="https://github.com/natharuc/datapyn/releases" class="docs-link" target="_blank" rel="noopener" data-i18n="dl.releases">All GitHub Releases</a>
-            ·
-            <a href="docs.html#installation" class="docs-link" data-i18n="docs.all">Documentation</a>
-          </p>
+            <button type="button" data-copy="cmd-source"><span class="when-idle"><span lang="pt-BR">Copiar</span><span lang="en">Copy</span></span><span class="when-done"><span lang="pt-BR">Copiado</span><span lang="en">Copied</span></span></button>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="footer-inner">
-      <div class="brand" style="font-size:0.9rem">
-        <img src="assets/datapyn_logo.svg" alt="" width="24" height="24">
-        <span data-i18n="footer.tagline">DataPyn — SQL + Python IDE with Pynia</span>
-      </div>
-      <div class="footer-links">
-        <a href="docs.html" data-i18n="footer.docs">Documentation</a>
-        <a href="downloads.html" data-i18n="footer.downloads">Downloads</a>
-        <a href="https://github.com/natharuc/datapyn" target="_blank" rel="noopener" data-i18n="footer.github">GitHub</a>
-        <a href="https://github.com/natharuc/datapyn/blob/main/LICENSE" target="_blank" rel="noopener" data-i18n="footer.license">Open source</a>
-      </div>
+  <footer class="foot">
+    <div class="wrap">
+      <span class="foot-brand">DataPyn</span>
+      <nav aria-label="Footer" data-pt="Rodapé" data-pt-attr="aria-label">
+        <a href="docs.html"><span lang="pt-BR">Documentação</span><span lang="en">Docs</span></a>
+        <a href="downloads.html">Downloads</a>
+        <a href="https://github.com/natharuc/datapyn">GitHub</a>
+        <a href="https://github.com/natharuc/datapyn/issues"><span lang="pt-BR">Relatar um problema</span><span lang="en">Report an issue</span></a>
+        <a href="https://github.com/natharuc/datapyn#licenca"><span lang="pt-BR">Licença MIT</span><span lang="en">MIT license</span></a>
+      </nav>
     </div>
   </footer>
-
-  <script src="js/releases.js"></script>
-  <script src="js/site.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      if (window.lucide) lucide.createIcons();
-    });
-  </script>
 </body>
 </html>

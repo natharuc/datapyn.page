@@ -2,407 +2,996 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Documentation — DataPyn</title>
-  <meta name="description" content="DataPyn Tauri docs — installation, SQL + Python blocks, Monaco editor, and Pynia agents (Claude, Cursor, GitHub Copilot, Codex).">
-  <link rel="icon" type="image/x-icon" href="assets/datapyn-logo.ico">
-  <link rel="stylesheet" href="css/site.css">
-  <link rel="stylesheet" href="css/docs.css">
-  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-pt="Documentação do DataPyn">DataPyn documentation</title>
+  <meta name="description" content="How to use DataPyn: connections, SQL and Python blocks, parameters, transactions, SSH tunnels, results, notifications, Pynia and shortcuts." data-pt="Como usar o DataPyn: conexões, blocos SQL e Python, parâmetros, transações, túnel SSH, resultados, notificações, Pynia e atalhos." data-pt-attr="content">
+  <link rel="canonical" href="https://datapyn.com/docs.html">
+  <meta name="theme-color" content="#3369ff">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DataPyn">
+  <meta property="og:url" content="https://datapyn.com/docs.html">
+  <meta property="og:title" content="DataPyn documentation">
+  <meta property="og:description" content="Connections, SQL and Python blocks, parameters, transactions, SSH tunnels, results, Pynia and shortcuts.">
+  <meta property="og:image" content="https://datapyn.com/assets/app/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="DataPyn with a SQL block and, below it, a Python block that uses its result">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/datapyn_logo.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="assets/datapyn-logo.ico">
+  <script src="js/lang.js?v=2"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&family=Ubuntu+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/site.css?v=2">
+  <link rel="stylesheet" href="css/docs.css?v=2">
+  <script src="js/releases.js?v=2" defer></script>
+  <script src="js/site.js?v=2" defer></script>
+  <script src="js/docs.js?v=2" defer></script>
 </head>
 <body>
-  <div class="bg-mesh" aria-hidden="true"></div>
-  <div class="bg-grid" aria-hidden="true"></div>
+  <a class="skip" href="#main"><span lang="pt-BR">Ir para o conteúdo</span><span lang="en">Skip to content</span></a>
 
-  <header class="nav">
-    <div class="nav-inner">
-      <a href="index.html" class="brand">
-        <img src="assets/datapyn_logo.svg" alt="" width="28" height="28">
-        DataPyn
-      </a>
-      <nav class="nav-links" aria-label="Docs">
-        <a href="index.html" data-i18n="docs.nav.home">Home</a>
-        <a href="downloads.html" data-i18n="docs.nav.downloads">Downloads</a>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="./">DataPyn</a>
+      <nav class="site-nav" id="site-nav" aria-label="Main" data-pt="Principal" data-pt-attr="aria-label">
+        <a href="index.html#databases"><span lang="pt-BR">Bancos</span><span lang="en">Databases</span></a>
         <a href="index.html#pynia">Pynia</a>
-        <a href="https://github.com/natharuc/datapyn" target="_blank" rel="noopener">GitHub</a>
+        <a href="docs.html" aria-current="page"><span lang="pt-BR">Documentação</span><span lang="en">Docs</span></a>
+        <a href="downloads.html">Downloads</a>
+        <a href="https://github.com/natharuc/datapyn">GitHub</a>
       </nav>
-      <div class="nav-actions">
-        <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" data-lang="en" class="active">EN</button>
-          <button type="button" data-lang="pt">PT</button>
-        </div>
-        <button type="button" id="sidebar-toggle" class="menu-toggle lg-hidden" aria-label="Menu">
-          <i data-lucide="menu" style="width:22px;height:22px"></i>
-        </button>
+      <div class="langs" role="group" aria-label="Language" data-pt="Idioma" data-pt-attr="aria-label">
+        <button type="button" data-lang="pt" lang="pt" aria-label="Português">PT</button>
+        <button type="button" data-lang="en" lang="en-US" aria-label="English">EN</button>
       </div>
+      <a class="btn" data-cta href="downloads.html"><span lang="pt-BR">Baixar</span><span lang="en">Download</span></a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="sr-only"><span lang="pt-BR">Menu do site</span><span lang="en">Site menu</span></span>
+        <svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" aria-hidden="true"><path d="M3 6.5h18M3 12h18M3 17.5h18"/></svg>
+        <svg class="close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+      </button>
     </div>
   </header>
 
-  <div id="sidebar-overlay"></div>
+  <main id="main">
 
-  <div class="docs-shell">
-    <div class="docs-layout">
-      <aside id="docs-sidebar" class="docs-sidebar">
-        <nav>
-          <p class="nav-section-title" data-i18n="docs.nav.start">Getting started</p>
-          <a href="#introduction" class="nav-link active" data-i18n="docs.nav.intro">Introduction</a>
-          <a href="#installation" class="nav-link" data-i18n="docs.nav.install">Installation</a>
-          <a href="#first-connection" class="nav-link" data-i18n="docs.nav.connection">First connection</a>
+    <section class="opening">
+      <div class="wrap">
+        <h1><span lang="pt-BR">Documentação</span><span lang="en">Documentation</span></h1>
+        <p class="big">
+          <span lang="pt-BR">Como usar o DataPyn 1.1.2, na ordem em que você costuma precisar.</span>
+          <span lang="en">How to use DataPyn 1.1.2, in the order you usually need it.</span>
+        </p>
+      </div>
+    </section>
 
-          <p class="nav-section-title" data-i18n="docs.nav.editor_section">Editor</p>
-          <a href="#code-blocks" class="nav-link" data-i18n="docs.nav.blocks">Code blocks</a>
-          <a href="#sql-editor" class="nav-link" data-i18n="docs.nav.sql">SQL editor</a>
-          <a href="#databases" class="nav-link" data-i18n="docs.nav.databases">Databases</a>
-          <a href="#execution" class="nav-link" data-i18n="docs.nav.execution">Execution</a>
-          <a href="#visualization" class="nav-link" data-i18n="docs.nav.viz">Visualization</a>
-          <a href="#import-export" class="nav-link" data-i18n="docs.nav.import">Import & export</a>
+    <div class="wrap docs">
+      <button class="index-button" type="button" aria-expanded="false" aria-controls="index">
+        <span class="index-now"><span lang="pt-BR">Como funciona</span><span lang="en">How it works</span></span>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 5.5 5 5 5-5"/></svg>
+      </button>
+      <nav class="index" id="index" aria-label="Documentation" data-pt="Documentação" data-pt-attr="aria-label">
+        <p><span lang="pt-BR">Começo</span><span lang="en">Getting started</span></p>
+        <ul>
+          <li><a href="#introduction"><span lang="pt-BR">Como funciona</span><span lang="en">How it works</span></a></li>
+          <li><a href="#installation"><span lang="pt-BR">Instalação</span><span lang="en">Installation</span></a></li>
+          <li><a href="#first-connection"><span lang="pt-BR">Primeira conexão</span><span lang="en">First connection</span></a></li>
+          <li><a href="#code-blocks"><span lang="pt-BR">Blocos</span><span lang="en">Blocks</span></a></li>
+          <li><a href="#execution"><span lang="pt-BR">Executar</span><span lang="en">Running</span></a></li>
+        </ul>
+        <p>SQL</p>
+        <ul>
+          <li><a href="#sql-editor"><span lang="pt-BR">Editor SQL</span><span lang="en">SQL editor</span></a></li>
+          <li><a href="#parameters"><span lang="pt-BR">Parâmetros</span><span lang="en">Parameters</span></a></li>
+          <li><a href="#sql-safety"><span lang="pt-BR">Comandos destrutivos</span><span lang="en">Destructive commands</span></a></li>
+          <li><a href="#transactions"><span lang="pt-BR">Transações</span><span lang="en">Transactions</span></a></li>
+        </ul>
+        <p><span lang="pt-BR">Bancos</span><span lang="en">Databases</span></p>
+        <ul>
+          <li><a href="#databases"><span lang="pt-BR">Bancos compatíveis</span><span lang="en">Supported databases</span></a></li>
+          <li><a href="#document-databases"><span lang="pt-BR">Elasticsearch, MongoDB e Cosmos DB</span><span lang="en">Elasticsearch, MongoDB and Cosmos DB</span></a></li>
+          <li><a href="#ssh"><span lang="pt-BR">Túnel SSH</span><span lang="en">SSH tunnel</span></a></li>
+          <li><a href="#recovery"><span lang="pt-BR">Se a conexão cair</span><span lang="en">If the connection drops</span></a></li>
+        </ul>
+        <p><span lang="pt-BR">Resultados</span><span lang="en">Results</span></p>
+        <ul>
+          <li><a href="#results"><span lang="pt-BR">Grade</span><span lang="en">Grid</span></a></li>
+          <li><a href="#visualization"><span lang="pt-BR">Gráficos</span><span lang="en">Charts</span></a></li>
+          <li><a href="#import-export"><span lang="pt-BR">Importar e exportar</span><span lang="en">Import and export</span></a></li>
+        </ul>
+        <p><span lang="pt-BR">No dia a dia</span><span lang="en">Everyday use</span></p>
+        <ul>
+          <li><a href="#files"><span lang="pt-BR">Salvar e reabrir</span><span lang="en">Save and reopen</span></a></li>
+          <li><a href="#timer"><span lang="pt-BR">Repetir de tempos em tempos</span><span lang="en">Run on a timer</span></a></li>
+          <li><a href="#notifications"><span lang="pt-BR">Notificações</span><span lang="en">Notifications</span></a></li>
+          <li><a href="#packages"><span lang="pt-BR">Pacotes Python</span><span lang="en">Python packages</span></a></li>
+          <li><a href="#workspaces"><span lang="pt-BR">Workspaces e painéis</span><span lang="en">Workspaces and panels</span></a></li>
+        </ul>
+        <p>Pynia</p>
+        <ul>
+          <li><a href="#pynia"><span lang="pt-BR">O que é a Pynia</span><span lang="en">What Pynia is</span></a></li>
+          <li><a href="#pynia-setup"><span lang="pt-BR">Escolher o agente</span><span lang="en">Choosing the agent</span></a></li>
+          <li><a href="#pynia-chat">Chat</a></li>
+          <li><a href="#pynia-tools"><span lang="pt-BR">O que ela consegue fazer</span><span lang="en">What it can do</span></a></li>
+          <li><a href="#pynia-prompts"><span lang="pt-BR">Exemplos de pedidos</span><span lang="en">Example requests</span></a></li>
+          <li><a href="#pynia-autocomplete"><span lang="pt-BR">Sugestões no editor</span><span lang="en">Suggestions in the editor</span></a></li>
+        </ul>
+        <p><span lang="pt-BR">Referência</span><span lang="en">Reference</span></p>
+        <ul>
+          <li><a href="#shortcuts"><span lang="pt-BR">Atalhos</span><span lang="en">Shortcuts</span></a></li>
+          <li><a href="#privacy"><span lang="pt-BR">Privacidade</span><span lang="en">Privacy</span></a></li>
+          <li><a href="#faq"><span lang="pt-BR">Perguntas frequentes</span><span lang="en">Common questions</span></a></li>
+        </ul>
+      </nav>
 
-          <p class="nav-section-title" data-i18n="docs.nav.pynia_section">Pynia</p>
-          <a href="#pynia" class="nav-link" data-i18n="docs.nav.pynia">What is Pynia</a>
-          <a href="#pynia-setup" class="nav-link" data-i18n="docs.nav.pynia_setup">Agents & settings</a>
-          <a href="#pynia-chat" class="nav-link" data-i18n="docs.nav.pynia_chat">Chat</a>
-          <a href="#pynia-autocomplete" class="nav-link" data-i18n="docs.nav.pynia_ac">Inline autocomplete</a>
-          <a href="#pynia-tools" class="nav-link" data-i18n="docs.nav.pynia_tools">Tools</a>
-          <a href="#pynia-prompts" class="nav-link" data-i18n="docs.nav.pynia_prompts">Example prompts</a>
+      <article class="doc">
 
-          <p class="nav-section-title" data-i18n="docs.nav.ref">Reference</p>
-          <a href="#shortcuts" class="nav-link" data-i18n="docs.nav.shortcuts">Shortcuts</a>
-          <a href="#faq" class="nav-link" data-i18n="docs.nav.faq">FAQ</a>
-        </nav>
-      </aside>
+      <h2><span lang="pt-BR">Começo</span><span lang="en">Getting started</span></h2>
 
-      <main class="docs-main">
-        <div class="docs-content">
-
-          <section id="introduction">
-            <h2 data-i18n="docs.intro.title">Introduction</h2>
-            <p data-i18n="docs.intro.p1">DataPyn is a desktop IDE built with Tauri for SQL and Python analysis in the same session.</p>
-            <p data-i18n="docs.intro.p2">Pynia is the AI built into DataPyn.</p>
-            <div class="intro-grid">
-              <div class="doc-card">
-                <h4 data-i18n="docs.intro.f1_title">Mixed blocks</h4>
-                <p data-i18n="docs.intro.f1_desc">SQL and Python blocks in one file.</p>
-              </div>
-              <div class="doc-card">
-                <h4 data-i18n="docs.intro.f2_title">Per-block connections</h4>
-                <p data-i18n="docs.intro.f2_desc">Each SQL block can use a different connection.</p>
-              </div>
-              <div class="doc-card pynia">
-                <h4 class="flex items-center gap-2">
-                  <img src="assets/pynia_logo.svg" alt="" width="16" height="16">
-                  <span data-i18n="docs.intro.f3_title">Pynia</span>
-                </h4>
-                <p data-i18n="docs.intro.f3_desc">Chat with your data stack.</p>
-              </div>
-              <div class="doc-card">
-                <h4 data-i18n="docs.intro.f4_title">Monaco + offline SQL</h4>
-                <p data-i18n="docs.intro.f4_desc">Schema-aware editing, cross-database refs.</p>
-              </div>
-            </div>
-          </section>
-
-          <section id="installation">
-            <h2 data-i18n="docs.install.title">Installation</h2>
-            <p>
-              <a href="downloads.html" class="docs-link" data-i18n="docs.install.downloads_page">All downloads</a>
-              ·
-              <a href="https://github.com/natharuc/datapyn/releases?q=tauri-v&amp;expanded=true" class="docs-link" target="_blank" rel="noopener" data-i18n="docs.install.releases_link">Tauri releases</a>
-            </p>
-            <p data-i18n="docs.install.channel">Choose the Tauri channel with tags tauri-vX.Y.Z. Python and the analysis libraries are bundled.</p>
-            <h3 data-i18n="docs.install.windows_title">Windows</h3>
-            <p data-i18n="docs.install.windows_desc">Windows x64: choose the Tauri Setup.exe or portable ZIP. Setup includes WebView2 and prepares the SQL Server ODBC driver.</p>
-            <h3 data-i18n="docs.install.linux_title">Linux</h3>
-            <p data-i18n="docs.install.linux_desc">Linux x64, Ubuntu 22.04+: choose DEB, AppImage, or tar.gz. SQL Server requires unixODBC and the Microsoft ODBC driver. AppImage supports extract-and-run when FUSE is unavailable.</p>
-            <h3 data-i18n="docs.install.macos_title">macOS</h3>
-            <p data-i18n="docs.install.macos_desc">macOS 14+, Apple Silicon: download the Tauri DMG and copy DataPyn Tauri to Applications. The current distribution may require permission in Privacy &amp; Security.</p>
-            <h3 data-i18n="docs.install.update_title">Updates</h3>
-            <p data-i18n="docs.install.update_desc">Windows, Linux, and macOS use the signed Tauri update channel. When an update is ready, save your work and install it from the app.</p>
-            <h3 data-i18n="docs.install.source_title">From source</h3>
-            <p data-i18n="docs.install.source_desc">For contributors: Node.js 22, Rust 1.90+, Python 3.12+, uv, and the native dependencies documented in the repository.</p>
-            <pre><code>git clone https://github.com/natharuc/datapyn.git
-cd datapyn
-uv sync --dev --frozen
-npm --prefix desktop ci
-npm --prefix desktop run desktop:dev</code></pre>
-          </section>
-
-          <section id="first-connection">
-            <h2 data-i18n="docs.connection.title">First connection</h2>
-            <p data-i18n="docs.connection.p1">You need at least one saved connection.</p>
-            <ol>
-              <li data-i18n="docs.connection.s1">Open connections panel.</li>
-              <li data-i18n="docs.connection.s2">New connection.</li>
-              <li data-i18n="docs.connection.s3">Test and save.</li>
-              <li data-i18n="docs.connection.s4">Connect to session.</li>
-            </ol>
-            <p data-i18n="docs.connection.p2">Schema loads after connect.</p>
-          </section>
-
-          <section id="code-blocks">
-            <h2 data-i18n="docs.blocks.title">Code blocks</h2>
-            <p data-i18n="docs.blocks.p1">A session is a stack of blocks.</p>
-            <h3 data-i18n="docs.blocks.add_title">Add or switch blocks</h3>
-            <ul>
-              <li data-i18n="docs.blocks.add1">Toolbar buttons</li>
-              <li data-i18n="docs.blocks.add2">Shortcuts</li>
-              <li data-i18n="docs.blocks.add3">Language picker</li>
-            </ul>
-            <h3 data-i18n="docs.blocks.name_title">Named results</h3>
-            <p data-i18n="docs.blocks.name_desc">Name SQL blocks for Python.</p>
-            <pre><code>-- block: sales
-SELECT region, SUM(amount) AS total FROM orders GROUP BY region
-
-# Python
-print(sales.sort_values("total", ascending=False).head())</code></pre>
-          </section>
-
-          <section id="sql-editor">
-            <h2 data-i18n="docs.sql.title">SQL editor</h2>
-            <p data-i18n="docs.sql.p1">Monaco editor with SQL intelligence.</p>
-            <h3 data-i18n="docs.sql.offline_title">Offline intelligence</h3>
-            <p data-i18n="docs.sql.offline_desc">Schema-based autocomplete without internet.</p>
-            <h3 data-i18n="docs.sql.cross_title">Cross-database references</h3>
-            <p data-i18n="docs.sql.cross_desc">other_db..table notation.</p>
-            <pre><code>SELECT p.nome, v.valor
-FROM minha_base..vendas v
-JOIN outro_catalogo..pessoa p ON p.id = v.pessoa_id</code></pre>
-            <h3 data-i18n="docs.sql.ghost_title">Pynia ghost text</h3>
-            <p data-i18n="docs.sql.ghost_desc">Inline AI suggestions while typing.</p>
-          </section>
-
-          <section id="databases">
-            <h2 data-i18n="docs.db.title">Databases</h2>
-            <p data-i18n="docs.db.p1">Supported connectors:</p>
-            <table>
-              <thead>
-                <tr>
-                  <th data-i18n="docs.db.th1">Database</th>
-                  <th data-i18n="docs.db.th2">Notes</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td><strong>SQL Server</strong></td><td data-i18n="docs.db.sqlserver">Windows Auth, SQL Auth</td></tr>
-                <tr><td><strong>MySQL</strong></td><td data-i18n="docs.db.mysql">Multiple databases</td></tr>
-                <tr><td><strong>PostgreSQL</strong></td><td data-i18n="docs.db.postgresql">Schemas</td></tr>
-                <tr><td><strong>MariaDB</strong></td><td data-i18n="docs.db.mariadb">MySQL-compatible</td></tr>
-                <tr><td><strong>SQLite</strong></td><td data-i18n="docs.db.sqlite">Local file</td></tr>
-                <tr><td><strong>Databricks</strong></td><td data-i18n="docs.db.databricks">SQL warehouse</td></tr>
-              </tbody>
-            </table>
-          </section>
-
-          <section id="execution">
-            <h2 data-i18n="docs.exec.title">Execution</h2>
-            <p data-i18n="docs.exec.p1">Common shortcuts:</p>
-            <table>
-              <thead>
-                <tr>
-                  <th data-i18n="docs.exec.th1">Shortcut</th>
-                  <th data-i18n="docs.exec.th2">Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td><span class="kbd">F5</span></td><td data-i18n="docs.exec.f5">Run selection or all</td></tr>
-                <tr><td><span class="kbd">Ctrl+F5</span></td><td data-i18n="docs.exec.ctrl_f5">Run all in order</td></tr>
-                <tr><td><span class="kbd">Shift+Enter</span></td><td data-i18n="docs.exec.shift_enter">Run and advance</td></tr>
-              </tbody>
-            </table>
-            <h3 data-i18n="docs.exec.cross_title">SQL → Python</h3>
-            <p data-i18n="docs.exec.cross_desc">SQL results in Python:</p>
-            <pre><code>SELECT category, SUM(revenue) AS total FROM sales GROUP BY category
-
-# df or named block
-df.plot(kind="bar", x="category", y="total", legend=False)</code></pre>
-          </section>
-
-          <section id="visualization">
-            <h2 data-i18n="docs.viz.title">Visualization</h2>
-            <p data-i18n="docs.viz.p1">Python charts and interactive result visualizations.</p>
-            <p data-i18n="docs.viz.p2">Pynia datapyn_chart tool.</p>
-          </section>
-
-          <section id="import-export">
-            <h2 data-i18n="docs.import.title">Import & export</h2>
-            <h3 data-i18n="docs.import.drag_title">Drag & drop</h3>
-            <p data-i18n="docs.import.drag_desc">CSV, Excel, JSON.</p>
-            <h3 data-i18n="docs.import.out_title">Export</h3>
-            <ul>
-              <li data-i18n="docs.import.out1">Results grid</li>
-              <li data-i18n="docs.import.out2">Python script</li>
-              <li data-i18n="docs.import.out3">Workspace .dpw</li>
-            </ul>
-          </section>
-
-          <!-- Legacy anchor #copilot → scroll handled in docs.js -->
-          <span id="copilot" style="position:relative;top:-80px"></span>
-
-          <section id="pynia">
-            <h2 data-i18n="docs.pynia.title">What is Pynia</h2>
-            <p data-i18n="docs.pynia.p1">Pynia is the chat layer in DataPyn.</p>
-            <p data-i18n="docs.pynia.p2">Context-aware help for SQL, Python, schema.</p>
-            <div class="callout warn">
-              <strong data-i18n="docs.pynia.warn_title">Billing is on you</strong>
-              <p style="margin:8px 0 0" data-i18n="docs.pynia.warn">DataPyn is free; providers may charge.</p>
-            </div>
-            <div class="provider-grid">
-              <div class="provider-chip"><img src="assets/pynia_logo.svg" alt="" width="18" height="18"> Claude</div>
-              <div class="provider-chip">Cursor</div>
-              <div class="provider-chip">GitHub Copilot</div>
-              <div class="provider-chip">Codex</div>
-            </div>
-          </section>
-
-          <section id="pynia-setup">
-            <h2 data-i18n="docs.pynia_setup.title">Agents & settings</h2>
-            <p data-i18n="docs.pynia_setup.p1">Open Agents &amp; configuration in the Pynia panel.</p>
-            <ul>
-              <li data-i18n="docs.pynia_setup.copilot">GitHub Copilot</li>
-              <li data-i18n="docs.pynia_setup.claude">Claude</li>
-              <li data-i18n="docs.pynia_setup.cursor">Cursor</li>
-              <li data-i18n="docs.pynia_setup.codex">Codex</li>
-            </ul>
-            <div class="callout tip" data-i18n="docs.pynia_setup.tip">Install and sign in to your agent, then select it for this tab.</div>
-          </section>
-
-          <section id="pynia-chat">
-            <h2 data-i18n="docs.pynia_chat.title">Chat</h2>
-            <p data-i18n="docs.pynia_chat.p1">Open Pynia panel.</p>
-            <p data-i18n="docs.pynia_chat.p2">Reference blocks, variables, selection, and schema with @ references.</p>
-            <p data-i18n="docs.pynia_chat.p3">Choose a model and reasoning level when the agent exposes them.</p>
-          </section>
-
-          <section id="pynia-autocomplete">
-            <h2 data-i18n="docs.pynia_ac.title">Inline autocomplete</h2>
-            <p data-i18n="docs.pynia_ac.p1">Ghost text in blocks.</p>
-            <p data-i18n="docs.pynia_ac.p2">Inline suggestions use an authenticated ACP agent.</p>
-          </section>
-
-          <section id="pynia-tools">
-            <h2 data-i18n="docs.pynia_tools.title">Tools Pynia can call</h2>
-            <p data-i18n="docs.pynia_tools.p1">Just ask naturally.</p>
-            <table>
-              <thead>
-                <tr>
-                  <th data-i18n="docs.pynia_tools.th1">Tool</th>
-                  <th data-i18n="docs.pynia_tools.th2">What it does</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td><code>datapyn_snapshot</code></td><td data-i18n="docs.pynia_tools.t1">Workspace snapshot</td></tr>
-                <tr><td><code>datapyn_inspect</code></td><td data-i18n="docs.pynia_tools.t2">Inspect block/variable</td></tr>
-                <tr><td><code>datapyn_query</code></td><td data-i18n="docs.pynia_tools.t3">Quiet SQL/Python run</td></tr>
-                <tr><td><code>datapyn_run</code></td><td data-i18n="docs.pynia_tools.t4">Visible run/write</td></tr>
-                <tr><td><code>datapyn_edit</code></td><td data-i18n="docs.pynia_tools.t5">Edit blocks</td></tr>
-                <tr><td><code>datapyn_blocks</code></td><td data-i18n="docs.pynia_tools.t6">Create/focus tabs</td></tr>
-                <tr><td><code>datapyn_database</code></td><td data-i18n="docs.pynia_tools.t7">Connections & schema</td></tr>
-                <tr><td><code>datapyn_chart</code></td><td data-i18n="docs.pynia_tools.t8">Charts</td></tr>
-                <tr><td><code>datapyn_notify</code></td><td data-i18n="docs.pynia_tools.t10">Toasts</td></tr>
-              </tbody>
-            </table>
-          </section>
-
-          <section id="pynia-prompts">
-            <h2 data-i18n="docs.prompts.title">Example prompts</h2>
-            <p data-i18n="docs.prompts.p1">Day-one ideas:</p>
-            <div class="doc-card pynia">
-              <h4 data-i18n="docs.prompts.a_title">Explore data</h4>
-              <ul>
-                <li>What tables are in this database?</li>
-                <li>Summarize revenue by region for last quarter</li>
-                <li>Find duplicates in the orders table</li>
-              </ul>
-            </div>
-            <div class="doc-card pynia">
-              <h4 data-i18n="docs.prompts.v_title">Charts</h4>
-              <ul>
-                <li>Bar chart of the last query by category</li>
-                <li>Plot monthly trend from block sales</li>
-              </ul>
-            </div>
-            <div class="doc-card pynia">
-              <h4 data-i18n="docs.prompts.m_title">Fix & automate</h4>
-              <ul>
-                <li>Why did this SQL block fail?</li>
-                <li>Refactor this query to use a CTE</li>
-                <li>Add a Python block that exports top 100 rows to Excel</li>
-              </ul>
-            </div>
-          </section>
-
-          <section id="shortcuts">
-            <h2 data-i18n="docs.shortcuts.title">Keyboard shortcuts</h2>
-            <h3 data-i18n="docs.shortcuts.exec_title">Execution</h3>
-            <table>
-              <tbody>
-                <tr><td><span class="kbd">F5</span></td><td data-i18n="docs.exec.f5">Run</td></tr>
-                <tr><td><span class="kbd">Ctrl+F5</span></td><td data-i18n="docs.exec.ctrl_f5">Run all</td></tr>
-                <tr><td><span class="kbd">Shift+Enter</span></td><td data-i18n="docs.exec.shift_enter">Run + next</td></tr>
-                <tr><td><span class="kbd">Ctrl+Enter</span></td><td data-i18n="docs.exec.f5">Run current block or selection</td></tr>
-              </tbody>
-            </table>
-            <h3 data-i18n="docs.shortcuts.edit_title">Editing</h3>
-            <table>
-              <tbody>
-                <tr><td><span class="kbd">Ctrl+D</span></td><td>Duplicate line</td></tr>
-                <tr><td><span class="kbd">Ctrl+/</span></td><td>Toggle comment</td></tr>
-                <tr><td><span class="kbd">Ctrl+F</span></td><td>Find</td></tr>
-                <tr><td><span class="kbd">Ctrl+H</span></td><td>Replace</td></tr>
-                <tr><td><span class="kbd">Ctrl+G</span></td><td>Go to line</td></tr>
-              </tbody>
-            </table>
-            <h3 data-i18n="docs.shortcuts.tabs_title">Tabs</h3>
-            <table>
-              <tbody>
-                <tr><td><span class="kbd">Ctrl+T</span></td><td>New tab</td></tr>
-                <tr><td><span class="kbd">Ctrl+W</span></td><td>Close tab</td></tr>
-              </tbody>
-            </table>
-            <h3 data-i18n="docs.shortcuts.blocks_title">Blocks</h3>
-            <table>
-              <tbody>
-                <tr><td><span class="kbd">Ctrl+Shift+B</span></td><td data-i18n="docs.shortcuts.add_block">Add block</td></tr>
-              </tbody>
-            </table>
-            <h3 data-i18n="docs.shortcuts.pynia_title">Pynia & connections</h3>
-            <table>
-              <tbody>
-                <tr><td><span class="kbd">Ctrl+Shift+M</span></td><td data-i18n="docs.shortcuts.connections">Manage connections</td></tr>
-                <tr><td>Toolbar / menu</td><td data-i18n="docs.faq.a4">Open Pynia</td></tr>
-              </tbody>
-            </table>
-          </section>
-
-          <section id="faq">
-            <h2 data-i18n="docs.faq.title">FAQ</h2>
-            <h3 data-i18n="docs.faq.q1">Windows Auth?</h3>
-            <p data-i18n="docs.faq.a1">Choose Windows authentication.</p>
-            <h3 data-i18n="docs.faq.q2">Multiple DBs?</h3>
-            <p data-i18n="docs.faq.a2">Per-block connection selector.</p>
-            <h3 data-i18n="docs.faq.q3">Password storage?</h3>
-            <p data-i18n="docs.faq.a3">Connection credentials use the operating system credential store.</p>
-            <h3 data-i18n="docs.faq.q4">Open Pynia?</h3>
-            <p data-i18n="docs.faq.a4">Toolbar, menu, or View dock.</p>
-            <h3 data-i18n="docs.faq.q5">Which provider?</h3>
-            <p data-i18n="docs.faq.a5">Claude, Cursor, GitHub Copilot, and Codex agents.</p>
-            <h3 data-i18n="docs.faq.q6">Export .py?</h3>
-            <p data-i18n="docs.faq.a6">Menu → Export → Python script.</p>
-          </section>
-
-          <footer class="docs-footer">
-            <p data-i18n="docs.footer.license">DataPyn — MIT License</p>
-            <p style="margin-top:10px">
-              <a href="https://github.com/natharuc/datapyn" target="_blank" rel="noopener">GitHub</a>
-              ·
-              <a href="https://github.com/natharuc/datapyn/issues" target="_blank" rel="noopener">Issues</a>
-              ·
-              <a href="index.html">Home</a>
-            </p>
-          </footer>
+      <section id="introduction">
+        <h3><span lang="pt-BR">Como funciona</span><span lang="en">How it works</span></h3>
+        <div lang="pt-BR">
+          <p>Cada aba do DataPyn é uma análise: uma pilha de blocos SQL e Python que rodam na mesma sessão. O resultado de um bloco SQL vira um DataFrame do pandas com o nome do bloco, e os blocos seguintes usam essa variável direto.</p>
+          <div class="block"><p class="sql">SQL <b>vendas</b></p><pre tabindex="0"><code>SELECT canal, valor
+FROM pedidos
+WHERE criado_em &gt;= '2026-07-01'</code></pre></div>
+          <div class="block"><p class="py">Python</p><pre tabindex="0"><code>vendas.groupby("canal")["valor"].sum()</code></pre></div>
+          <p>O DataPyn fala direto com o seu banco, sem servidor no meio e sem cadastro. pandas, NumPy, Polars, Plotly, matplotlib e openpyxl já vêm instalados.</p>
         </div>
-      </main>
-    </div>
-  </div>
+        <div lang="en">
+          <p>Each DataPyn tab is an analysis: a stack of SQL and Python blocks running in the same session. The result of a SQL block becomes a pandas DataFrame named after the block, and the blocks below use that variable directly.</p>
+          <div class="block"><p class="sql">SQL <b>sales</b></p><pre tabindex="0"><code>SELECT channel, amount
+FROM orders
+WHERE created_at &gt;= '2026-07-01'</code></pre></div>
+          <div class="block"><p class="py">Python</p><pre tabindex="0"><code>sales.groupby("channel")["amount"].sum()</code></pre></div>
+          <p>DataPyn talks straight to your database, with no server in between and no sign-up. pandas, NumPy, Polars, Plotly, matplotlib and openpyxl come installed.</p>
+        </div>
+      </section>
 
-  <script src="js/docs.js"></script>
+      <section id="installation">
+        <h3><span lang="pt-BR">Instalação</span><span lang="en">Installation</span></h3>
+        <div lang="pt-BR">
+          <p>Baixe o arquivo do seu sistema na <a href="downloads.html">página de downloads</a>. Os comandos e os requisitos de cada um também estão lá.</p>
+          <p>O Python e os drivers dos bancos já vêm junto. A exceção é o driver ODBC da Microsoft, que o SQL Server usa com login SQL, autenticação do Windows e Microsoft Entra. O instalador do Windows traz esse driver. No ZIP, no Linux e no macOS ele é instalado à parte.</p>
+          <p>Para trocar o idioma da interface, o tema ou as fontes, abra <b>Configurações</b> (<kbd>Ctrl+,</kbd>) e vá em <b>Aparência e editor</b>.</p>
+        </div>
+        <div lang="en">
+          <p>Get the file for your system from the <a href="downloads.html">downloads page</a>. The commands and requirements for each one are there too.</p>
+          <p>Python and the database drivers are inside. The exception is the Microsoft ODBC driver, which SQL Server uses for SQL login, Windows authentication and Microsoft Entra. The Windows installer brings it. With the ZIP, on Linux and on macOS you install it separately.</p>
+          <p>To change the interface language, the theme or the fonts, open <b>Settings</b> (<kbd>Ctrl+,</kbd>). They are all on the first tab.</p>
+        </div>
+      </section>
+
+      <section id="first-connection">
+        <h3><span lang="pt-BR">Primeira conexão</span><span lang="en">First connection</span></h3>
+        <div lang="pt-BR">
+          <ol>
+            <li>Clique em <b>Conectar ao banco</b>, na barra da aba, ou aperte <kbd>Ctrl+Shift+D</kbd>.</li>
+            <li>Escolha o tipo do banco e preencha os campos. Se você já tem uma URI ou uma string .NET ou ODBC, abra <b>Colar connection string</b> e clique em <b>Preencher campos</b>.</li>
+            <li>Clique em <b>Testar conexão</b> e depois em <b>Conectar</b>. A conexão vale para a aba inteira, e cada bloco SQL pode trocar pela sua.</li>
+          </ol>
+          <figure class="narrow">
+            <picture>
+              <source media="(max-width: 760px)" srcset="assets/app/connection-pt-m.webp" width="760" height="1548">
+              <img class="shot" src="assets/app/connection-pt.webp" width="1016" height="1540" loading="lazy" alt="Janela Conectar ao banco com os dados de um PostgreSQL chamado Marketing: servidor, porta 5432, banco, usuário, senha, schema, TLS e túnel SSH.">
+            </picture>
+          </figure>
+          <h4>Guardar a conexão</h4>
+          <p>Os passos acima conectam só aquela aba. Para usar de novo depois, clique em <b>Nova conexão</b> no painel <b>Conexões</b>. É o mesmo formulário, com grupo, cor e a opção <b>Salvar senha</b>, que guarda a senha no cofre do sistema operacional.</p>
+          <p>Dois cliques em uma conexão salva conectam a aba atual. Com <kbd>Ctrl</kbd> pressionado, abrem uma aba nova. Em <b>Gerenciar conexões</b> (<kbd>Ctrl+Shift+M</kbd>) você importa e exporta a lista, sempre sem as senhas.</p>
+        </div>
+        <div lang="en">
+          <ol>
+            <li>Click the connection button on the tab toolbar, or press <kbd>Ctrl+Shift+D</kbd>.</li>
+            <li>Pick the database type and fill in the fields. If you already have a URI or a .NET or ODBC string, open <b>Paste connection string</b> and let it fill them for you.</li>
+            <li>Click <b>Test connection</b>, then <b>Connect</b>. The connection applies to the whole tab, and each SQL block can switch to its own.</li>
+          </ol>
+          <figure class="narrow">
+            <picture>
+              <source media="(max-width: 760px)" srcset="assets/app/connection-en-m.webp" width="760" height="1548">
+              <img class="shot" src="assets/app/connection-en.webp" width="1016" height="1540" loading="lazy" alt="Connect to a database dialog with the details of a PostgreSQL connection named Marketing: server, port 5432, database, user, password, schema, TLS and SSH tunnel.">
+            </picture>
+          </figure>
+          <h4>Keep the connection</h4>
+          <p>The steps above connect that tab only. To use it again later, click <b>New connection</b> in the <b>Connections</b> panel. It is the same form, plus a group, a color and an option to save the password in your operating system’s vault.</p>
+          <p>Double-click a saved connection to connect the current tab. Hold <kbd>Ctrl</kbd> to open a new tab instead. <b>Manage connections</b> (<kbd>Ctrl+Shift+M</kbd>) imports and exports the list, always without passwords.</p>
+        </div>
+      </section>
+
+      <section id="code-blocks">
+        <h3><span lang="pt-BR">Blocos</span><span lang="en">Blocks</span></h3>
+        <div lang="pt-BR">
+          <p>Os botões <b>+ SQL</b> e <b>+ Python</b> ficam no fim da pilha. <kbd>Ctrl+Shift+B</kbd> cria um bloco logo abaixo do atual, na mesma linguagem.</p>
+          <p>O nome do bloco SQL é o nome da variável em Python. Sem nome, o resultado vai para <code>df</code>. Se a consulta devolver mais de um resultado, eles chegam como <code>vendas</code>, <code>vendas1</code>, <code>vendas2</code>.</p>
+          <h4>Um banco em cada bloco</h4>
+          <p>No cabeçalho de cada bloco SQL você escolhe conexão, banco e schema. Também dá para arrastar uma conexão do painel e soltar em cima do bloco.</p>
+          <figure>
+            <picture>
+              <source media="(max-width: 760px)" srcset="assets/app/two-databases-pt-m.webp" width="1200" height="1313">
+              <img class="shot" src="assets/app/two-databases-pt.webp" width="1800" height="1740" loading="lazy" alt="Três blocos na mesma aba: vendas lê o SQL Server, midia lê o PostgreSQL e retorno divide um pelo outro em Python. O resultado lista o retorno por canal, de 13,65 no WhatsApp a 3,8 no marketplace.">
+            </picture>
+          </figure>
+          <h4>Organizar a pilha</h4>
+          <p>Arraste o bloco pela alça do cabeçalho para mudar a ordem, e a borda de baixo para mudar a altura. Dois cliques no cabeçalho maximizam o bloco. O menu <b>Ações do bloco</b> duplica, move, exclui e tira o bloco do “Executar todos”.</p>
+        </div>
+        <div lang="en">
+          <p>The <b>+ SQL</b> and <b>+ Python</b> buttons sit at the end of the stack. <kbd>Ctrl+Shift+B</kbd> adds a block right below the current one, in the same language.</p>
+          <p>The name of a SQL block is the name of the variable in Python. Without a name, the result goes to <code>df</code>. If the query returns more than one result, they arrive as <code>sales</code>, <code>sales1</code>, <code>sales2</code>.</p>
+          <h4>A database for each block</h4>
+          <p>The header of each SQL block is where you pick connection, database and schema. You can also drag a connection from the panel and drop it on the block.</p>
+          <figure>
+            <picture>
+              <source media="(max-width: 760px)" srcset="assets/app/two-databases-en-m.webp" width="1200" height="1313">
+              <img class="shot" src="assets/app/two-databases-en.webp" width="1800" height="1740" loading="lazy" alt="Three blocks in one tab: sales reads SQL Server, ads reads PostgreSQL and roas divides one by the other in Python. The result lists the return per channel, from 13.65 on WhatsApp to 3.8 on the marketplace.">
+            </picture>
+          </figure>
+          <h4>Arrange the stack</h4>
+          <p>Drag a block by the grip in its header to reorder it, and drag its bottom edge to resize it. Double-click the header to maximize it. The <b>Block actions</b> menu duplicates, moves and deletes the block, or leaves it out of “Run all”.</p>
+        </div>
+      </section>
+
+      <section id="execution">
+        <h3><span lang="pt-BR">Executar</span><span lang="en">Running</span></h3>
+        <div lang="pt-BR">
+          <dl class="rows">
+            <div><dt><kbd>F5</kbd> ou <kbd>Ctrl+Enter</kbd></dt><dd>Roda o trecho selecionado ou, sem seleção, o bloco inteiro</dd></div>
+            <div><dt><kbd>Shift+Enter</kbd></dt><dd>Roda o bloco e vai para o próximo</dd></div>
+            <div><dt><kbd>Ctrl+F5</kbd></dt><dd>Roda todos os blocos ativos, na ordem</dd></div>
+            <div><dt><kbd>Esc</kbd></dt><dd>Cancela</dd></div>
+          </dl>
+          <p>Cada aba tem o seu processo Python. Uma consulta demorada em uma aba não prende as outras.</p>
+          <p class="mind"><b>Cancelar encerra o processo da aba e descarta as variáveis dela.</b> O código continua no editor e as outras abas seguem rodando.</p>
+          <h4>SQL dentro do Python</h4>
+          <p>Em um bloco Python, <code>sql()</code> consulta o banco conectado e devolve um DataFrame. Nos bancos relacionais, <code>db_engine</code> é o engine SQLAlchemy da conexão, para bibliotecas que pedem um.</p>
+          <div class="block"><p class="py">Python</p><pre tabindex="0"><code>clientes = sql("SELECT id, nome, uf FROM clientes")
+clientes.groupby("uf").size()</code></pre></div>
+          <h4>O que aparece no painel de resultados</h4>
+          <p>DataFrames abrem na grade. Figuras do matplotlib e do Plotly, imagens, HTML e JSON aparecem no mesmo painel. O que você imprime com <code>print()</code> vai para o painel <b>Saída</b>.</p>
+        </div>
+        <div lang="en">
+          <dl class="rows">
+            <div><dt><kbd>F5</kbd> or <kbd>Ctrl+Enter</kbd></dt><dd>Runs the selected text or, with no selection, the whole block</dd></div>
+            <div><dt><kbd>Shift+Enter</kbd></dt><dd>Runs the block and moves to the next one</dd></div>
+            <div><dt><kbd>Ctrl+F5</kbd></dt><dd>Runs every active block, in order</dd></div>
+            <div><dt><kbd>Esc</kbd></dt><dd>Cancels</dd></div>
+          </dl>
+          <p>Each tab has its own Python process. A slow query in one tab does not hold up the others.</p>
+          <p class="mind"><b>Canceling ends the tab’s process and drops its variables.</b> Your code stays in the editor and the other tabs keep running.</p>
+          <h4>SQL inside Python</h4>
+          <p>In a Python block, <code>sql()</code> queries the connected database and returns a DataFrame. On relational databases, <code>db_engine</code> is the SQLAlchemy engine of the connection, for libraries that ask for one.</p>
+          <div class="block"><p class="py">Python</p><pre tabindex="0"><code>customers = sql("SELECT id, name, state FROM customers")
+customers.groupby("state").size()</code></pre></div>
+          <h4>What shows up in the results panel</h4>
+          <p>DataFrames open in the grid. matplotlib and Plotly figures, images, HTML and JSON show up in the same panel. Whatever you <code>print()</code> goes to the <b>Output</b> panel.</p>
+        </div>
+      </section>
+
+      <h2>SQL</h2>
+
+      <section id="sql-editor">
+        <h3><span lang="pt-BR">Editor SQL</span><span lang="en">SQL editor</span></h3>
+        <div lang="pt-BR">
+          <p>O autocomplete conhece as tabelas, as colunas, os aliases e as CTEs do banco conectado, no dialeto dele. Erros de sintaxe aparecem enquanto você digita, em uma barra embaixo do bloco. Clicar nela leva ao ponto do erro.</p>
+          <figure>
+            <picture>
+              <source media="(max-width: 760px)" srcset="assets/app/autocomplete-pt-m.webp" width="880" height="660">
+              <img class="shot bare cropped" src="assets/app/autocomplete-pt.webp" width="1596" height="732" loading="lazy" alt="Bloco SQL com a lista de colunas da tabela pedidos aberta depois de “p.”. Embaixo, a barra avisa: 1 erro de sintaxe, linha 2, coluna 14.">
+            </picture>
+          </figure>
+          <p><kbd>Ctrl+Espaço</kbd> abre as sugestões a qualquer momento, <kbd>Ctrl+Shift+F</kbd> formata o código e <kbd>Ctrl+H</kbd> busca e substitui.</p>
+          <h4>Informações da tabela</h4>
+          <p>Com o cursor no nome de uma tabela, <kbd>Alt+F1</kbd> mostra colunas, índices, chaves e a definição. O número de linhas é a estimativa do catálogo do banco, sem rodar um <code>COUNT</code>.</p>
+          <figure>
+            <picture>
+              <source media="(max-width: 760px)" srcset="assets/app/entity-pt-m.webp" width="1222" height="1230">
+              <img class="shot" src="assets/app/entity-pt.webp" width="2080" height="1250" loading="lazy" alt="Informações da tabela pedidos: 2.486.310 linhas, 126,2 MB, 7 colunas, 3 índices, a chave primária id e a chave estrangeira para clientes.">
+            </picture>
+          </figure>
+          <h4>Object Explorer</h4>
+          <p>O painel <b>Object Explorer</b> lista os objetos do banco do bloco em foco. Pelo menu de cada um você abre um <code>SELECT</code> das primeiras 1000 linhas, vê o <code>CREATE</code>, gera o script de <code>DROP</code> e <code>CREATE</code> ou insere o nome no bloco, com as aspas que o dialeto pede.</p>
+        </div>
+        <div lang="en">
+          <p>Autocomplete knows the tables, columns, aliases and CTEs of the connected database, in its own dialect. Syntax errors show up as you type, in a bar below the block. Click it to jump to the error.</p>
+          <figure>
+            <picture>
+              <source media="(max-width: 760px)" srcset="assets/app/autocomplete-en-m.webp" width="880" height="660">
+              <img class="shot bare cropped" src="assets/app/autocomplete-en.webp" width="1596" height="732" loading="lazy" alt="SQL block with the column list of the orders table open after “o.”. Below it, the bar says: 1 syntax error, line 2, column 13.">
+            </picture>
+          </figure>
+          <p><kbd>Ctrl+Space</kbd> opens suggestions at any time, <kbd>Ctrl+Shift+F</kbd> formats the code and <kbd>Ctrl+H</kbd> finds and replaces.</p>
+          <h4>Table details</h4>
+          <p>With the cursor on a table name, <kbd>Alt+F1</kbd> shows columns, indexes, keys and the definition. The row count is the estimate kept in the database catalog, so no <code>COUNT</code> is run.</p>
+          <figure>
+            <picture>
+              <source media="(max-width: 760px)" srcset="assets/app/entity-en-m.webp" width="1222" height="1230">
+              <img class="shot" src="assets/app/entity-en.webp" width="2080" height="1250" loading="lazy" alt="Details of the orders table: 2,486,310 rows, 131.38 MB, 7 columns, 3 indexes, the primary key id and the foreign key to customers.">
+            </picture>
+          </figure>
+          <h4>Object Explorer</h4>
+          <p>The <b>Object Explorer</b> panel lists the objects of the focused block’s database. From each object’s menu you can open a <code>SELECT</code> of the first 1000 rows, see its <code>CREATE</code>, generate a <code>DROP</code> and <code>CREATE</code> script or insert the name into the block, quoted the way the dialect wants.</p>
+        </div>
+      </section>
+
+      <section id="parameters">
+        <h3><span lang="pt-BR">Parâmetros</span><span lang="en">Parameters</span></h3>
+        <div lang="pt-BR">
+          <p>Escreva <code>@nome</code> na consulta e o DataPyn cria um campo para preencher embaixo do código. Com <code>{{nome}}</code>, o valor é compartilhado por todos os blocos da aba, inclusive os de Python.</p>
+          <figure>
+            <picture>
+              <source media="(max-width: 760px)" srcset="assets/app/parameters-pt-m.webp" width="872" height="968">
+              <img class="shot bare" src="assets/app/parameters-pt.webp" width="1596" height="780" loading="lazy" alt="Bloco pedidos_por_uf com @desde, @status e @ufs no SQL. Embaixo, os campos: A partir de 01/07/2026, Status entregue e Estados com SP, MG e RJ marcados.">
+            </picture>
+          </figure>
+          <p>Em <b>Configurar</b>, escolha o rótulo, o tipo e o jeito de preencher: valor livre, uma opção de uma lista ou várias, para usar com <code>IN</code>. Os tipos são texto, inteiro, decimal, booleano, data, data e hora e UUID. Uma data pode começar em <code>hoje</code> ou <code>agora</code>.</p>
+          <p>Os valores vão para o driver como parâmetros, sem colar texto no SQL. Se o seu script declara as próprias variáveis com <code>@</code>, desmarque <b>Usar parâmetros</b> no bloco.</p>
+        </div>
+        <div lang="en">
+          <p>Write <code>@name</code> in the query and DataPyn adds a field to fill in below the code. With <code>{{name}}</code>, the value is shared by every block in the tab, Python blocks included.</p>
+          <figure>
+            <picture>
+              <source media="(max-width: 760px)" srcset="assets/app/parameters-en-m.webp" width="872" height="968">
+              <img class="shot bare" src="assets/app/parameters-en.webp" width="1596" height="780" loading="lazy" alt="orders_by_state block with @since, @status and @states in the SQL. Below it, the fields: Since 12/12/2026, Status delivered and States with CA, TX and NY selected.">
+            </picture>
+          </figure>
+          <p>Click <b>Configure</b> to choose the label, the type and how it is filled in: free value, one option from a list, or several, for use with <code>IN</code>. Types are text, integer, decimal, boolean, date, date and time, and UUID. A date can start as today or now.</p>
+          <p>Values reach the driver as parameters, with no text pasted into the SQL. If your script declares its own <code>@</code> variables, clear the checkbox next to <b>SQL parameters</b> in that block.</p>
+        </div>
+      </section>
+
+      <section id="sql-safety">
+        <h3><span lang="pt-BR">Comandos destrutivos</span><span lang="en">Destructive commands</span></h3>
+        <div lang="pt-BR">
+          <p><code>DELETE</code>, <code>UPDATE</code>, <code>TRUNCATE</code>, <code>DROP</code>, <code>MERGE</code> e mudanças de estrutura pedem confirmação antes de rodar. O aviso mostra a conexão, o banco e cada comando, e destaca quando falta o <code>WHERE</code>.</p>
+          <figure class="mid">
+            <picture>
+              <source media="(max-width: 760px)" srcset="assets/app/safety-pt-m.webp" width="949" height="1030">
+              <img class="shot" src="assets/app/safety-pt.webp" width="1356" height="712" loading="lazy" alt="Janela Confirmar execução SQL, na conexão Loja: DELETE em clientes, sem WHERE, todas as linhas. O WHERE está comentado no código. Botões Cancelar e Executar.">
+            </picture>
+          </figure>
+          <ul>
+            <li>Com um trecho selecionado, só ele é revisado e executado.</li>
+            <li>No “Executar todos”, cada bloco é revisado na sua vez. Cancelar interrompe a fila.</li>
+            <li>A repetição automática, o <b>Baixar consulta</b> e o <b>Para tabela</b> com <b>Substituir</b> passam pela mesma confirmação.</li>
+            <li>A Pynia não aprova o próprio comando destrutivo.</li>
+          </ul>
+          <p>Leituras, inserções e criação de objetos novos rodam direto. Para desligar a confirmação, vá em <b>Configurações → Geral</b>.</p>
+          <p>A proteção cobre o SQL que passa pelo DataPyn. Uma conexão que o seu código Python abre por conta própria fica fora dela.</p>
+        </div>
+        <div lang="en">
+          <p><code>DELETE</code>, <code>UPDATE</code>, <code>TRUNCATE</code>, <code>DROP</code>, <code>MERGE</code> and structure changes ask for confirmation before they run. The dialog shows the connection, the database and each command, and points out a missing <code>WHERE</code>.</p>
+          <figure class="mid">
+            <picture>
+              <source media="(max-width: 760px)" srcset="assets/app/safety-en-m.webp" width="949" height="1030">
+              <img class="shot" src="assets/app/safety-en.webp" width="1356" height="712" loading="lazy" alt="Confirm SQL execution dialog, on the Store connection: DELETE on customers, without WHERE, every row. The WHERE is commented out in the code. Cancel and Run buttons.">
+            </picture>
+          </figure>
+          <ul>
+            <li>With text selected, only that text is reviewed and run.</li>
+            <li>“Run all” reviews each block when its turn comes. Canceling stops the queue.</li>
+            <li>Timed runs, <b>Download query</b> and <b>To table</b> with <b>Replace</b> go through the same confirmation.</li>
+            <li>Pynia cannot approve its own destructive command.</li>
+          </ul>
+          <p>Reads, inserts and new objects run right away. To turn the confirmation off, go to <b>Settings → General</b>.</p>
+          <p>The protection covers SQL that goes through DataPyn. A connection your Python code opens on its own is outside of it.</p>
+        </div>
+      </section>
+
+      <section id="transactions">
+        <h3><span lang="pt-BR">Transações</span><span lang="en">Transactions</span></h3>
+        <div lang="pt-BR">
+          <p>De fábrica, o DataPyn confirma a transação quando o bloco termina. Para controlar na mão, desligue <b>Transações automáticas</b> em <b>Configurações → Geral</b>, ou em um bloco só, pelo menu <b>Ações do bloco</b>. A partir daí, <code>BEGIN</code>, <code>COMMIT</code> e <code>ROLLBACK</code> são seus.</p>
+          <div class="block"><p class="sql">SQL</p><pre tabindex="0"><code>BEGIN TRANSACTION;
+UPDATE pedidos SET status = 'cancelado' WHERE id = 4821;
+-- confira e rode COMMIT ou ROLLBACK neste mesmo bloco</code></pre></div>
+          <ul>
+            <li>O bloco fica com uma conexão só dele. A transação e as tabelas temporárias existem ali dentro.</li>
+            <li>O cabeçalho mostra <b>Transação aberta</b> enquanto houver uma.</li>
+            <li>Com transação pendente, o DataPyn recusa trocar a conexão ou o modo do bloco.</li>
+          </ul>
+          <p>O Databricks gerencia as próprias transações, então essa opção não muda nada nele.</p>
+        </div>
+        <div lang="en">
+          <p>Out of the box, DataPyn commits when the block finishes. To take over, turn off <b>Automatic transactions</b> in <b>Settings → General</b>, or in a single block from its <b>Block actions</b> menu. From then on, <code>BEGIN</code>, <code>COMMIT</code> and <code>ROLLBACK</code> are yours.</p>
+          <div class="block"><p class="sql">SQL</p><pre tabindex="0"><code>BEGIN TRANSACTION;
+UPDATE orders SET status = 'canceled' WHERE id = 4821;
+-- check it, then run COMMIT or ROLLBACK in this same block</code></pre></div>
+          <ul>
+            <li>The block gets a connection of its own. The transaction and any temporary tables live there.</li>
+            <li>The header shows <b>Open transaction</b> while there is one.</li>
+            <li>With a transaction pending, DataPyn refuses to change the block’s connection or mode.</li>
+          </ul>
+          <p>Databricks manages its own transactions, so this option changes nothing there.</p>
+        </div>
+      </section>
+
+      <h2><span lang="pt-BR">Bancos</span><span lang="en">Databases</span></h2>
+
+      <section id="databases">
+        <h3><span lang="pt-BR">Bancos compatíveis</span><span lang="en">Supported databases</span></h3>
+        <div lang="pt-BR">
+          <dl class="rows">
+            <div><dt>SQL Server</dt><dd>Login SQL, Windows, NTLM, Kerberos ou Microsoft Entra. Vale também para o Azure SQL e os endpoints SQL do Synapse e do Fabric.</dd></div>
+            <div><dt>PostgreSQL</dt><dd>Usuário e senha. TLS de <code>disable</code> a <code>verify-full</code>, com certificado CA próprio se precisar.</dd></div>
+            <div><dt>MySQL e MariaDB</dt><dd>Usuário e senha.</dd></div>
+            <div><dt>SQLite</dt><dd>Um arquivo do computador ou <code>:memory:</code>.</dd></div>
+            <div><dt>Databricks</dt><dd>OAuth no navegador ou access token, com catalog, schema e o HTTP path do SQL warehouse.</dd></div>
+            <div><dt>Elasticsearch, MongoDB e Azure Cosmos DB</dt><dd>Só leitura. <a href="#document-databases">Veja como consultar cada um</a>.</dd></div>
+          </dl>
+          <h4 id="sql-server">Qual login usar no SQL Server</h4>
+          <dl class="rows">
+            <div><dt>SQL Server</dt><dd>O login e a senha criados no próprio servidor.</dd></div>
+            <div><dt>Windows</dt><dd>O usuário que está logado no computador. Só aparece no Windows.</dd></div>
+            <div><dt>NTLM</dt><dd><code>DOMÍNIO\usuário</code> e a senha de rede, também no Linux e no macOS.</dd></div>
+            <div><dt>Kerberos</dt><dd><code>usuário@REALM</code> e a senha de rede, também no Linux e no macOS. O computador precisa alcançar o KDC do domínio.</dd></div>
+            <div><dt>Microsoft Entra</dt><dd>Login no navegador, com MFA.</dd></div>
+          </dl>
+          <p>Informe o endereço TCP e a porta. Para uma instância nomeada, peça a porta dela ao administrador e use o servidor sem <code>\INSTÂNCIA</code>. O LocalDB só funciona no Windows, com o login do Windows.</p>
+          <p>NTLM e Kerberos exigem TLS. Se a empresa usa uma CA própria, aponte o certificado PEM na janela da conexão.</p>
+        </div>
+        <div lang="en">
+          <dl class="rows">
+            <div><dt>SQL Server</dt><dd>SQL login, Windows, NTLM, Kerberos or Microsoft Entra. Azure SQL and the SQL endpoints of Synapse and Fabric work too.</dd></div>
+            <div><dt>PostgreSQL</dt><dd>User and password. TLS from <code>disable</code> to <code>verify-full</code>, with your own CA certificate if needed.</dd></div>
+            <div><dt>MySQL and MariaDB</dt><dd>User and password.</dd></div>
+            <div><dt>SQLite</dt><dd>A file on your computer or <code>:memory:</code>.</dd></div>
+            <div><dt>Databricks</dt><dd>OAuth in the browser or an access token, with catalog, schema and the HTTP path of the SQL warehouse.</dd></div>
+            <div><dt>Elasticsearch, MongoDB and Azure Cosmos DB</dt><dd>Read-only. <a href="#document-databases">See how to query each one</a>.</dd></div>
+          </dl>
+          <h4>Which SQL Server sign-in to use</h4>
+          <dl class="rows">
+            <div><dt>SQL Server</dt><dd>The login and password created on the server itself.</dd></div>
+            <div><dt>Windows</dt><dd>The user signed in to the computer. Only listed on Windows.</dd></div>
+            <div><dt>NTLM</dt><dd><code>DOMAIN\user</code> and the network password, on Linux and macOS as well.</dd></div>
+            <div><dt>Kerberos</dt><dd><code>user@REALM</code> and the network password, on Linux and macOS as well. The computer has to reach the domain’s KDC.</dd></div>
+            <div><dt>Microsoft Entra</dt><dd>Sign-in in the browser, with MFA.</dd></div>
+          </dl>
+          <p>Enter the TCP address and port. For a named instance, ask the administrator for its port and use the server without <code>\INSTANCE</code>. LocalDB only works on Windows, with the Windows sign-in.</p>
+          <p>NTLM and Kerberos require TLS. If your company runs its own CA, point to the PEM certificate in the connection dialog.</p>
+        </div>
+      </section>
+
+      <section id="document-databases">
+        <h3><span lang="pt-BR">Elasticsearch, MongoDB e Cosmos DB</span><span lang="en">Elasticsearch, MongoDB and Cosmos DB</span></h3>
+        <div lang="pt-BR">
+          <p>Nos três, o DataPyn só lê. O resultado vira DataFrame como em qualquer outro banco e pode ir para um arquivo ou para uma tabela de um banco relacional.</p>
+          <h4>Elasticsearch</h4>
+          <p>Informe o endpoint HTTP ou HTTPS e entre com usuário e senha ou API key. A consulta usa o SQL do próprio Elasticsearch, e índice com hífen vai entre aspas.</p>
+          <div class="block"><p class="sql">SQL</p><pre tabindex="0"><code>SELECT status, COUNT(*) AS total
+FROM "pedidos-2026"
+GROUP BY status</code></pre></div>
+          <h4>MongoDB</h4>
+          <p>Cole a URI <code>mongodb://</code> ou <code>mongodb+srv://</code> e preencha usuário e senha nos campos da janela. O bloco aceita <code>SELECT</code> em uma collection, com campos aninhados, <code>WHERE</code>, <code>ORDER BY</code>, <code>LIMIT</code> e <code>OFFSET</code>. Para juntar collections ou agregar, traga os dados e use pandas.</p>
+          <div class="block"><p class="sql">SQL</p><pre tabindex="0"><code>SELECT p.cliente.nome, p.total
+FROM pedidos p
+WHERE p.status = 'pago'
+ORDER BY p.total DESC
+LIMIT 100</code></pre></div>
+          <h4>Azure Cosmos DB</h4>
+          <p>Na API NoSQL, use o endpoint HTTPS com a chave da conta ou o Microsoft Entra e escolha o banco e o container. A consulta é o SQL nativo do Cosmos, como <code>SELECT * FROM c</code>, e consome RUs da conta. Na API MongoDB, siga os passos do MongoDB.</p>
+        </div>
+        <div lang="en">
+          <p>DataPyn only reads from these three. The result becomes a DataFrame like in any other database, and it can go to a file or to a table in a relational database.</p>
+          <h4>Elasticsearch</h4>
+          <p>Enter the HTTP or HTTPS endpoint and sign in with user and password or an API key. Queries use Elasticsearch’s own SQL, and an index with a hyphen goes in quotes.</p>
+          <div class="block"><p class="sql">SQL</p><pre tabindex="0"><code>SELECT status, COUNT(*) AS total
+FROM "orders-2026"
+GROUP BY status</code></pre></div>
+          <h4>MongoDB</h4>
+          <p>Paste the <code>mongodb://</code> or <code>mongodb+srv://</code> URI and enter user and password in their own fields. The block takes a <code>SELECT</code> on one collection, with nested fields, <code>WHERE</code>, <code>ORDER BY</code>, <code>LIMIT</code> and <code>OFFSET</code>. To join collections or aggregate, bring the data in and use pandas.</p>
+          <div class="block"><p class="sql">SQL</p><pre tabindex="0"><code>SELECT o.customer.name, o.total
+FROM orders o
+WHERE o.status = 'paid'
+ORDER BY o.total DESC
+LIMIT 100</code></pre></div>
+          <h4>Azure Cosmos DB</h4>
+          <p>With the NoSQL API, use the HTTPS endpoint with the account key or Microsoft Entra, then choose the database and the container. Queries use Cosmos DB’s native SQL, such as <code>SELECT * FROM c</code>, and consume your account’s RUs. With the MongoDB API, follow the MongoDB steps.</p>
+        </div>
+      </section>
+
+      <section id="ssh">
+        <h3><span lang="pt-BR">Túnel SSH</span><span lang="en">SSH tunnel</span></h3>
+        <div lang="pt-BR">
+          <p>Quando o banco só aceita conexões de dentro da rede, o DataPyn abre o túnel por você. Funciona com PostgreSQL, MySQL, MariaDB e SQL Server, sem precisar de um cliente SSH instalado.</p>
+          <ol>
+            <li>Em <b>Configurações → Túneis SSH</b>, cadastre o servidor e escolha entre senha e chave privada, em formato OpenSSH ou PEM.</li>
+            <li>Clique em <b>Testar túnel</b>. Na primeira vez, o DataPyn mostra a impressão digital SHA-256 do servidor para você conferir. Se ela mudar depois, a conexão é bloqueada.</li>
+            <li>Na janela da conexão, escolha o túnel. O endereço do banco é o que o servidor SSH enxerga: <code>127.0.0.1</code>, por exemplo, é o próprio servidor SSH.</li>
+          </ol>
+          <figure class="narrow">
+            <picture>
+              <source media="(max-width: 760px)" srcset="assets/app/ssh-pt-m.webp" width="760" height="1252">
+              <img class="shot" src="assets/app/ssh-pt.webp" width="1016" height="1216" loading="lazy" alt="Janela Novo túnel SSH: nome Servidor de salto, servidor ssh.exemplo.com.br, porta 22, usuário ana, autenticação por chave privada e passphrase opcional.">
+            </picture>
+          </figure>
+          <p>A senha e a passphrase ficam no cofre do sistema. O arquivo da chave continua onde está, e o <code>ssh-agent</code> não é usado.</p>
+        </div>
+        <div lang="en">
+          <p>When the database only takes connections from inside its network, DataPyn opens the tunnel for you. It works with PostgreSQL, MySQL, MariaDB and SQL Server, with no SSH client to install.</p>
+          <ol>
+            <li>In <b>Settings → SSH tunnels</b>, add the server and choose between a password and a private key in OpenSSH or PEM format.</li>
+            <li>Click <b>Test tunnel</b>. The first time, DataPyn shows the server’s SHA-256 fingerprint for you to check. If it changes later, the connection is blocked.</li>
+            <li>In the connection dialog, pick the tunnel. The database address is the one the SSH server sees: <code>127.0.0.1</code>, for example, is the SSH server itself.</li>
+          </ol>
+          <figure class="narrow">
+            <picture>
+              <source media="(max-width: 760px)" srcset="assets/app/ssh-en-m.webp" width="760" height="1252">
+              <img class="shot" src="assets/app/ssh-en.webp" width="1016" height="1216" loading="lazy" alt="New SSH tunnel dialog: name Jump server, server ssh.example.com, port 22, user ana, private key authentication and an optional passphrase.">
+            </picture>
+          </figure>
+          <p>The password and the passphrase stay in your system’s vault. The key file stays where it is, and <code>ssh-agent</code> is not used.</p>
+        </div>
+      </section>
+
+      <section id="recovery">
+        <h3><span lang="pt-BR">Se a conexão cair</span><span lang="en">If the connection drops</span></h3>
+        <div lang="pt-BR">
+          <p>O DataPyn reconecta na mesma aba e mantém o código, as variáveis e os resultados. Se não conseguir, aparece um botão para tentar de novo.</p>
+          <p>Um comando que já tinha sido enviado nunca é repetido sozinho, porque não há como saber se o servidor terminou de executar. Confira no banco antes de rodar outra vez. A repetição automática da aba também para.</p>
+          <p>Transação aberta, tabela temporária e SQLite em memória se perdem com a conexão. Nesses casos o DataPyn pergunta antes de abrir outra.</p>
+        </div>
+        <div lang="en">
+          <p>DataPyn reconnects in the same tab and keeps your code, variables and results. If it cannot, a button lets you try again.</p>
+          <p>A command that had already been sent is never repeated on its own, because there is no way to know whether the server finished it. Check the database before running it again. Timed runs in that tab stop too.</p>
+          <p>An open transaction, a temporary table and an in-memory SQLite database are lost with the connection. In those cases DataPyn asks before opening a new one.</p>
+        </div>
+      </section>
+
+      <h2><span lang="pt-BR">Resultados</span><span lang="en">Results</span></h2>
+
+      <section id="results">
+        <h3><span lang="pt-BR">Grade</span><span lang="en">Grid</span></h3>
+        <div lang="pt-BR">
+          <p>A grade abre com as primeiras 100 linhas. <b>Mostrar todas</b> traz o resto, mesmo em resultados de milhões de linhas. O limite inicial fica em <b>Configurações → Geral</b>.</p>
+          <p>Clique no cabeçalho para selecionar a coluna e na seta para ordenar. O botão direito filtra e formata como número, moeda, percentual ou data. O campo <b>Filtrar valores…</b> procura em todas as colunas.</p>
+          <figure class="mid"><img class="shot" src="assets/app/grid-pt-m.webp" width="1200" height="884" loading="lazy" alt="Coluna valor inteira selecionada na grade e, ao lado, o Resumo: 2.486.310 linhas, soma 274.705.859,7, média 110,487373, mínimo 5,14, máximo 1.383,52 e mediana 95,31."></figure>
+          <p>O <b>Resumo</b> acompanha a seleção: soma, média, mediana, mínimo, máximo, desvio padrão, nulos e valores distintos.</p>
+          <p><kbd>Ctrl+C</kbd> copia a seleção e <kbd>Ctrl+Shift+C</kbd> copia com os cabeçalhos, até 200 mil células. O menu <b>Copiar</b> também monta JSON e <code>INSERT</code>.</p>
+          <h4>Variáveis</h4>
+          <p>O painel <b>Variáveis</b> lista o que existe na sessão, com tipo e prévia. Dois cliques abrem os detalhes, e DataFrames e Series podem ir para a grade.</p>
+        </div>
+        <div lang="en">
+          <p>The grid opens with the first 100 rows. <b>Show all</b> brings in the rest, even for results with millions of rows. The starting limit is in <b>Settings → General</b>.</p>
+          <p>Click a header to select the column and its arrow to sort. Right-click to filter or to format as number, currency, percentage or date. <b>Filter values…</b> searches every column.</p>
+          <figure class="mid"><img class="shot" src="assets/app/grid-en-m.webp" width="1200" height="884" loading="lazy" alt="The whole amount column selected in the grid and, beside it, its summary: 2,486,310 rows, sum 274,705,859.7, mean 110.487373 and median 95.31."></figure>
+          <p>The <b>Summary</b> follows your selection: sum, mean, median, minimum, maximum, standard deviation, nulls and distinct values.</p>
+          <p><kbd>Ctrl+C</kbd> copies the selection and <kbd>Ctrl+Shift+C</kbd> copies it with headers, up to 200,000 cells. The <b>Copy</b> menu also builds JSON and <code>INSERT</code> statements.</p>
+          <h4>Variables</h4>
+          <p>The <b>Variables</b> panel lists what exists in the session, with type and preview. Double-click to see the details. DataFrames and Series can be opened in the grid.</p>
+        </div>
+      </section>
+
+      <section id="visualization">
+        <h3><span lang="pt-BR">Gráficos</span><span lang="en">Charts</span></h3>
+        <div lang="pt-BR">
+          <p>No painel de resultados, clique em <b>Gráfico</b> e escolha o tipo e as colunas. Há barras, linhas, área, dispersão e pizza, com soma, média, mediana, contagem, mínimo ou máximo.</p>
+          <figure class="mid"><img class="shot" src="assets/app/chart-pt-m.webp" width="1230" height="1085" loading="lazy" alt="Gráfico de barras empilhadas montado no DataPyn: vendas por mês e canal, de julho de 2025 a novembro de 2026."></figure>
+          <p>A conta usa o resultado inteiro, ou só o que você filtrou ou selecionou. Dá para agrupar, empilhar e mostrar em percentual, com até 50 colunas no eixo Y.</p>
+          <p>O gráfico fica salvo na aba e sai como PNG, JPG, HTML ou JSON. Se preferir código, figuras do Plotly e do matplotlib feitas em um bloco Python aparecem no mesmo painel.</p>
+        </div>
+        <div lang="en">
+          <p>In the results panel, click <b>Chart</b> and pick the type and the columns. There are bar, line, area, scatter and pie charts, with sum, mean, median, count, minimum or maximum.</p>
+          <figure class="mid"><img class="shot" src="assets/app/chart-en-m.webp" width="1230" height="1163" loading="lazy" alt="Stacked bar chart built in DataPyn: sales by month and channel, from July 2025 to November 2026."></figure>
+          <p>The math uses the whole result, or just what you filtered or selected. You can group, stack and show percentages, with up to 50 columns on the Y axis.</p>
+          <p>The chart is saved with the tab and exports to PNG, JPG, HTML or JSON. If you prefer code, Plotly and matplotlib figures made in a Python block show up in the same panel.</p>
+        </div>
+      </section>
+
+      <section id="import-export">
+        <h3><span lang="pt-BR">Importar e exportar</span><span lang="en">Import and export</span></h3>
+        <div lang="pt-BR">
+          <h4>Trazer um arquivo</h4>
+          <p>Arraste CSV, TSV, TXT, JSON, Excel ou Parquet para a janela, ou clique em <b>Importar dados</b>. O arquivo vira um DataFrame, e o código Python da leitura fica em um bloco para você ajustar ou repetir.</p>
+          <h4>Levar o resultado</h4>
+          <p><b>Exportar</b> salva CSV, TSV, TXT, Excel, JSON, Parquet ou SQL, em um arquivo ou na área de transferência. No Excel, códigos com zeros à esquerda e números com mais de 15 dígitos saem como texto, para não perder dígito.</p>
+          <p>Se o resultado é grande demais para abrir, use <b>Baixar consulta</b>, no menu do bloco. Ele grava direto em CSV ou Parquet.</p>
+          <h4>Gravar em outro banco</h4>
+          <p><b>Para tabela</b> manda o DataFrame para uma tabela de qualquer conexão relacional. Se ela já existir, você escolhe entre falhar, acrescentar e substituir.</p>
+          <figure>
+            <picture>
+              <source media="(max-width: 760px)" srcset="assets/app/to-table-pt-m.webp" width="792" height="1212">
+              <img class="shot" src="assets/app/to-table-pt.webp" width="1596" height="936" loading="lazy" alt="Janela Exportar para tabela: o DataFrame pedidos_por_uf, com 15 linhas e 4 colunas, vai para a tabela pedidos_por_uf do PostgreSQL Marketing, acrescentando se ela existir, em lotes de 1000 linhas.">
+            </picture>
+          </figure>
+          <h4>Gerar o script</h4>
+          <p><b>Gerar SQL</b> monta o <code>CREATE TABLE</code> e os <code>INSERT</code>s no dialeto que você escolher: SQL Server, PostgreSQL, MySQL, MariaDB, SQLite ou Databricks. Nada é executado: o texto vai para a área de transferência, um arquivo ou um bloco novo.</p>
+          <figure>
+            <picture>
+              <source media="(max-width: 760px)" srcset="assets/app/script-pt-m.webp" width="792" height="1948">
+              <img class="shot" src="assets/app/script-pt.webp" width="1596" height="1604" loading="lazy" alt="Janela Gerar script SQL com o dialeto postgresql e a opção CREATE TABLE + INSERT. A prévia mostra a criação da tabela pedidos_por_uf e os primeiros INSERTs.">
+            </picture>
+          </figure>
+          <h4>Levar a análise</h4>
+          <p><kbd>Ctrl+Shift+E</kbd> exporta a aba como script Python, SQL ou notebook do Jupyter. O script Python usa SQLAlchemy e recebe a URL do banco por fora, sem senha no código.</p>
+          <p>No fim do painel <b>Variáveis</b>, <b>Exportar variáveis</b> grava vários DataFrames de uma vez em Parquet.</p>
+        </div>
+        <div lang="en">
+          <h4>Bring a file in</h4>
+          <p>Drag CSV, TSV, TXT, JSON, Excel or Parquet into the window, or click <b>Import data</b>. The file becomes a DataFrame, and the Python code that reads it goes into a block for you to adjust or run again.</p>
+          <h4>Take the result out</h4>
+          <p><b>Export</b> saves CSV, TSV, TXT, Excel, JSON, Parquet or SQL, to a file or to the clipboard. In Excel, codes with leading zeros and numbers over 15 digits come out as text, so no digit is lost.</p>
+          <p>If the result is too big to open, use <b>Download query</b> in the block menu. It writes straight to CSV or Parquet.</p>
+          <h4>Write to another database</h4>
+          <p><b>To table</b> sends the DataFrame to a table in any relational connection. If the table exists, you choose between fail, append and replace.</p>
+          <figure>
+            <picture>
+              <source media="(max-width: 760px)" srcset="assets/app/to-table-en-m.webp" width="792" height="1212">
+              <img class="shot" src="assets/app/to-table-en.webp" width="1596" height="936" loading="lazy" alt="Export to table dialog: the orders_by_state DataFrame, 15 rows by 4 columns, goes to the orders_by_state table of the Marketing PostgreSQL connection, appending if it exists, in batches of 1000 rows.">
+            </picture>
+          </figure>
+          <h4>Generate the script</h4>
+          <p><b>Generate SQL</b> builds the <code>CREATE TABLE</code> and the <code>INSERT</code> statements in the dialect you choose: SQL Server, PostgreSQL, MySQL, MariaDB, SQLite or Databricks. Nothing is executed: the text goes to the clipboard, a file or a new block.</p>
+          <figure>
+            <picture>
+              <source media="(max-width: 760px)" srcset="assets/app/script-en-m.webp" width="792" height="1880">
+              <img class="shot" src="assets/app/script-en.webp" width="1596" height="1604" loading="lazy" alt="Generate SQL script dialog with the postgresql dialect and CREATE TABLE + INSERT selected. The preview shows the orders_by_state table being created and the first INSERT statements.">
+            </picture>
+          </figure>
+          <h4>Take the analysis with you</h4>
+          <p><kbd>Ctrl+Shift+E</kbd> exports the tab as a Python script, SQL or a Jupyter notebook. The Python script uses SQLAlchemy and gets the database URL from outside, with no password in the code.</p>
+          <p>At the end of the <b>Variables</b> panel, you can export several DataFrames to Parquet at once.</p>
+        </div>
+      </section>
+
+      <h2><span lang="pt-BR">No dia a dia</span><span lang="en">Everyday use</span></h2>
+
+      <section id="files">
+        <h3><span lang="pt-BR">Salvar e reabrir</span><span lang="en">Save and reopen</span></h3>
+        <div lang="pt-BR">
+          <p><kbd>Ctrl+S</kbd> salva a aba em um arquivo <code>.dpw</code>, com os blocos, os parâmetros, os gráficos e a conexão de cada bloco, sem senhas e sem os dados. O DataPyn também abre e salva <code>.sql</code>, <code>.py</code> e <code>.ipynb</code>.</p>
+          <p>Mesmo sem salvar, o que você digita fica guardado. Ao abrir o app de novo, as abas voltam como estavam, sem executar nada.</p>
+          <p>Fechou a aba errada? <kbd>Ctrl+Shift+T</kbd> traz de volta as últimas 50, até você fechar o app. O código e a conexão voltam. Para ter os dados, rode os blocos outra vez.</p>
+          <p>Para manter os DataFrames de um dia para o outro, abra <b>Armazenamento de variáveis</b>, no painel <b>Variáveis</b>, e ligue a gravação em Parquet. Ela vem desligada.</p>
+        </div>
+        <div lang="en">
+          <p><kbd>Ctrl+S</kbd> saves the tab to a <code>.dpw</code> file with its blocks, parameters, charts and the connection of each block, without passwords and without the data. DataPyn also opens and saves <code>.sql</code>, <code>.py</code> and <code>.ipynb</code>.</p>
+          <p>Even without saving, what you type is kept. When you open the app again, the tabs come back as they were, and nothing is run.</p>
+          <p>Closed the wrong tab? <kbd>Ctrl+Shift+T</kbd> brings back the last 50, until you quit the app. The code and the connection return. To get the data, run the blocks again.</p>
+          <p>To keep your DataFrames from one day to the next, open <b>Variable storage</b> in the <b>Variables</b> panel and turn on saving to Parquet. It is off by default.</p>
+        </div>
+      </section>
+
+      <section id="timer">
+        <h3><span lang="pt-BR">Repetir de tempos em tempos</span><span lang="en">Run on a timer</span></h3>
+        <div lang="pt-BR">
+          <p>Na barra da aba, informe o intervalo em segundos e clique em <b>Repetir</b>. A aba roda todos os blocos nesse ritmo até você clicar em <b>Parar repetição</b>. A contagem começa quando a rodada anterior termina, então uma nunca atropela a outra.</p>
+          <p>Com uma <a href="#notifications">notificação</a>, isso vira um vigia: a consulta roda a cada cinco minutos e só avisa quando encontra alguma coisa. O DataPyn precisa ficar aberto.</p>
+        </div>
+        <div lang="en">
+          <p>On the tab toolbar, type the interval in seconds and click the button next to it. The tab runs every block at that pace until you click it again. The countdown starts when the previous round ends, so rounds never overlap.</p>
+          <p>With a <a href="#notifications">notification</a>, this becomes a lookout: the query runs every five minutes and only speaks up when it finds something. DataPyn has to stay open.</p>
+        </div>
+      </section>
+
+      <section id="notifications">
+        <h3><span lang="pt-BR">Notificações</span><span lang="en">Notifications</span></h3>
+        <div lang="pt-BR">
+          <p>Quando uma execução termina e você está em outra aba ou em outro programa, o DataPyn avisa. Clicar no aviso leva ao bloco que rodou, sem executar de novo. O sino, no menu, guarda os últimos 100.</p>
+          <p>Dentro do sino, <b>Configurar notificações</b> dá a cada aba um título, uma mensagem e regras próprias. O aviso também pode ir para o Telegram e por e-mail.</p>
+          <figure>
+            <picture>
+              <source media="(max-width: 760px)" srcset="assets/app/rule-pt-m.webp" width="987" height="1333">
+              <img class="shot" src="assets/app/rule-pt.webp" width="1696" height="1480" loading="lazy" alt="Configuração de uma notificação com o título Pedidos travados, a mensagem “{{rows}} pedidos sem pagamento há mais de 2 horas” e uma regra: se {{rows}} for igual a 0, suprimir a notificação.">
+            </picture>
+          </figure>
+          <p>O texto aceita campos como <code>{{rows}}</code>, <code>{{block_name}}</code>, <code>{{connection}}</code>, <code>{{error}}</code> e <code>{{result[0][0]}}</code>, além de qualquer variável da sessão. As regras são lidas na ordem, e <b>Suprimir notificação</b> silencia todos os canais.</p>
+        </div>
+        <div lang="en">
+          <p>When a run finishes and you are in another tab or another program, DataPyn lets you know. Clicking the notification takes you to the block that ran, without running it again. The bell in the menu keeps the last 100.</p>
+          <p>Inside the bell, <b>Configure notifications</b> gives each tab its own title, message and rules. The notification can also go to Telegram and by email.</p>
+          <figure>
+            <picture>
+              <source media="(max-width: 760px)" srcset="assets/app/rule-en-m.webp" width="987" height="1333">
+              <img class="shot" src="assets/app/rule-en.webp" width="1696" height="1480" loading="lazy" alt="Settings for a notification titled Stuck orders, with the message “{{rows}} orders unpaid for over 2 hours” and one rule: if {{rows}} equals 0, suppress the notification.">
+            </picture>
+          </figure>
+          <p>The text takes fields such as <code>{{rows}}</code>, <code>{{block_name}}</code>, <code>{{connection}}</code>, <code>{{error}}</code> and <code>{{result[0][0]}}</code>, plus any variable in the session. Rules are read in order, and <b>Suppress notification</b> silences every channel.</p>
+        </div>
+      </section>
+
+      <section id="packages">
+        <h3><span lang="pt-BR">Pacotes Python</span><span lang="en">Python packages</span></h3>
+        <div lang="pt-BR">
+          <p>Em <b>Mais → Pacotes Python</b> você busca no PyPI, instala, atualiza e remove bibliotecas do Python que o DataPyn usa. Índices privados também funcionam, com usuário e senha ou token.</p>
+          <p>Se a biblioteca já tinha sido importada na aba, abra uma aba nova para usar a versão instalada.</p>
+        </div>
+        <div lang="en">
+          <p>In <b>More → Python packages</b> you can search PyPI and install, update or remove libraries in the Python that DataPyn uses. Private indexes work too, with user and password or a token.</p>
+          <p>If the tab had already imported the library, open a new tab to use the version you installed.</p>
+        </div>
+      </section>
+
+      <section id="workspaces">
+        <h3><span lang="pt-BR">Workspaces e painéis</span><span lang="en">Workspaces and panels</span></h3>
+        <div lang="pt-BR">
+          <p>Um workspace separa conexões, abas, configurações, atalhos e notificações. É útil para não misturar clientes, por exemplo. Crie e troque em <b>Mais → Workspace</b>. Os pacotes Python são os mesmos em todos.</p>
+          <p>Arraste os painéis pelas abas para dividir, agrupar, deixar flutuando ou abrir em outra janela, em outro monitor. <b>Exibir</b> lista todos eles, e <kbd>Ctrl+Shift+R</kbd> volta para a disposição original.</p>
+        </div>
+        <div lang="en">
+          <p>A workspace keeps its own connections, tabs, settings, shortcuts and notifications. It helps you keep clients apart, for example. Create and switch in <b>More → Workspace</b>. Python packages are the same in all of them.</p>
+          <p>Drag panels by their tabs to split, group, float or open them in another window, on another monitor. <b>View</b> lists them all, and <kbd>Ctrl+Shift+R</kbd> goes back to the original arrangement.</p>
+        </div>
+      </section>
+
+      <h2>Pynia</h2>
+
+      <section id="pynia">
+        <span id="copilot"></span>
+        <h3><span lang="pt-BR">O que é a Pynia</span><span lang="en">What Pynia is</span></h3>
+        <div lang="pt-BR">
+          <p>A Pynia é o chat do DataPyn. Quem responde é um agente que você já usa: Claude, Cursor, GitHub Copilot ou Codex. O DataPyn entrega a ele o contexto da aba e as ferramentas para consultar o banco, rodar blocos e montar gráficos.</p>
+          <p>O DataPyn é grátis. O agente usa a sua conta e o seu plano, e a cobrança dele, quando existe, é com ele. O que você pergunta e o que ele lê para responder vão para o serviço desse agente.</p>
+        </div>
+        <div lang="en">
+          <p>Pynia is DataPyn’s chat. The answers come from an agent you already use: Claude, Cursor, GitHub Copilot or Codex. DataPyn hands it the context of the tab and the tools to query the database, run blocks and build charts.</p>
+          <p>DataPyn is free. The agent uses your account and your plan, and any charges are between you and it. What you ask, and what it reads to answer you, goes to that agent’s service.</p>
+        </div>
+      </section>
+
+      <section id="pynia-setup">
+        <h3><span lang="pt-BR">Escolher o agente</span><span lang="en">Choosing the agent</span></h3>
+        <div lang="pt-BR">
+          <ol>
+            <li>No painel <b>Pynia</b>, clique na engrenagem para abrir <b>Agentes e configuração</b>.</li>
+            <li>Se o agente aparece como <b>Não instalado</b>, clique em <b>Instalar / atualizar</b>. Se aparece como <b>Requer login</b>, clique em <b>Copiar comando de login</b> e rode o comando no terminal.</li>
+            <li>Escolha o agente da aba. Depois da primeira mensagem ele fica com aquela conversa. Para usar outro, comece um <b>Novo chat</b>.</li>
+          </ol>
+        </div>
+        <div lang="en">
+          <ol>
+            <li>In the <b>Pynia</b> panel, click the gear to open <b>Agents and configuration</b>.</li>
+            <li>If the agent is listed as not installed, click <b>Install / update</b>. If it needs a login, click <b>Copy login command</b> and run the command in a terminal.</li>
+            <li>Pick the agent for the tab. After the first message it stays with that conversation. To use another one, start a <b>New chat</b>.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="pynia-chat">
+        <h3>Chat</h3>
+        <div lang="pt-BR">
+          <p>Cada aba tem a sua conversa. Você pode anexar até quatro arquivos, de até 4 MB cada, colar uma imagem e, quando o agente oferece, escolher o modelo e o nível de raciocínio.</p>
+          <figure class="narrow"><img class="shot" src="assets/app/pynia-pt-m.webp" width="804" height="800" loading="lazy" alt="Painel da Pynia. À pergunta “Qual canal deu mais retorno desde julho?”, ela responde que cada R$ 1 investido no WhatsApp voltou R$ 13,65 em vendas e diz que deixou a conta no bloco retorno."><figcaption>Demonstração com dados fictícios e resposta roteirizada.</figcaption></figure>
+          <p>O código da resposta vem com os botões <b>Copiar</b> e <b>Novo bloco</b>. Quando o agente pede permissão, aparece um cartão com <b>Permitir uma vez</b> e <b>Recusar</b>. O painel <b>Saída Pynia</b> mostra cada passo enquanto ele trabalha.</p>
+        </div>
+        <div lang="en">
+          <p>Each tab has its own conversation. You can attach up to four files, up to 4 MB each, paste an image and, when the agent offers it, choose the model and the reasoning level.</p>
+          <figure class="narrow"><img class="shot" src="assets/app/pynia-en-m.webp" width="804" height="800" loading="lazy" alt="Pynia panel. Asked “Which channel paid off best since July?”, it answers that every $1 spent on WhatsApp brought back $13.65 in sales and says the math is in the roas block."><figcaption>Demo with made-up data and a scripted answer.</figcaption></figure>
+          <p>Code in the answer comes with <b>Copy</b> and <b>New block</b> buttons. When the agent asks for permission, a card shows up with <b>Allow once</b> and <b>Reject</b>. The <b>Pynia Output</b> panel shows each step while it works.</p>
+        </div>
+      </section>
+
+      <section id="pynia-tools">
+        <h3><span lang="pt-BR">O que ela consegue fazer</span><span lang="en">What it can do</span></h3>
+        <div lang="pt-BR">
+          <p>Estas são as ferramentas que o agente recebe. Você descreve o que quer, e ele escolhe qual usar.</p>
+          <dl class="rows">
+            <div><dt><code>datapyn_snapshot</code></dt><dd>Lê a aba, os blocos, o schema e as variáveis</dd></div>
+            <div><dt><code>datapyn_inspect</code></dt><dd>Abre o código ou o resultado de um bloco, uma variável ou a sua seleção</dd></div>
+            <div><dt><code>datapyn_query</code></dt><dd>Roda SQL ou Python sem criar um bloco</dd></div>
+            <div><dt><code>datapyn_run</code></dt><dd>Roda um bloco, escreve um bloco e roda, ou roda a aba toda</dd></div>
+            <div><dt><code>datapyn_edit</code></dt><dd>Altera, renomeia e exclui blocos, e desfaz a última alteração que fez</dd></div>
+            <div><dt><code>datapyn_blocks</code></dt><dd>Cria blocos e abas</dd></div>
+            <div><dt><code>datapyn_database</code></dt><dd>Lista as conexões, conecta a aba, lê schemas e amostras de tabelas</dd></div>
+            <div><dt><code>datapyn_chart</code></dt><dd>Cria, altera e exporta gráficos</dd></div>
+            <div><dt><code>datapyn_notify</code></dt><dd>Avisa quando termina</dd></div>
+          </dl>
+          <p>Um comando destrutivo pedido por ela passa pela <a href="#sql-safety">mesma confirmação</a>, e quem aprova é você.</p>
+        </div>
+        <div lang="en">
+          <p>These are the tools the agent gets. You describe what you want, and it picks which one to use.</p>
+          <dl class="rows">
+            <div><dt><code>datapyn_snapshot</code></dt><dd>Reads the tab, its blocks, the schema and the variables</dd></div>
+            <div><dt><code>datapyn_inspect</code></dt><dd>Opens the code or the result of a block, a variable or your selection</dd></div>
+            <div><dt><code>datapyn_query</code></dt><dd>Runs SQL or Python without creating a block</dd></div>
+            <div><dt><code>datapyn_run</code></dt><dd>Runs a block, writes a block and runs it, or runs the whole tab</dd></div>
+            <div><dt><code>datapyn_edit</code></dt><dd>Changes, renames and deletes blocks, and undoes its last change</dd></div>
+            <div><dt><code>datapyn_blocks</code></dt><dd>Creates blocks and tabs</dd></div>
+            <div><dt><code>datapyn_database</code></dt><dd>Lists connections, connects the tab, reads schemas and table samples</dd></div>
+            <div><dt><code>datapyn_chart</code></dt><dd>Creates, changes and exports charts</dd></div>
+            <div><dt><code>datapyn_notify</code></dt><dd>Lets you know when it is done</dd></div>
+          </dl>
+          <p>A destructive command it asks for goes through the <a href="#sql-safety">same confirmation</a>, and you are the one who approves it.</p>
+        </div>
+      </section>
+
+      <section id="pynia-prompts">
+        <h3><span lang="pt-BR">Exemplos de pedidos</span><span lang="en">Example requests</span></h3>
+        <div lang="pt-BR">
+          <ul class="asks">
+            <li>Quais tabelas têm dados de cliente e como elas se ligam?</li>
+            <li>Explica o que este bloco faz e onde ele pode estar lento.</li>
+            <li>Compara as vendas deste mês com as do mês passado, por canal, e monta um gráfico.</li>
+            <li>Corrige o erro deste bloco.</li>
+            <li>Junta estes três blocos em uma consulta só.</li>
+          </ul>
+        </div>
+        <div lang="en">
+          <ul class="asks">
+            <li>Which tables hold customer data, and how do they relate?</li>
+            <li>Explain what this block does and where it might be slow.</li>
+            <li>Compare this month’s sales with last month’s, by channel, and build a chart.</li>
+            <li>Fix the error in this block.</li>
+            <li>Merge these three blocks into a single query.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="pynia-autocomplete">
+        <h3><span lang="pt-BR">Sugestões no editor</span><span lang="en">Suggestions in the editor</span></h3>
+        <div lang="pt-BR">
+          <p>Em <b>Configurações → Aparência e editor</b>, ligue <b>Sugestões inline da Pynia</b> para ver a continuação do código em cinza enquanto digita. <kbd>Tab</kbd> aceita e <kbd>Ctrl+.</kbd> pede uma sugestão na hora.</p>
+          <p>O autocomplete de tabelas, colunas e Python não depende disso. Ele roda no seu computador e continua funcionando sem agente nenhum.</p>
+        </div>
+        <div lang="en">
+          <p>On the first tab of <b>Settings</b>, turn on Pynia’s inline suggestions to see the rest of the code in gray as you type. <kbd>Tab</kbd> accepts it and <kbd>Ctrl+.</kbd> asks for a suggestion right away.</p>
+          <p>Autocomplete for tables, columns and Python does not depend on this. It runs on your computer and keeps working with no agent at all.</p>
+        </div>
+      </section>
+
+      <h2><span lang="pt-BR">Referência</span><span lang="en">Reference</span></h2>
+
+      <section id="shortcuts">
+        <h3><span lang="pt-BR">Atalhos</span><span lang="en">Shortcuts</span></h3>
+        <div lang="pt-BR">
+          <p>Todos podem ser trocados em <b>Configurações → Atalhos</b>. No macOS, a tecla <kbd>Cmd</kbd> faz o papel do <kbd>Ctrl</kbd>.</p>
+          <h4>Executar</h4>
+          <dl class="rows">
+            <div><dt><kbd>F5</kbd>, <kbd>Ctrl+Enter</kbd></dt><dd>Rodar a seleção ou o bloco</dd></div>
+            <div><dt><kbd>Shift+Enter</kbd></dt><dd>Rodar e ir para o próximo bloco</dd></div>
+            <div><dt><kbd>Ctrl+F5</kbd></dt><dd>Rodar todos os blocos</dd></div>
+            <div><dt><kbd>Esc</kbd></dt><dd>Cancelar</dd></div>
+            <div><dt><kbd>Ctrl+Shift+L</kbd></dt><dd>Limpar os resultados</dd></div>
+          </dl>
+          <h4>Editor</h4>
+          <dl class="rows">
+            <div><dt><kbd>Ctrl+Shift+B</kbd></dt><dd>Novo bloco</dd></div>
+            <div><dt><kbd>Ctrl+Espaço</kbd></dt><dd>Abrir as sugestões</dd></div>
+            <div><dt><kbd>Ctrl+.</kbd></dt><dd>Pedir uma sugestão, da Pynia se ela estiver ligada</dd></div>
+            <div><dt><kbd>Alt+F1</kbd></dt><dd>Informações da tabela sob o cursor</dd></div>
+            <div><dt><kbd>Ctrl+Shift+F</kbd></dt><dd>Formatar o código</dd></div>
+            <div><dt><kbd>Ctrl+F</kbd>, <kbd>Ctrl+H</kbd></dt><dd>Buscar, substituir</dd></div>
+            <div><dt><kbd>Ctrl+D</kbd></dt><dd>Duplicar a linha</dd></div>
+            <div><dt><kbd>Ctrl+L</kbd>, <kbd>Ctrl+Shift+K</kbd></dt><dd>Recortar, apagar a linha</dd></div>
+            <div><dt><kbd>Ctrl+U</kbd>, <kbd>Ctrl+Shift+U</kbd></dt><dd>Minúsculas, maiúsculas</dd></div>
+          </dl>
+          <h4>Abas e arquivos</h4>
+          <dl class="rows">
+            <div><dt><kbd>Ctrl+T</kbd>, <kbd>Ctrl+N</kbd></dt><dd>Nova aba</dd></div>
+            <div><dt><kbd>Ctrl+W</kbd></dt><dd>Fechar a aba</dd></div>
+            <div><dt><kbd>Ctrl+Shift+T</kbd></dt><dd>Reabrir a última aba fechada</dd></div>
+            <div><dt><kbd>Ctrl+O</kbd></dt><dd>Abrir um arquivo</dd></div>
+            <div><dt><kbd>Ctrl+S</kbd>, <kbd>Ctrl+Shift+S</kbd></dt><dd>Salvar, salvar como</dd></div>
+            <div><dt><kbd>Ctrl+Shift+E</kbd></dt><dd>Exportar como script</dd></div>
+            <div><dt><kbd>Ctrl+Shift+C</kbd></dt><dd>Copiar o resultado com cabeçalhos</dd></div>
+          </dl>
+          <h4>Conexões e janela</h4>
+          <dl class="rows">
+            <div><dt><kbd>Ctrl+Shift+D</kbd></dt><dd>Conectar a aba</dd></div>
+            <div><dt><kbd>Ctrl+Shift+M</kbd></dt><dd>Gerenciar conexões</dd></div>
+            <div><dt><kbd>Ctrl+Alt+R</kbd></dt><dd>Atualizar o schema</dd></div>
+            <div><dt><kbd>Ctrl+,</kbd></dt><dd>Configurações</dd></div>
+            <div><dt><kbd>Ctrl+Shift+R</kbd></dt><dd>Voltar os painéis para o lugar</dd></div>
+            <div><dt><kbd>Ctrl+Shift+Alt+R</kbd></dt><dd>Voltar também os tamanhos</dd></div>
+            <div><dt><kbd>Ctrl+Q</kbd></dt><dd>Sair</dd></div>
+          </dl>
+        </div>
+        <div lang="en">
+          <p>You can change all of them in <b>Settings → Shortcuts</b>. On macOS, <kbd>Cmd</kbd> does the job of <kbd>Ctrl</kbd>.</p>
+          <h4>Running</h4>
+          <dl class="rows">
+            <div><dt><kbd>F5</kbd>, <kbd>Ctrl+Enter</kbd></dt><dd>Run the selection or the block</dd></div>
+            <div><dt><kbd>Shift+Enter</kbd></dt><dd>Run and move to the next block</dd></div>
+            <div><dt><kbd>Ctrl+F5</kbd></dt><dd>Run every block</dd></div>
+            <div><dt><kbd>Esc</kbd></dt><dd>Cancel</dd></div>
+            <div><dt><kbd>Ctrl+Shift+L</kbd></dt><dd>Clear the results</dd></div>
+          </dl>
+          <h4>Editor</h4>
+          <dl class="rows">
+            <div><dt><kbd>Ctrl+Shift+B</kbd></dt><dd>New block</dd></div>
+            <div><dt><kbd>Ctrl+Space</kbd></dt><dd>Open suggestions</dd></div>
+            <div><dt><kbd>Ctrl+.</kbd></dt><dd>Ask for a suggestion, from Pynia if it is on</dd></div>
+            <div><dt><kbd>Alt+F1</kbd></dt><dd>Details of the table under the cursor</dd></div>
+            <div><dt><kbd>Ctrl+Shift+F</kbd></dt><dd>Format the code</dd></div>
+            <div><dt><kbd>Ctrl+F</kbd>, <kbd>Ctrl+H</kbd></dt><dd>Find, replace</dd></div>
+            <div><dt><kbd>Ctrl+D</kbd></dt><dd>Duplicate the line</dd></div>
+            <div><dt><kbd>Ctrl+L</kbd>, <kbd>Ctrl+Shift+K</kbd></dt><dd>Cut, delete the line</dd></div>
+            <div><dt><kbd>Ctrl+U</kbd>, <kbd>Ctrl+Shift+U</kbd></dt><dd>Lowercase, uppercase</dd></div>
+          </dl>
+          <h4>Tabs and files</h4>
+          <dl class="rows">
+            <div><dt><kbd>Ctrl+T</kbd>, <kbd>Ctrl+N</kbd></dt><dd>New tab</dd></div>
+            <div><dt><kbd>Ctrl+W</kbd></dt><dd>Close the tab</dd></div>
+            <div><dt><kbd>Ctrl+Shift+T</kbd></dt><dd>Reopen the last closed tab</dd></div>
+            <div><dt><kbd>Ctrl+O</kbd></dt><dd>Open a file</dd></div>
+            <div><dt><kbd>Ctrl+S</kbd>, <kbd>Ctrl+Shift+S</kbd></dt><dd>Save, save as</dd></div>
+            <div><dt><kbd>Ctrl+Shift+E</kbd></dt><dd>Export as a script</dd></div>
+            <div><dt><kbd>Ctrl+Shift+C</kbd></dt><dd>Copy the result with headers</dd></div>
+          </dl>
+          <h4>Connections and window</h4>
+          <dl class="rows">
+            <div><dt><kbd>Ctrl+Shift+D</kbd></dt><dd>Connect the tab</dd></div>
+            <div><dt><kbd>Ctrl+Shift+M</kbd></dt><dd>Manage connections</dd></div>
+            <div><dt><kbd>Ctrl+Alt+R</kbd></dt><dd>Reload the schema</dd></div>
+            <div><dt><kbd>Ctrl+,</kbd></dt><dd>Settings</dd></div>
+            <div><dt><kbd>Ctrl+Shift+R</kbd></dt><dd>Put the panels back</dd></div>
+            <div><dt><kbd>Ctrl+Shift+Alt+R</kbd></dt><dd>Reset their sizes too</dd></div>
+            <div><dt><kbd>Ctrl+Q</kbd></dt><dd>Quit</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section id="privacy">
+        <h3><span lang="pt-BR">Privacidade</span><span lang="en">Privacy</span></h3>
+        <div lang="pt-BR">
+          <p>Senhas e tokens salvos ficam no cofre do sistema operacional. Eles não entram nos arquivos <code>.dpw</code>, nas conexões exportadas nem nos scripts.</p>
+          <p>A telemetria vem desligada. Se você ligar em <b>Configurações → Telemetria</b>, o DataPyn envia o tipo do evento, a versão, o sistema, o tipo do banco, o resultado, a categoria do erro, a duração, o número da tentativa e a faixa de quantidade de linhas. SQL, Python, dados, nomes, endereços e caminhos nunca são enviados.</p>
+          <p>Seus workspaces ficam nestas pastas:</p>
+          <dl class="rows">
+            <div><dt>Windows</dt><dd><code>%LOCALAPPDATA%\app.datapyn.tauri</code></dd></div>
+            <div><dt>macOS</dt><dd><code>~/Library/Application Support/app.datapyn.tauri</code></dd></div>
+            <div><dt>Linux</dt><dd><code>~/.local/share/app.datapyn.tauri</code></dd></div>
+          </dl>
+        </div>
+        <div lang="en">
+          <p>Saved passwords and tokens stay in your operating system’s vault. They are not written to <code>.dpw</code> files, exported connections or scripts.</p>
+          <p>Telemetry is off by default. If you turn it on in <b>Settings → Telemetry</b>, DataPyn sends the type of event, the version, the system, the type of database, the outcome, the category of the error, the duration, the attempt number and a range for the number of rows. SQL, Python, data, names, addresses and paths are never sent.</p>
+          <p>Your workspaces live in these folders:</p>
+          <dl class="rows">
+            <div><dt>Windows</dt><dd><code>%LOCALAPPDATA%\app.datapyn.tauri</code></dd></div>
+            <div><dt>macOS</dt><dd><code>~/Library/Application Support/app.datapyn.tauri</code></dd></div>
+            <div><dt>Linux</dt><dd><code>~/.local/share/app.datapyn.tauri</code></dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section id="faq">
+        <h3><span lang="pt-BR">Perguntas frequentes</span><span lang="en">Common questions</span></h3>
+        <div lang="pt-BR">
+          <h4>Preciso ter Python instalado?</h4>
+          <p>Não. O DataPyn traz o dele e não mexe no que você já tem.</p>
+          <h4>Funciona sem internet?</h4>
+          <p>Funciona com bancos do seu computador e da sua rede, com autocomplete e tudo. A internet só faz falta para a Pynia, para instalar pacotes e para atualizar.</p>
+          <h4>Posso usar no trabalho?</h4>
+          <p>Pode. A licença é MIT, que permite uso comercial.</p>
+          <h4>O SQL Server não conecta no Linux ou no macOS. O que falta?</h4>
+          <p>Quase sempre é o driver ODBC da Microsoft, que não vem no pacote desses sistemas. Os comandos estão na página de downloads, para <a href="downloads.html#linux">Linux</a> e <a href="downloads.html#macos">macOS</a>. NTLM e Kerberos não usam esse driver.</p>
+          <h4>Eu usava a versão antiga, em PyQt6. Como trago minhas conexões?</h4>
+          <p>Em <b>Configurações → Importar e exportar</b>, escolha a pasta do workspace antigo. O DataPyn mostra o que encontrou antes de aplicar. As senhas não vêm junto, então digite cada uma na primeira conexão.</p>
+          <h4>Achei um erro. Onde aviso?</h4>
+          <p>Nas <a href="https://github.com/natharuc/datapyn/issues">issues do GitHub</a>, com a versão que aparece em <b>Mais → Sobre</b>, o seu sistema e os passos para repetir. Não cole senhas nem dados reais.</p>
+        </div>
+        <div lang="en">
+          <h4>Do I need Python installed?</h4>
+          <p>No. DataPyn brings its own and leaves yours alone.</p>
+          <h4>Does it work offline?</h4>
+          <p>It works with databases on your computer and on your network, autocomplete included. You only need the internet for Pynia, for installing packages and for updates.</p>
+          <h4>Can I use it at work?</h4>
+          <p>Yes. The license is MIT, which allows commercial use.</p>
+          <h4>SQL Server does not connect on Linux or macOS. What is missing?</h4>
+          <p>Most of the time it is the Microsoft ODBC driver, which is not in the packages for those systems. The commands are on the downloads page, for <a href="downloads.html#linux">Linux</a> and <a href="downloads.html#macos">macOS</a>. NTLM and Kerberos do not use that driver.</p>
+          <h4>I used the old PyQt6 version. How do I bring my connections?</h4>
+          <p>In <b>Settings → Import and export</b>, pick the folder of the old workspace. DataPyn shows what it found before applying it. Passwords do not come along, so type each one the first time you connect.</p>
+          <h4>I found a bug. Where do I report it?</h4>
+          <p>In the <a href="https://github.com/natharuc/datapyn/issues">GitHub issues</a>, with the version shown in <b>More → About</b>, your system and the steps to repeat it. Do not paste passwords or real data.</p>
+        </div>
+      </section>
+
+      </article>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span class="foot-brand">DataPyn</span>
+      <nav aria-label="Footer" data-pt="Rodapé" data-pt-attr="aria-label">
+        <a href="docs.html"><span lang="pt-BR">Documentação</span><span lang="en">Docs</span></a>
+        <a href="downloads.html">Downloads</a>
+        <a href="https://github.com/natharuc/datapyn">GitHub</a>
+        <a href="https://github.com/natharuc/datapyn/issues"><span lang="pt-BR">Relatar um problema</span><span lang="en">Report an issue</span></a>
+        <a href="https://github.com/natharuc/datapyn#licenca"><span lang="pt-BR">Licença MIT</span><span lang="en">MIT license</span></a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>
