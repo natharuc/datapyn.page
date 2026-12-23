@@ -4,13 +4,28 @@ Guia de screenshots para documentação e site do DataPyn Tauri.
 
 ## Capturas atuais do site
 
-O hero e a galeria usam capturas reais da interface Tauri, feitas em **06/10/2026** com o **frontend 1.0.2** e dados demonstrativos genéricos:
+As páginas usam capturas reais da interface Tauri, feitas em **23/12/2026** com o **frontend 1.1.2**, em português e em inglês. Os bancos foram criados só para isso, com dados inventados: uma loja com 2.486.310 pedidos no SQL Server e as campanhas de marketing no PostgreSQL.
 
-- `assets/screenshots/tauri-workspace-dark.png`: workspace, blocos SQL/Python e resultados em tema escuro.
-- `assets/screenshots/tauri-workspace-light.png`: workspace em tema claro.
-- `assets/screenshots/tauri-pynia-agents.png`: Pynia e seleção de agentes.
+Os arquivos ficam em `assets/app/` e seguem o padrão `nome-idioma.webp`. O sufixo `-m` é o recorte para telas de até 760 px.
 
-As imagens em `assets/docs/screenshots/` retratam a interface PyQt6 e ficam como material histórico. Use as capturas Tauri acima para apresentar o aplicativo atual. Novas capturas devem vir da interface real, com dados demonstrativos e registro da versão usada.
+| Arquivo | O que mostra | Onde aparece |
+|---------|--------------|--------------|
+| `film-*` (`.mp4` e `.webp`) | Uma análise do SQL ao gráfico, gravada na interface. O `.webp` é o quadro mostrado antes de o vídeo carregar | Início |
+| `two-databases-*` | SQL Server e PostgreSQL na mesma aba, com a conta em Python | Início e documentação |
+| `grid-*` | Grade com 2.486.310 linhas e o Resumo da seleção | Início e documentação |
+| `chart-*` | Gráfico de vendas por mês e canal | Início e documentação |
+| `safety-*` | Confirmação de um `DELETE` sem `WHERE` | Início e documentação |
+| `entity-*` | Informações da tabela (Alt+F1) | Início e documentação |
+| `rule-*` | Regra de notificação | Início e documentação |
+| `pynia-*` | Conversa com a Pynia | Início e documentação |
+| `connection-*`, `ssh-*` | Janelas de conexão e de túnel SSH | Documentação |
+| `autocomplete-*`, `parameters-*` | Editor SQL e parâmetros | Documentação |
+| `to-table-*`, `script-*` | Exportar para tabela e gerar script SQL | Documentação |
+| `share.png` | Imagem de compartilhamento do site, montada com um quadro do filme | Links em redes e mensagens |
+
+Ao trocar uma imagem, atualize também `width`, `height` e o texto alternativo no HTML.
+
+As imagens em `assets/screenshots/` são do frontend 1.0.2 e as de `assets/docs/screenshots/` retratam a interface PyQt6. Elas não aparecem mais no site e ficam como material histórico. Novas capturas devem vir da interface real, com dados demonstrativos e registro da versão usada.
 
 ---
 

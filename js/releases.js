@@ -39,14 +39,17 @@
     const version = versionOf(release);
     if (!version || release.draft !== false || release.prerelease !== false || !Array.isArray(release.assets)) return null;
     const urls = {};
-    for (const [key, suffix] of Object.entries(ASSET_SUFFIXES)) {
-      const name = `DataPyn-Tauri-${version}-${suffix}`;
-      urls[key] = assetUrl(release.assets.find((asset) => asset && asset.name === name), release);
+    const sizes = {};
+    const names = { checksums: 'SHA256SUMS.txt' };
+    for (const [key, suffix] of Object.entries(ASSET_SUFFIXES)) names[key] = `DataPyn-Tauri-${version}-${suffix}`;
+    for (const [key, name] of Object.entries(names)) {
+      const asset = release.assets.find((item) => item && item.name === name);
+      urls[key] = assetUrl(asset, release);
+      sizes[key] = urls[key] && asset.size > 0 ? asset.size : null;
     }
-    urls.checksums = assetUrl(release.assets.find((asset) => asset && asset.name === 'SHA256SUMS.txt'), release);
     // A published Tauri release includes an installer for all three platforms.
     if (!urls.windows || !urls.linuxDeb || !urls.linuxAppImage || !urls.macos) return null;
-    return { version, urls, releaseUrl: `${REPOSITORY}/releases/tag/${release.tag_name}`, release };
+    return { version, urls, sizes, releaseUrl: `${REPOSITORY}/releases/tag/${release.tag_name}`, release };
   }
 
   function selectLatest(releases) {
