@@ -28,6 +28,14 @@ for (const page of pages) {
       if (hash) assert.ok(idsOf(fs.readFileSync(entry, 'utf8')).has(hash), target);
     }
   });
+
+  // js/site.js only refreshes marked elements. An unmarked version would stay old after the next release.
+  test(`${page} marks every version for the script to refresh`, () => {
+    const html = read(page);
+    const unmarked = html.replace(/ data-(?:version|file="\w+")>[^<]*</g, '><').replace(/<[^>]+>/g, ' ');
+    assert.ok(!unmarked.includes(release.tag_name.replace('tauri-v', '')));
+    for (const [link] of html.matchAll(/<a [^>]*releases\/(?:download|tag)\/tauri-v[^>]*>/g)) assert.match(link, / data-(?:asset|cta|release-link)\b/);
+  });
 }
 
 test('the docs index lists every section, in the order of the page', () => {
