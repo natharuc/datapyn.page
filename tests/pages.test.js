@@ -13,6 +13,30 @@ const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 const snapshot = JSON.parse(read('assets/releases/tauri-stable.json'));
 const release = Array.isArray(snapshot) ? snapshot[0] : snapshot;
 const assets = new Map(release.assets.map((asset) => [asset.browser_download_url, asset]));
+const pages = ['index.html', 'downloads.html', 'docs.html', 'bmc/index.html'];
+const idsOf = (html) => new Set([...html.matchAll(/ id="([^"]+)"/g)].map(([, id]) => id));
+
+for (const page of pages) {
+  test(`${page} points to files and sections that exist`, () => {
+    const html = read(page);
+    for (const [, target] of html.matchAll(/ (?:href|src|srcset|poster)="([^"]+)"/g)) {
+      if (/^(?:https?:|mailto:|data:)/.test(target)) continue;
+      const [file, hash] = target.replace(/\?[^#]*/, '').split('#');
+      const place = path.join(root, path.dirname(page), file || path.basename(page));
+      const entry = fs.existsSync(place) && fs.statSync(place).isDirectory() ? path.join(place, 'index.html') : place;
+      assert.ok(fs.existsSync(entry), target);
+      if (hash) assert.ok(idsOf(fs.readFileSync(entry, 'utf8')).has(hash), target);
+    }
+  });
+}
+
+test('the docs index lists every section, in the order of the page', () => {
+  const html = read('docs.html');
+  const index = html.slice(html.indexOf('id="index"'), html.indexOf('<article class="doc">'));
+  const listed = [...index.matchAll(/href="#([^"]+)"/g)].map(([, id]) => id);
+  const sections = [...html.slice(html.indexOf('<article class="doc">')).matchAll(/<section id="([^"]+)"/g)].map(([, id]) => id);
+  assert.deepEqual(listed, sections);
+});
 
 for (const page of ['index.html', 'downloads.html']) {
   test(`${page} links to files of the snapshot`, () => {

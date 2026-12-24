@@ -40,8 +40,9 @@ html { scroll-behavior: auto; }
 .doc h3 + div { margin-top: .9rem; }
 .doc h3 + div + div { margin-top: .9rem; }
 .doc div > h4:first-child { margin-top: 1.5rem; }
-.doc p + p, .doc p + ol, .doc p + ul, .doc p + dl, .doc p + .block,
+.doc p + p, .doc p + ol, .doc p + ul, .doc p + dl, .doc p + .block, .doc p + .cmd,
 .doc ol + p, .doc ul + p, .doc dl + p, .doc .block + p, .doc .block + ul { margin-top: 1.1rem; }
+.doc .cmd + dl { margin-top: 1.75rem; }
 .doc h4 + * { margin-top: .6rem; }
 .doc p, .doc ol, .doc ul { max-width: 66ch; }
 .doc ol { list-style: decimal; padding-left: 1.4em; }

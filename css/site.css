@@ -278,6 +278,18 @@ html:not(.js) .film-bar { display: none; }
 .agents li { display: flex; align-items: center; gap: .65rem; }
 .agents img { width: 28px; height: 28px; object-fit: contain; }
 
+/* ---------- Agents from outside, and the terminal ---------- */
+
+.terminal { margin-top: clamp(4rem, 8vw, 7.5rem); }
+.terminal pre {
+  margin-top: clamp(1.75rem, 3vw, 2.5rem); padding: clamp(1.25rem, 3vw, 2.75rem);
+  background: var(--night); color: #d0d3d9; border-radius: 6px;
+  font-size: clamp(1rem, 1.72vw, 1.4375rem); line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.terminal b { color: #fff; }
+.terminal .sql { color: var(--amber); }
+.terminal .note { margin-top: .9rem; }
+
 /* ---------- Timer and notifications ---------- */
 
 .beside.flip { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; margin-top: 0; }
