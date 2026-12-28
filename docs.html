@@ -123,7 +123,8 @@
         <ul>
           <li><a href="#mcp"><span lang="pt-BR">Conectar um agente de IA</span><span lang="en">Connecting an AI agent</span></a></li>
           <li><a href="#mcp-tools"><span lang="pt-BR">O que o agente consegue fazer</span><span lang="en">What the agent can do</span></a></li>
-          <li><a href="#mcp-safety"><span lang="pt-BR">Como a leitura é garantida</span><span lang="en">How read-only is enforced</span></a></li>
+          <li><a href="#mcp-write"><span lang="pt-BR">Alterar dados e tabelas</span><span lang="en">Changing data and tables</span></a></li>
+          <li><a href="#mcp-safety"><span lang="pt-BR">Deixar um agente só ler</span><span lang="en">Keeping an agent read-only</span></a></li>
           <li><a href="#cli"><span lang="pt-BR">O comando datapyn</span><span lang="en">The datapyn command</span></a></li>
           <li><a href="#mcp-help"><span lang="pt-BR">Se algo não funcionar</span><span lang="en">If something does not work</span></a></li>
         </ul>
@@ -731,12 +732,12 @@ LIMIT 100</code></pre></div>
         <div lang="pt-BR">
           <p>A Pynia é o chat do DataPyn. Quem responde é um agente que você já usa: Claude, Cursor, GitHub Copilot ou Codex. O DataPyn entrega a ele o contexto da aba e as ferramentas para consultar o banco, rodar blocos e montar gráficos.</p>
           <p>O DataPyn é grátis. O agente usa a sua conta e o seu plano, e a cobrança dele, quando existe, é com ele. O que você pergunta e o que ele lê para responder vão para o serviço desse agente.</p>
-          <p>Para um agente consultar os seus bancos fora do DataPyn, na janela dele, use o <a href="#mcp">MCP</a>.</p>
+          <p>Para um agente usar os seus bancos fora do DataPyn, na janela dele, use o <a href="#mcp">MCP</a>.</p>
         </div>
         <div lang="en">
           <p>Pynia is DataPyn’s chat. The answers come from an agent you already use: Claude, Cursor, GitHub Copilot or Codex. DataPyn hands it the context of the tab and the tools to query the database, run blocks and build charts.</p>
           <p>DataPyn is free. The agent uses your account and your plan, and any charges are between you and it. What you ask, and what it reads to answer you, goes to that agent’s service.</p>
-          <p>To let an agent query your databases outside DataPyn, in its own window, use <a href="#mcp">MCP</a>.</p>
+          <p>To let an agent use your databases outside DataPyn, in its own window, use <a href="#mcp">MCP</a>.</p>
         </div>
       </section>
 
@@ -845,80 +846,112 @@ LIMIT 100</code></pre></div>
       <section id="mcp">
         <h3><span lang="pt-BR">Conectar um agente de IA</span><span lang="en">Connecting an AI agent</span></h3>
         <div lang="pt-BR">
-          <p>MCP é o protocolo que os agentes de IA usam para falar com outros programas. Com ele, Claude, Codex, Cursor, Copilot, Gemini e outros consultam os bancos que você já salvou no DataPyn, cada um na sua própria janela.</p>
+          <p>MCP é o protocolo que os agentes de IA usam para falar com outros programas. Com ele, Claude, Codex, Cursor, Copilot, Gemini e outros consultam e alteram os bancos que você já salvou no DataPyn, cada um na sua própria janela.</p>
           <p>O acesso vem desligado. Para ligar:</p>
           <ol>
-            <li>Em <b>Configurações → MCP</b>, marque <b>Permitir que agentes de IA consultem suas conexões</b>.</li>
+            <li>Em <b>Configurações → MCP</b>, marque <b>Permitir que agentes de IA usem suas conexões</b>.</li>
             <li>Em <b>Conexões liberadas</b>, marque as que eles podem usar.</li>
             <li>Em <b>Conectar um agente</b>, escolha o seu e copie o comando ou a configuração. O texto já vem com o caminho da sua instalação.</li>
           </ol>
           <figure>
             <picture>
-              <source media="(max-width: 760px)" srcset="assets/app/agent-pt-m.webp" width="784" height="1024">
-              <img class="shot" src="assets/app/agent-pt.webp" width="1860" height="1530" loading="lazy" alt="Aba MCP das Configurações, em Conectar um agente: botões para Claude Code, Claude Desktop, Codex, Cursor, VS Code, Copilot CLI, Gemini CLI e Outro. Com o Claude Code escolhido, aparece o comando claude mcp add e o botão Copiar.">
+              <source media="(max-width: 760px)" srcset="assets/app/agent-pt-m.webp" width="784" height="1010">
+              <img class="shot" src="assets/app/agent-pt.webp" width="1860" height="1594" loading="lazy" alt="Aba MCP das Configurações, em Conectar um agente: botões para Claude Code, Claude Desktop, Codex, Cursor, VS Code, Copilot CLI, Gemini CLI e Outro. Com o Claude Code escolhido, aparece o comando claude mcp add e o botão Copiar.">
             </picture>
           </figure>
-          <p>O que você muda nessa tela vale na hora, mesmo para um agente que já está aberto. O DataPyn não precisa ficar aberto enquanto ele consulta.</p>
-          <p class="mind"><b>O que o agente lê vai para o serviço de IA que você usa com ele.</b> Libere só as conexões cujos dados podem sair do seu computador.</p>
+          <p>O que você muda nessa tela vale na hora, mesmo para um agente que já está aberto. O DataPyn não precisa ficar aberto enquanto ele trabalha.</p>
+          <p class="mind"><b>Na conexão liberada, o agente pode tudo o que o usuário dela pode, e o que ele lê vai para o serviço de IA que você usa com ele.</b> Libere só as conexões em que você aceita as duas coisas. Também dá para <a href="#mcp-safety">deixar um agente só ler</a>.</p>
         </div>
         <div lang="en">
-          <p>MCP is the protocol AI agents use to talk to other programs. With it, Claude, Codex, Cursor, Copilot, Gemini and others query the databases you already saved in DataPyn, each one in its own window.</p>
+          <p>MCP is the protocol AI agents use to talk to other programs. With it, Claude, Codex, Cursor, Copilot, Gemini and others query and change the databases you already saved in DataPyn, each one in its own window.</p>
           <p>Access is off by default. To turn it on:</p>
           <ol>
-            <li>In <b>Settings → MCP</b>, check <b>Let AI agents query your connections</b>.</li>
+            <li>In <b>Settings → MCP</b>, check <b>Let AI agents use your connections</b>.</li>
             <li>Under <b>Allowed connections</b>, check the ones they can use.</li>
             <li>Under <b>Connect an agent</b>, pick yours and copy the command or the configuration. The text already carries the path of your installation.</li>
           </ol>
           <figure>
             <picture>
-              <source media="(max-width: 760px)" srcset="assets/app/agent-en-m.webp" width="784" height="1022">
-              <img class="shot" src="assets/app/agent-en.webp" width="1860" height="1482" loading="lazy" alt="MCP tab in Settings, under Connect an agent: buttons for Claude Code, Claude Desktop, Codex, Cursor, VS Code, Copilot CLI, Gemini CLI and Other. With Claude Code picked, it shows the claude mcp add command and the Copy button.">
+              <source media="(max-width: 760px)" srcset="assets/app/agent-en-m.webp" width="784" height="1012">
+              <img class="shot" src="assets/app/agent-en.webp" width="1860" height="1546" loading="lazy" alt="MCP tab in Settings, under Connect an agent: buttons for Claude Code, Claude Desktop, Codex, Cursor, VS Code, Copilot CLI, Gemini CLI and Other. With Claude Code picked, it shows the claude mcp add command and the Copy button.">
             </picture>
           </figure>
-          <p>What you change on this screen applies right away, even to an agent that is already open. DataPyn does not need to stay open while the agent queries.</p>
-          <p class="mind"><b>What the agent reads goes to the AI service you use with it.</b> Allow only the connections whose data can leave your computer.</p>
+          <p>What you change on this screen applies right away, even to an agent that is already open. DataPyn does not need to stay open while the agent works.</p>
+          <p class="mind"><b>On an allowed connection, the agent can do everything its user can, and what it reads goes to the AI service you use with it.</b> Allow only the connections where you accept both. You can also <a href="#mcp-safety">keep an agent read-only</a>.</p>
         </div>
       </section>
 
       <section id="mcp-tools">
         <h3><span lang="pt-BR">O que o agente consegue fazer</span><span lang="en">What the agent can do</span></h3>
         <div lang="pt-BR">
-          <p>O agente recebe seis ferramentas, e todas só leem o banco. Você faz a pergunta, e ele escolhe qual usar.</p>
+          <p>O agente recebe sete ferramentas. Você faz o pedido, e ele escolhe qual usar.</p>
           <dl class="rows">
             <div><dt><code>list_connections</code></dt><dd>Mostra o nome, o tipo e o banco de cada conexão liberada</dd></div>
             <div><dt><code>list_databases</code></dt><dd>Lista os bancos do servidor</dd></div>
             <div><dt><code>list_tables</code></dt><dd>Lista tabelas e views, ou procura por partes do nome</dd></div>
             <div><dt><code>describe_table</code></dt><dd>Mostra colunas, tipos, chaves, índices, comentários e o SQL das views</dd></div>
-            <div><dt><code>query</code></dt><dd>Roda uma consulta e devolve as primeiras linhas</dd></div>
-            <div><dt><code>export_query</code></dt><dd>Salva todas as linhas em um arquivo novo, em CSV, Parquet ou Excel</dd></div>
+            <div><dt><code>query</code></dt><dd>Roda uma consulta, só para leitura, e devolve as primeiras linhas</dd></div>
+            <div><dt><code>execute</code></dt><dd>Roda qualquer comando ou script: <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>, <code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>, procedures e os demais</dd></div>
+            <div><dt><code>export_query</code></dt><dd>Salva todas as linhas de uma consulta em um arquivo novo, em CSV, Parquet ou Excel</dd></div>
           </dl>
           <h4>Limites</h4>
-          <p>Uma consulta traz até 1.000 linhas e pode levar até 60 segundos. Em <b>Limites por consulta</b>, você aumenta para até 10.000 linhas e 1 hora. O agente recebe as 100 primeiras linhas, a não ser que peça mais, e é avisado quando a resposta está incompleta. O arquivo exportado leva todas as linhas e nunca substitui um que já existe.</p>
-          <h4>Consultas recentes</h4>
-          <p>No fim da mesma tela fica o que os agentes pediram: quem pediu, em qual conexão, quantas linhas voltaram e o que foi recusado. O registro guarda o texto das últimas 500 consultas, sem os resultados, e fica só no seu computador. <b>Limpar</b> apaga tudo.</p>
+          <p>Cada resultado traz até 5 milhões de linhas, e cada comando pode levar até 10 minutos. Em <b>Limites por comando</b>, você diminui as linhas ou aumenta o tempo, até 24 horas. O agente recebe as 100 primeiras linhas, a não ser que peça mais, e é avisado quando a resposta está incompleta.</p>
+          <p>Tudo o que ele pede passa pelo contexto dele. Para um resultado grande, é melhor exportar: o arquivo leva todas as linhas (no Excel, até 1.048.575) e nunca substitui um que já existe.</p>
+          <h4>Atividade recente</h4>
+          <p>No fim da mesma tela fica o que os agentes pediram: quem pediu, em qual conexão, quantas linhas voltaram ou mudaram e o que foi recusado. O registro guarda o começo do texto dos últimos 500 pedidos, sem os resultados, e fica só no seu computador. As senhas escritas em comandos como <code>CREATE USER</code> viram <code>***</code>. <b>Limpar</b> apaga tudo.</p>
         </div>
         <div lang="en">
-          <p>The agent gets six tools, and all of them only read the database. You ask the question, and it picks which one to use.</p>
+          <p>The agent gets seven tools. You make the request, and it picks which one to use.</p>
           <dl class="rows">
             <div><dt><code>list_connections</code></dt><dd>Shows the name, the type and the database of each allowed connection</dd></div>
             <div><dt><code>list_databases</code></dt><dd>Lists the databases on the server</dd></div>
             <div><dt><code>list_tables</code></dt><dd>Lists tables and views, or finds them by parts of the name</dd></div>
             <div><dt><code>describe_table</code></dt><dd>Shows columns, types, keys, indexes, comments and the SQL of views</dd></div>
-            <div><dt><code>query</code></dt><dd>Runs a query and returns the first rows</dd></div>
-            <div><dt><code>export_query</code></dt><dd>Saves every row to a new CSV, Parquet or Excel file</dd></div>
+            <div><dt><code>query</code></dt><dd>Runs a read-only query and returns the first rows</dd></div>
+            <div><dt><code>execute</code></dt><dd>Runs any statement or script: <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>, <code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>, procedures and the rest</dd></div>
+            <div><dt><code>export_query</code></dt><dd>Saves every row of a query to a new CSV, Parquet or Excel file</dd></div>
           </dl>
           <h4>Limits</h4>
-          <p>A query brings up to 1,000 rows and can take up to 60 seconds. Under <b>Limits per query</b>, you can raise that to 10,000 rows and 1 hour. The agent gets the first 100 rows unless it asks for more, and it is told when the answer is incomplete. An exported file has every row and never replaces one that already exists.</p>
-          <h4>Recent queries</h4>
-          <p>At the bottom of the same screen is what the agents asked for: who asked, on which connection, how many rows came back and what was refused. The log keeps the text of the last 500 queries, without the results, and stays on your computer only. <b>Clear</b> erases it.</p>
+          <p>Each result brings up to 5 million rows, and each statement can take up to 10 minutes. Under <b>Limits per statement</b>, you can lower the rows or raise the time, up to 24 hours. The agent gets the first 100 rows unless it asks for more, and it is told when the answer is incomplete.</p>
+          <p>Everything it asks for goes through its context. A large result is better exported: the file has every row (up to 1,048,575 in Excel) and never replaces one that already exists.</p>
+          <h4>Recent activity</h4>
+          <p>At the bottom of the same screen is what the agents asked for: who asked, on which connection, how many rows came back or changed and what was refused. The log keeps the start of the text of the last 500 requests, without the results, and stays on your computer only. Passwords written in statements such as <code>CREATE USER</code> become <code>***</code>. <b>Clear</b> erases it.</p>
+        </div>
+      </section>
+
+      <section id="mcp-write">
+        <h3><span lang="pt-BR">Alterar dados e tabelas</span><span lang="en">Changing data and tables</span></h3>
+        <div lang="pt-BR">
+          <p>O <code>execute</code> roda um comando ou um script inteiro, com <code>GO</code> no SQL Server. A resposta traz as linhas afetadas por comando e as linhas de cada resultado.</p>
+          <ul>
+            <li><b>Cada comando grava assim que roda.</b> Para gravar tudo ou nada, ponha o <code>BEGIN</code> (<code>BEGIN TRAN</code> no SQL Server) e o <code>COMMIT</code> na mesma chamada. Uma transação que fica aberta é desfeita no fim.</li>
+            <li><b>Um erro no meio do script não desfaz o que já rodou.</b> A resposta diz o que foi executado antes dele.</li>
+            <li><b>Cada chamada tem a própria sessão.</b> <code>USE</code>, <code>SET</code> e tabelas temporárias não passam para a seguinte.</li>
+            <li><b>Se a conexão cair no meio, o comando não é repetido.</b> Confira o que ficou gravado antes de rodar de novo.</li>
+          </ul>
+          <p>O DataPyn avisa ao agente que o <code>execute</code> pode apagar dados. Por isso, a maioria dos agentes pede a sua confirmação antes de cada um. Quem pergunta é o agente: se você escolher nele “sempre permitir”, ele não pergunta mais.</p>
+          <p>Elasticsearch, MongoDB e Cosmos DB só aceitam leitura, também no <code>execute</code>.</p>
+        </div>
+        <div lang="en">
+          <p><code>execute</code> runs one statement or a whole script, with <code>GO</code> on SQL Server. The answer has the rows each statement affected and the rows of each result.</p>
+          <ul>
+            <li><b>Each statement is saved as soon as it runs.</b> To save all or nothing, put <code>BEGIN</code> (<code>BEGIN TRAN</code> on SQL Server) and <code>COMMIT</code> in the same call. A transaction left open is rolled back at the end.</li>
+            <li><b>An error halfway through the script does not undo what already ran.</b> The answer says what was executed before it.</li>
+            <li><b>Each call has its own session.</b> <code>USE</code>, <code>SET</code> and temporary tables do not carry over to the next one.</li>
+            <li><b>If the connection drops halfway, the statement is not repeated.</b> Check what was saved before you run it again.</li>
+          </ul>
+          <p>DataPyn tells the agent that <code>execute</code> can delete data, so most agents ask you to confirm each one. The agent is the one asking: if you pick “always allow” there, it stops asking.</p>
+          <p>Elasticsearch, MongoDB and Cosmos DB only accept reads, in <code>execute</code> too.</p>
         </div>
       </section>
 
       <section id="mcp-safety">
-        <h3><span lang="pt-BR">Como a leitura é garantida</span><span lang="en">How read-only is enforced</span></h3>
+        <h3><span lang="pt-BR">Deixar um agente só ler</span><span lang="en">Keeping an agent read-only</span></h3>
         <div lang="pt-BR">
-          <p>O DataPyn não passa ao agente a senha, o usuário nem o endereço do servidor, e tira esses dados das mensagens de erro.</p>
-          <p>Antes de ir ao banco, cada consulta passa por uma checagem que aceita um único comando de leitura. Ela recusa comandos que alteram dados, consultas que bloqueiam linhas e funções que agem fora da consulta. Depois vem uma segunda barreira, que muda com o banco:</p>
+          <p class="mind"><b>Libere para ele uma conexão cujo usuário só tenha permissão de leitura.</b> Assim, quem garante é o próprio banco, também no <code>execute</code>.</p>
+          <p>A permissão é por conexão, não por tabela: o agente alcança tudo o que o usuário da conexão alcança.</p>
+          <h4>O que o <code>query</code> garante</h4>
+          <p>Mesmo em uma conexão que pode gravar, o <code>query</code> e o <code>export_query</code> só leem. Antes de ir ao banco, cada consulta passa por uma checagem que aceita um único comando de leitura. Ela recusa comandos que alteram dados, consultas que bloqueiam linhas e funções que agem fora da consulta. Depois vem uma segunda barreira, que muda com o banco:</p>
           <dl class="rows">
             <div><dt>PostgreSQL, MySQL e MariaDB</dt><dd>A consulta roda em uma transação somente leitura, desfeita no fim</dd></div>
             <div><dt>SQLite</dt><dd>O arquivo fica em modo somente leitura durante a consulta</dd></div>
@@ -926,12 +959,15 @@ LIMIT 100</code></pre></div>
             <div><dt>SQL Server</dt><dd>A consulta roda em uma transação desfeita no fim. Isso não desfaz tudo, e o servidor não tem um modo somente leitura, então a checagem é a barreira principal</dd></div>
             <div><dt>Databricks</dt><dd>Não há segunda barreira, só a checagem</dd></div>
           </dl>
-          <p class="mind"><b>Para garantir a leitura também no servidor, use na conexão um usuário que só tenha permissão de leitura,</b> principalmente no SQL Server e no Databricks. A checagem não sabe o que fazem as funções criadas no seu banco.</p>
-          <p>A permissão é por conexão, não por tabela: o agente vê tudo o que o usuário da conexão pode ver. Uma consulta também pode perguntar ao próprio banco o nome do servidor e o usuário conectado.</p>
+          <p>A checagem não sabe o que fazem as funções criadas no seu banco. Isso importa principalmente no SQL Server e no Databricks.</p>
+          <h4>O que o agente não recebe</h4>
+          <p>O DataPyn não passa ao agente a senha, o usuário nem o endereço do servidor, e tira esses dados das mensagens de erro. Um comando ainda pode perguntar ao próprio banco o nome do servidor e o usuário conectado.</p>
         </div>
         <div lang="en">
-          <p>DataPyn does not give the agent the password, the user or the server address, and it takes them out of error messages.</p>
-          <p>Before it goes to the database, each query passes a check that accepts a single read command. It refuses commands that change data, queries that lock rows and functions that act outside the query. Then comes a second barrier, which depends on the database:</p>
+          <p class="mind"><b>Allow a connection whose user only has read permission.</b> Then the database itself enforces it, in <code>execute</code> too.</p>
+          <p>Permission is per connection, not per table: the agent reaches everything the connection’s user can reach.</p>
+          <h4>What <code>query</code> guarantees</h4>
+          <p>Even on a connection that can write, <code>query</code> and <code>export_query</code> only read. Before it goes to the database, each query passes a check that accepts a single read command. It refuses commands that change data, queries that lock rows and functions that act outside the query. Then comes a second barrier, which depends on the database:</p>
           <dl class="rows">
             <div><dt>PostgreSQL, MySQL and MariaDB</dt><dd>The query runs in a read-only transaction, rolled back at the end</dd></div>
             <div><dt>SQLite</dt><dd>The file is in read-only mode during the query</dd></div>
@@ -939,20 +975,22 @@ LIMIT 100</code></pre></div>
             <div><dt>SQL Server</dt><dd>The query runs in a transaction rolled back at the end. That does not undo everything, and the server has no read-only mode, so the check is the main barrier</dd></div>
             <div><dt>Databricks</dt><dd>There is no second barrier, only the check</dd></div>
           </dl>
-          <p class="mind"><b>To enforce it on the server as well, use a connection whose user only has read permission,</b> above all on SQL Server and Databricks. The check does not know what the functions created in your database do.</p>
-          <p>Permission is per connection, not per table: the agent sees everything the user of the connection can see. A query can also ask the database itself for the server name and the connected user.</p>
+          <p>The check does not know what the functions created in your database do. That matters above all on SQL Server and Databricks.</p>
+          <h4>What the agent does not get</h4>
+          <p>DataPyn does not give the agent the password, the user or the server address, and it takes them out of error messages. A statement can still ask the database itself for the server name and the connected user.</p>
         </div>
       </section>
 
       <section id="cli">
         <h3><span lang="pt-BR">O comando datapyn</span><span lang="en">The datapyn command</span></h3>
         <div lang="pt-BR">
-          <p>No terminal, o comando <code>datapyn</code> dá a você e aos seus scripts o mesmo acesso dos agentes: só leitura, e só nas conexões liberadas. Em <b>Configurações → MCP</b>, marque <b>Usar o comando datapyn no terminal</b> e abra um terminal novo.</p>
+          <p>No terminal, o comando <code>datapyn</code> dá a você e aos seus scripts o mesmo acesso dos agentes, nas conexões liberadas. Em <b>Configurações → MCP</b>, marque <b>Usar o comando datapyn no terminal</b> e abra um terminal novo.</p>
           <div class="cmd">
             <pre><code id="cmd-cli-pt">datapyn connections
 datapyn tables Loja --search pedido
 datapyn describe Loja pedidos
 datapyn query Loja "SELECT status, count(*) AS total FROM pedidos GROUP BY status"
+datapyn execute Loja "UPDATE pedidos SET status = 'pago' WHERE id = 7"
 datapyn export Loja pedidos.xlsx "SELECT * FROM pedidos WHERE canal = 'whatsapp'"</code></pre>
             <button type="button" data-copy="cmd-cli-pt"><span class="when-idle">Copiar</span><span class="when-done">Copiado</span></button>
           </div>
@@ -961,24 +999,27 @@ datapyn export Loja pedidos.xlsx "SELECT * FROM pedidos WHERE canal = 'whatsapp'
             <div><dt><code>databases</code></dt><dd>Lista os bancos do servidor</dd></div>
             <div><dt><code>tables</code></dt><dd>Lista tabelas e views, ou procura com <code class="keep">--search</code></dd></div>
             <div><dt><code>describe</code></dt><dd>Mostra colunas, chaves e índices</dd></div>
-            <div><dt><code>query</code></dt><dd>Roda uma consulta e mostra as 100 primeiras linhas. <code class="keep">--max-rows</code> muda esse número, e <code class="keep">--file</code> lê a consulta de um arquivo</dd></div>
-            <div><dt><code>export</code></dt><dd>Salva todas as linhas em um arquivo novo, <code>.csv</code>, <code>.parquet</code> ou <code>.xlsx</code></dd></div>
+            <div><dt><code>query</code></dt><dd>Roda uma consulta e mostra as 100 primeiras linhas. <code class="keep">--max-rows</code> muda esse número, até 5 milhões, e <code class="keep">--file</code> lê a consulta de um arquivo</dd></div>
+            <div><dt><code>execute</code></dt><dd>Roda qualquer comando ou, com <code class="keep">--file</code>, um script inteiro. Ele não pede confirmação</dd></div>
+            <div><dt><code>export</code></dt><dd>Salva todas as linhas de uma consulta em um arquivo novo, <code>.csv</code>, <code>.parquet</code> ou <code>.xlsx</code></dd></div>
             <div><dt><code>status</code></dt><dd>Mostra se o acesso está ligado</dd></div>
           </dl>
           <p><code>datapyn --help</code> mostra o resto.</p>
           <h4>Em scripts</h4>
-          <p>Na tela, a saída é uma tabela. Quando ela vai para outro programa ou para um arquivo, sai em CSV. Com <code class="keep">--json</code>, sai em JSON e mantém os tipos. Avisos e erros vão para a saída de erro, separados dos dados.</p>
-          <p>O código de saída é <code>0</code> quando deu certo, <code>1</code> quando a consulta falhou, <code>2</code> quando o comando está errado e <code>130</code> quando você interrompe com <kbd>Ctrl+C</kbd>.</p>
+          <p>Na tela, a saída é uma tabela. Quando ela vai para outro programa ou para um arquivo, sai em CSV. Com <code class="keep">--json</code>, sai em JSON e mantém os tipos. As linhas saem conforme chegam do banco, então um resultado com milhões delas não precisa caber na memória.</p>
+          <p>As linhas afetadas, os avisos e os erros vão para a saída de erro, separados dos dados.</p>
+          <p>O código de saída é <code>0</code> quando deu certo, <code>1</code> quando um comando falhou, <code>2</code> quando o comando <code>datapyn</code> está errado e <code>130</code> quando você interrompe com <kbd>Ctrl+C</kbd>.</p>
           <h4>Onde o comando fica</h4>
           <p>No Windows, a opção acrescenta ao <code>PATH</code> do seu usuário uma pasta que só tem esse comando. No Linux e no macOS, ela cria <code>~/.local/bin/datapyn</code>.</p>
         </div>
         <div lang="en">
-          <p>In the terminal, the <code>datapyn</code> command gives you and your scripts the same access agents have: read-only, and only on the allowed connections. In <b>Settings → MCP</b>, check <b>Use the datapyn command in the terminal</b> and open a new terminal.</p>
+          <p>In the terminal, the <code>datapyn</code> command gives you and your scripts the same access agents have, on the allowed connections. In <b>Settings → MCP</b>, check <b>Use the datapyn command in the terminal</b> and open a new terminal.</p>
           <div class="cmd">
             <pre><code id="cmd-cli-en">datapyn connections
 datapyn tables Store --search order
 datapyn describe Store orders
 datapyn query Store "SELECT status, count(*) AS total FROM orders GROUP BY status"
+datapyn execute Store "UPDATE orders SET status = 'paid' WHERE id = 7"
 datapyn export Store orders.xlsx "SELECT * FROM orders WHERE channel = 'whatsapp'"</code></pre>
             <button type="button" data-copy="cmd-cli-en"><span class="when-idle">Copy</span><span class="when-done">Copied</span></button>
           </div>
@@ -987,14 +1028,16 @@ datapyn export Store orders.xlsx "SELECT * FROM orders WHERE channel = 'whatsapp
             <div><dt><code>databases</code></dt><dd>Lists the databases on the server</dd></div>
             <div><dt><code>tables</code></dt><dd>Lists tables and views, or finds them with <code class="keep">--search</code></dd></div>
             <div><dt><code>describe</code></dt><dd>Shows columns, keys and indexes</dd></div>
-            <div><dt><code>query</code></dt><dd>Runs a query and shows the first 100 rows. <code class="keep">--max-rows</code> changes that number, and <code class="keep">--file</code> reads the query from a file</dd></div>
-            <div><dt><code>export</code></dt><dd>Saves every row to a new <code>.csv</code>, <code>.parquet</code> or <code>.xlsx</code> file</dd></div>
+            <div><dt><code>query</code></dt><dd>Runs a query and shows the first 100 rows. <code class="keep">--max-rows</code> changes that number, up to 5 million, and <code class="keep">--file</code> reads the query from a file</dd></div>
+            <div><dt><code>execute</code></dt><dd>Runs any statement or, with <code class="keep">--file</code>, a whole script. It does not ask for confirmation</dd></div>
+            <div><dt><code>export</code></dt><dd>Saves every row of a query to a new <code>.csv</code>, <code>.parquet</code> or <code>.xlsx</code> file</dd></div>
             <div><dt><code>status</code></dt><dd>Shows whether access is on</dd></div>
           </dl>
           <p><code>datapyn --help</code> shows the rest.</p>
           <h4>In scripts</h4>
-          <p>On screen, the output is a table. When it goes to another program or to a file, it comes out as CSV. With <code class="keep">--json</code>, it comes out as JSON and keeps the types. Warnings and errors go to the error output, apart from the data.</p>
-          <p>The exit code is <code>0</code> when it worked, <code>1</code> when the query failed, <code>2</code> when the command is wrong and <code>130</code> when you interrupt it with <kbd>Ctrl+C</kbd>.</p>
+          <p>On screen, the output is a table. When it goes to another program or to a file, it comes out as CSV. With <code class="keep">--json</code>, it comes out as JSON and keeps the types. Rows come out as they arrive from the database, so a result with millions of them does not have to fit in memory.</p>
+          <p>Affected rows, warnings and errors go to the error output, apart from the data.</p>
+          <p>The exit code is <code>0</code> when it worked, <code>1</code> when a statement failed, <code>2</code> when the <code>datapyn</code> command is wrong and <code>130</code> when you interrupt it with <kbd>Ctrl+C</kbd>.</p>
           <h4>Where the command lives</h4>
           <p>On Windows, the option adds a folder that holds only this command to your user’s <code>PATH</code>. On Linux and macOS, it creates <code>~/.local/bin/datapyn</code>.</p>
         </div>
@@ -1005,6 +1048,8 @@ datapyn export Store orders.xlsx "SELECT * FROM orders WHERE channel = 'whatsapp
         <div lang="pt-BR">
           <h4>O agente não encontra o DataPyn</h4>
           <p>Copie a configuração de novo em <b>Conectar um agente</b>. O caminho muda quando você move o DataPyn portátil para outra pasta.</p>
+          <h4>O agente não mostra o <code>execute</code></h4>
+          <p>Reinicie o agente depois de atualizar o DataPyn. O servidor que já estava aberto continua na versão anterior.</p>
           <h4>O agente diz que o servidor demorou para responder</h4>
           <p>No Linux e no macOS, o comando leva alguns segundos para começar. No Codex, aumente o <code>startup_timeout_sec</code> do servidor em <code>~/.codex/config.toml</code>.</p>
           <h4>O terminal não reconhece <code>datapyn</code></h4>
@@ -1015,6 +1060,8 @@ datapyn export Store orders.xlsx "SELECT * FROM orders WHERE channel = 'whatsapp
         <div lang="en">
           <h4>The agent cannot find DataPyn</h4>
           <p>Copy the configuration again under <b>Connect an agent</b>. The path changes when you move the portable DataPyn to another folder.</p>
+          <h4>The agent does not show <code>execute</code></h4>
+          <p>Restart the agent after you update DataPyn. A server that was already open stays on the previous version.</p>
           <h4>The agent says the server took too long to answer</h4>
           <p>On Linux and macOS, the command takes a few seconds to start. In Codex, raise the server’s <code>startup_timeout_sec</code> in <code>~/.codex/config.toml</code>.</p>
           <h4>The terminal does not recognize <code>datapyn</code></h4>
@@ -1121,7 +1168,7 @@ datapyn export Store orders.xlsx "SELECT * FROM orders WHERE channel = 'whatsapp
         <div lang="pt-BR">
           <p>Senhas e tokens salvos ficam no cofre do sistema operacional. Eles não entram nos arquivos <code>.dpw</code>, nas conexões exportadas nem nos scripts.</p>
           <p>A telemetria vem desligada. Se você ligar em <b>Configurações → Telemetria</b>, o DataPyn envia o tipo do evento, a versão, o sistema, o tipo do banco, o resultado, a categoria do erro, a duração, o número da tentativa e a faixa de quantidade de linhas. SQL, Python, dados, nomes, endereços e caminhos nunca são enviados.</p>
-          <p>Com o <a href="#mcp">MCP</a> ligado, o que um agente lê vai para o serviço de IA dele. O registro do que ele consultou fica só no seu computador.</p>
+          <p>Com o <a href="#mcp">MCP</a> ligado, o que um agente lê vai para o serviço de IA dele. O registro do que ele pediu fica só no seu computador.</p>
           <p>Seus workspaces ficam nestas pastas:</p>
           <dl class="rows">
             <div><dt>Windows</dt><dd><code>%LOCALAPPDATA%\app.datapyn.tauri</code></dd></div>
@@ -1132,7 +1179,7 @@ datapyn export Store orders.xlsx "SELECT * FROM orders WHERE channel = 'whatsapp
         <div lang="en">
           <p>Saved passwords and tokens stay in your operating system’s vault. They are not written to <code>.dpw</code> files, exported connections or scripts.</p>
           <p>Telemetry is off by default. If you turn it on in <b>Settings → Telemetry</b>, DataPyn sends the type of event, the version, the system, the type of database, the outcome, the category of the error, the duration, the attempt number and a range for the number of rows. SQL, Python, data, names, addresses and paths are never sent.</p>
-          <p>With <a href="#mcp">MCP</a> on, what an agent reads goes to its AI service. The log of what it queried stays on your computer only.</p>
+          <p>With <a href="#mcp">MCP</a> on, what an agent reads goes to its AI service. The log of what it asked for stays on your computer only.</p>
           <p>Your workspaces live in these folders:</p>
           <dl class="rows">
             <div><dt>Windows</dt><dd><code>%LOCALAPPDATA%\app.datapyn.tauri</code></dd></div>
@@ -1152,7 +1199,7 @@ datapyn export Store orders.xlsx "SELECT * FROM orders WHERE channel = 'whatsapp
           <h4>Posso usar no trabalho?</h4>
           <p>Pode. A licença é MIT, que permite uso comercial.</p>
           <h4>Um agente de IA pode mudar meus dados?</h4>
-          <p>Pelo MCP, comandos que alteram dados são recusados antes de chegar ao banco. A checagem só não sabe o que fazem as funções criadas no servidor, então prefira liberar conexões com um <a href="#mcp-safety">usuário só de leitura</a>. Na Pynia, o que apaga ou altera dados espera o seu OK.</p>
+          <p>Pode, nas conexões que você liberar no MCP: lá, ele tem os mesmos direitos do usuário da conexão. A maioria dos agentes pede a sua confirmação antes de <a href="#mcp-write">alterar alguma coisa</a>. Para ele só ler, libere uma conexão com um <a href="#mcp-safety">usuário só de leitura</a>. Na Pynia, o que apaga ou altera dados espera o seu OK.</p>
           <h4>O SQL Server não conecta no Linux ou no macOS. O que falta?</h4>
           <p>Quase sempre é o driver ODBC da Microsoft, que não vem no pacote desses sistemas. Os comandos estão na página de downloads, para <a href="downloads.html#linux">Linux</a> e <a href="downloads.html#macos">macOS</a>. NTLM e Kerberos não usam esse driver.</p>
           <h4>Eu usava a versão antiga, em PyQt6. Como trago minhas conexões?</h4>
@@ -1168,7 +1215,7 @@ datapyn export Store orders.xlsx "SELECT * FROM orders WHERE channel = 'whatsapp
           <h4>Can I use it at work?</h4>
           <p>Yes. The license is MIT, which allows commercial use.</p>
           <h4>Can an AI agent change my data?</h4>
-          <p>Through MCP, commands that change data are refused before they reach the database. What the check cannot know is what functions created on the server do, so it is better to allow connections with a <a href="#mcp-safety">read-only user</a>. In Pynia, anything that deletes or changes data waits for your OK.</p>
+          <p>Yes, on the connections you allow in MCP: there, it has the same rights as the connection’s user. Most agents ask you to confirm before they <a href="#mcp-write">change anything</a>. For it to only read, allow a connection with a <a href="#mcp-safety">read-only user</a>. In Pynia, anything that deletes or changes data waits for your OK.</p>
           <h4>SQL Server does not connect on Linux or macOS. What is missing?</h4>
           <p>Most of the time it is the Microsoft ODBC driver, which is not in the packages for those systems. The commands are on the downloads page, for <a href="downloads.html#linux">Linux</a> and <a href="downloads.html#macos">macOS</a>. NTLM and Kerberos do not use that driver.</p>
           <h4>I used the old PyQt6 version. How do I bring my connections?</h4>
