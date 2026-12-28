@@ -69,14 +69,14 @@
             <span lang="en">DataPyn is a desktop IDE where SQL and Python share one session. Query the database in one block, keep going in pandas in the next, and skip the CSV export in between.</span>
           </p>
           <div class="get">
-            <a class="btn" data-cta href="https://github.com/natharuc/datapyn/releases/download/tauri-v1.3.2/DataPyn-Tauri-1.3.2-windows-x86_64-setup.exe">
+            <a class="btn" data-cta href="https://github.com/natharuc/datapyn/releases/download/tauri-v1.4.0/DataPyn-Tauri-1.4.0-windows-x86_64-setup.exe">
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 1.5v9M4.25 7 8 10.75 11.75 7M2 14.5h12"/></svg>
               <span class="has-installer"><span lang="pt-BR">Baixar para <span data-os-name>Windows</span></span><span lang="en">Download for <span data-os-name>Windows</span></span></span>
               <span class="lacks-installer"><span lang="pt-BR">Ver os downloads</span><span lang="en">See the downloads</span></span>
             </a>
             <p>
-              <span lang="pt-BR">Versão <span data-version>1.3.2</span><span class="has-installer">, <span data-cta-size>443 MB</span></span>. Grátis e de código aberto.<br>Disponível para <a href="#download">Windows, Linux e macOS</a>.</span>
-              <span lang="en">Version <span data-version>1.3.2</span><span class="has-installer">, <span data-cta-size>443 MB</span></span>. Free and open source.<br>Available for <a href="#download">Windows, Linux and macOS</a>.</span>
+              <span lang="pt-BR">Versão <span data-version>1.4.0</span><span class="has-installer">, <span data-cta-size>443 MB</span></span>. Grátis e de código aberto.<br>Disponível para <a href="#download">Windows, Linux e macOS</a>.</span>
+              <span lang="en">Version <span data-version>1.4.0</span><span class="has-installer">, <span data-cta-size>443 MB</span></span>. Free and open source.<br>Available for <a href="#download">Windows, Linux and macOS</a>.</span>
             </p>
           </div>
         </div>
@@ -393,29 +393,29 @@ total.sort_values().plot.barh()</code></pre>
     <section class="section" id="mcp">
       <div class="wrap">
         <h2>
-          <span lang="pt-BR">Seu agente consulta o banco sem ver a senha.</span>
-          <span lang="en">Your agent queries the database without seeing the password.</span>
+          <span lang="pt-BR">Seu agente usa o banco sem ver a senha.</span>
+          <span lang="en">Your agent uses the database without seeing the password.</span>
         </h2>
         <div class="beside">
           <div>
             <picture lang="pt-BR">
-              <source media="(max-width: 760px)" srcset="assets/app/mcp-pt-m.webp" width="784" height="1118">
-              <img class="shot" src="assets/app/mcp-pt.webp" width="1860" height="1628" loading="lazy" alt="Aba MCP das Configurações. A opção Permitir que agentes de IA consultem suas conexões está ligada e, das cinco conexões da lista, só Estoque, Loja e Marketing estão liberadas.">
+              <source media="(max-width: 760px)" srcset="assets/app/mcp-pt-m.webp" width="784" height="1066">
+              <img class="shot" src="assets/app/mcp-pt.webp" width="1860" height="1628" loading="lazy" alt="Aba MCP das Configurações. A opção Permitir que agentes de IA usem suas conexões está ligada e, das cinco conexões da lista, só Estoque, Loja e Marketing estão liberadas.">
             </picture>
             <picture lang="en">
               <source media="(max-width: 760px)" srcset="assets/app/mcp-en-m.webp" width="784" height="1066">
-              <img class="shot" src="assets/app/mcp-en.webp" width="1860" height="1578" loading="lazy" alt="MCP tab in Settings. The option Let AI agents query your connections is on and, of the five connections in the list, only Inventory, Store and Marketing are allowed.">
+              <img class="shot" src="assets/app/mcp-en.webp" width="1860" height="1578" loading="lazy" alt="MCP tab in Settings. The option Let AI agents use your connections is on and, of the five connections in the list, only Inventory, Store and Marketing are allowed.">
             </picture>
           </div>
           <div class="text big apart">
             <p>
-              <span lang="pt-BR">Prefere trabalhar no Claude Code, no Codex ou no Cursor? Com o MCP, eles consultam os bancos que você já salvou no DataPyn, e você não precisa sair de lá.</span>
-              <span lang="en">Would you rather work in Claude Code, Codex or Cursor? With MCP, they query the databases you already saved in DataPyn, and you can stay where you are.</span>
+              <span lang="pt-BR">Prefere trabalhar no Claude Code, no Codex ou no Cursor? Com o MCP, eles consultam e alteram os bancos que você já salvou no DataPyn, e você não precisa sair de lá.</span>
+              <span lang="en">Would you rather work in Claude Code, Codex or Cursor? With MCP, they query and change the databases you already saved in DataPyn, and you can stay where you are.</span>
             </p>
             <div class="text">
               <p>
-                <span lang="pt-BR">O acesso vem desligado e você libera cada conexão. Os agentes só leem: comando que altera dados é recusado.</span>
-                <span lang="en">Access is off by default and you allow each connection. Agents only read: a command that changes data is refused.</span>
+                <span lang="pt-BR">O acesso vem desligado e você libera cada conexão. Nela, o agente pode tudo o que o usuário da conexão pode: ler, gravar, apagar e mudar tabelas. Para ele só ler, libere uma conexão com um usuário só de leitura.</span>
+                <span lang="en">Access is off by default and you allow each connection. On it, the agent can do everything the connection’s user can: read, write, delete and change tables. For it to only read, allow a connection with a read-only user.</span>
               </p>
               <p><a href="docs.html#mcp"><span lang="pt-BR">Como conectar o seu agente</span><span lang="en">How to connect your agent</span></a></p>
             </div>
@@ -429,8 +429,8 @@ total.sort_values().plot.barh()</code></pre>
               <span lang="en">In the terminal, the command is <code>datapyn</code>.</span>
             </h3>
             <p>
-              <span lang="pt-BR">É o mesmo acesso, para você e para os seus scripts. Na tela sai uma tabela; para outro programa, CSV ou JSON. O DataPyn não precisa estar aberto.</span>
-              <span lang="en">It is the same access, for you and for your scripts. On screen you get a table; for another program, CSV or JSON. DataPyn does not need to be open.</span>
+              <span lang="pt-BR">É o mesmo acesso, para você e para os seus scripts, com até 5 milhões de linhas por resultado. Na tela sai uma tabela; para outro programa, CSV ou JSON. O DataPyn não precisa estar aberto.</span>
+              <span lang="en">It is the same access, for you and for your scripts, with up to 5 million rows per result. On screen you get a table; for another program, CSV or JSON. DataPyn does not need to be open.</span>
             </p>
           </div>
           <pre lang="pt-BR"><b>&gt; datapyn query Loja <span class="sql">"SELECT status, count(*) AS total FROM pedidos GROUP BY status"</span></b>
@@ -441,8 +441,8 @@ entregue   2138591
 enviado     123899
 pago        136803
 
-<b>&gt; datapyn query Loja <span class="sql">"DELETE FROM pedidos WHERE status = 'cancelado'"</span></b>
-Erro: Só consultas de leitura são aceitas. Comece com SELECT, WITH.</pre>
+<b>&gt; datapyn execute Loja <span class="sql">"UPDATE pedidos SET status = 'entregue' WHERE status = 'enviado'"</span></b>
+UPDATE: 123.899 linhas</pre>
           <pre lang="en"><b>&gt; datapyn query Store <span class="sql">"SELECT status, count(*) AS total FROM orders GROUP BY status"</span></b>
 status       total
 ---------  -------
@@ -451,8 +451,8 @@ delivered  2138591
 paid        136803
 shipped     123899
 
-<b>&gt; datapyn query Store <span class="sql">"DELETE FROM orders WHERE status = 'cancelled'"</span></b>
-Error: Only read-only queries are accepted. Start with SELECT, WITH.</pre>
+<b>&gt; datapyn execute Store <span class="sql">"UPDATE orders SET status = 'delivered' WHERE status = 'shipped'"</span></b>
+UPDATE: 123,899 rows</pre>
           <p class="note">
             <span lang="pt-BR">Saída real do comando, com dados fictícios. <a href="docs.html#cli">Todos os comandos</a></span>
             <span lang="en">Real output of the command, with made-up data. <a href="docs.html#cli">All commands</a></span>
@@ -554,38 +554,38 @@ Error: Only read-only queries are accepted. Start with SELECT, WITH.</pre>
           <span lang="en">Download it and run your first SELECT.</span>
         </h2>
         <table class="files">
-          <caption class="sr-only"><span lang="pt-BR">Arquivos da versão </span><span lang="en">Files for version </span><span data-version>1.3.2</span></caption>
+          <caption class="sr-only"><span lang="pt-BR">Arquivos da versão </span><span lang="en">Files for version </span><span data-version>1.4.0</span></caption>
           <tbody data-os="windows">
             <tr data-asset-row>
               <th scope="rowgroup" rowspan="2"><strong>Windows</strong>10 / 11, x64 <span class="yours"><span lang="pt-BR">Seu sistema</span><span lang="en">Your system</span></span></th>
-              <td><a data-asset="windows" href="https://github.com/natharuc/datapyn/releases/download/tauri-v1.3.2/DataPyn-Tauri-1.3.2-windows-x86_64-setup.exe"><span lang="pt-BR">Instalador</span><span lang="en">Installer</span> (.exe)</a></td>
+              <td><a data-asset="windows" href="https://github.com/natharuc/datapyn/releases/download/tauri-v1.4.0/DataPyn-Tauri-1.4.0-windows-x86_64-setup.exe"><span lang="pt-BR">Instalador</span><span lang="en">Installer</span> (.exe)</a></td>
               <td class="size" data-size="windows">443 MB</td>
             </tr>
             <tr data-asset-row>
-              <td><a data-asset="windowsZip" href="https://github.com/natharuc/datapyn/releases/download/tauri-v1.3.2/DataPyn-Tauri-1.3.2-windows-x86_64.zip"><span lang="pt-BR">Portátil</span><span lang="en">Portable</span> (.zip)</a></td>
+              <td><a data-asset="windowsZip" href="https://github.com/natharuc/datapyn/releases/download/tauri-v1.4.0/DataPyn-Tauri-1.4.0-windows-x86_64.zip"><span lang="pt-BR">Portátil</span><span lang="en">Portable</span> (.zip)</a></td>
               <td class="size" data-size="windowsZip">212 MB</td>
             </tr>
           </tbody>
           <tbody data-os="linux">
             <tr data-asset-row>
               <th scope="rowgroup" rowspan="3"><strong>Linux</strong>x86_64 <span class="yours"><span lang="pt-BR">Seu sistema</span><span lang="en">Your system</span></span></th>
-              <td><a data-asset="linuxDeb" href="https://github.com/natharuc/datapyn/releases/download/tauri-v1.3.2/DataPyn-Tauri-1.3.2-linux-x86_64.deb">Ubuntu, Debian (.deb)</a></td>
+              <td><a data-asset="linuxDeb" href="https://github.com/natharuc/datapyn/releases/download/tauri-v1.4.0/DataPyn-Tauri-1.4.0-linux-x86_64.deb">Ubuntu, Debian (.deb)</a></td>
               <td class="size" data-size="linuxDeb">352 MB</td>
             </tr>
             <tr data-asset-row>
-              <td><a data-asset="linuxAppImage" href="https://github.com/natharuc/datapyn/releases/download/tauri-v1.3.2/DataPyn-Tauri-1.3.2-linux-x86_64.AppImage">AppImage</a></td>
+              <td><a data-asset="linuxAppImage" href="https://github.com/natharuc/datapyn/releases/download/tauri-v1.4.0/DataPyn-Tauri-1.4.0-linux-x86_64.AppImage">AppImage</a></td>
               <td class="size" data-size="linuxAppImage">356 MB</td>
             </tr>
             <tr data-asset-row>
-              <td><a data-asset="linuxTarball" href="https://github.com/natharuc/datapyn/releases/download/tauri-v1.3.2/DataPyn-Tauri-1.3.2-linux-x86_64.tar.gz"><span lang="pt-BR">Portátil</span><span lang="en">Portable</span> (.tar.gz)</a></td>
+              <td><a data-asset="linuxTarball" href="https://github.com/natharuc/datapyn/releases/download/tauri-v1.4.0/DataPyn-Tauri-1.4.0-linux-x86_64.tar.gz"><span lang="pt-BR">Portátil</span><span lang="en">Portable</span> (.tar.gz)</a></td>
               <td class="size" data-size="linuxTarball">355 MB</td>
             </tr>
           </tbody>
           <tbody data-os="macos">
             <tr data-asset-row>
               <th scope="rowgroup"><strong>macOS</strong>14+, Apple Silicon <span class="yours"><span lang="pt-BR">Seu sistema</span><span lang="en">Your system</span></span></th>
-              <td><a data-asset="macos" href="https://github.com/natharuc/datapyn/releases/download/tauri-v1.3.2/DataPyn-Tauri-1.3.2-darwin-aarch64.dmg">DMG</a></td>
-              <td class="size" data-size="macos">206 MB</td>
+              <td><a data-asset="macos" href="https://github.com/natharuc/datapyn/releases/download/tauri-v1.4.0/DataPyn-Tauri-1.4.0-darwin-aarch64.dmg">DMG</a></td>
+              <td class="size" data-size="macos">207 MB</td>
             </tr>
           </tbody>
         </table>
