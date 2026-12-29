@@ -1,69 +1,69 @@
 {
   "assets": [
     {
-      "browser_download_url": "https://github.com/natharuc/datapyn/releases/download/tauri-v1.4.3/DataPyn-Tauri-1.4.3-darwin-aarch64.app.tar.gz",
-      "name": "DataPyn-Tauri-1.4.3-darwin-aarch64.app.tar.gz",
-      "size": 209320053
+      "browser_download_url": "https://github.com/natharuc/datapyn/releases/download/tauri-v1.4.4/DataPyn-Tauri-1.4.4-darwin-aarch64.app.tar.gz",
+      "name": "DataPyn-Tauri-1.4.4-darwin-aarch64.app.tar.gz",
+      "size": 209319674
     },
     {
-      "browser_download_url": "https://github.com/natharuc/datapyn/releases/download/tauri-v1.4.3/DataPyn-Tauri-1.4.3-darwin-aarch64.app.tar.gz.sig",
-      "name": "DataPyn-Tauri-1.4.3-darwin-aarch64.app.tar.gz.sig",
+      "browser_download_url": "https://github.com/natharuc/datapyn/releases/download/tauri-v1.4.4/DataPyn-Tauri-1.4.4-darwin-aarch64.app.tar.gz.sig",
+      "name": "DataPyn-Tauri-1.4.4-darwin-aarch64.app.tar.gz.sig",
       "size": 432
     },
     {
-      "browser_download_url": "https://github.com/natharuc/datapyn/releases/download/tauri-v1.4.3/DataPyn-Tauri-1.4.3-darwin-aarch64.dmg",
-      "name": "DataPyn-Tauri-1.4.3-darwin-aarch64.dmg",
-      "size": 209810693
+      "browser_download_url": "https://github.com/natharuc/datapyn/releases/download/tauri-v1.4.4/DataPyn-Tauri-1.4.4-darwin-aarch64.dmg",
+      "name": "DataPyn-Tauri-1.4.4-darwin-aarch64.dmg",
+      "size": 209808968
     },
     {
-      "browser_download_url": "https://github.com/natharuc/datapyn/releases/download/tauri-v1.4.3/DataPyn-Tauri-1.4.3-linux-x86_64.AppImage",
-      "name": "DataPyn-Tauri-1.4.3-linux-x86_64.AppImage",
-      "size": 366574072
+      "browser_download_url": "https://github.com/natharuc/datapyn/releases/download/tauri-v1.4.4/DataPyn-Tauri-1.4.4-linux-x86_64.AppImage",
+      "name": "DataPyn-Tauri-1.4.4-linux-x86_64.AppImage",
+      "size": 366569976
     },
     {
-      "browser_download_url": "https://github.com/natharuc/datapyn/releases/download/tauri-v1.4.3/DataPyn-Tauri-1.4.3-linux-x86_64.AppImage.sig",
-      "name": "DataPyn-Tauri-1.4.3-linux-x86_64.AppImage.sig",
+      "browser_download_url": "https://github.com/natharuc/datapyn/releases/download/tauri-v1.4.4/DataPyn-Tauri-1.4.4-linux-x86_64.AppImage.sig",
+      "name": "DataPyn-Tauri-1.4.4-linux-x86_64.AppImage.sig",
       "size": 444
     },
     {
-      "browser_download_url": "https://github.com/natharuc/datapyn/releases/download/tauri-v1.4.3/DataPyn-Tauri-1.4.3-linux-x86_64.deb",
-      "name": "DataPyn-Tauri-1.4.3-linux-x86_64.deb",
-      "size": 362174872
+      "browser_download_url": "https://github.com/natharuc/datapyn/releases/download/tauri-v1.4.4/DataPyn-Tauri-1.4.4-linux-x86_64.deb",
+      "name": "DataPyn-Tauri-1.4.4-linux-x86_64.deb",
+      "size": 362172956
     },
     {
-      "browser_download_url": "https://github.com/natharuc/datapyn/releases/download/tauri-v1.4.3/DataPyn-Tauri-1.4.3-linux-x86_64.tar.gz",
-      "name": "DataPyn-Tauri-1.4.3-linux-x86_64.tar.gz",
-      "size": 365364488
+      "browser_download_url": "https://github.com/natharuc/datapyn/releases/download/tauri-v1.4.4/DataPyn-Tauri-1.4.4-linux-x86_64.tar.gz",
+      "name": "DataPyn-Tauri-1.4.4-linux-x86_64.tar.gz",
+      "size": 365357133
     },
     {
-      "browser_download_url": "https://github.com/natharuc/datapyn/releases/download/tauri-v1.4.3/DataPyn-Tauri-1.4.3-windows-x86_64-setup.exe",
-      "name": "DataPyn-Tauri-1.4.3-windows-x86_64-setup.exe",
-      "size": 458919541
+      "browser_download_url": "https://github.com/natharuc/datapyn/releases/download/tauri-v1.4.4/DataPyn-Tauri-1.4.4-windows-x86_64-setup.exe",
+      "name": "DataPyn-Tauri-1.4.4-windows-x86_64-setup.exe",
+      "size": 458903392
     },
     {
-      "browser_download_url": "https://github.com/natharuc/datapyn/releases/download/tauri-v1.4.3/DataPyn-Tauri-1.4.3-windows-x86_64-setup.exe.sig",
-      "name": "DataPyn-Tauri-1.4.3-windows-x86_64-setup.exe.sig",
+      "browser_download_url": "https://github.com/natharuc/datapyn/releases/download/tauri-v1.4.4/DataPyn-Tauri-1.4.4-windows-x86_64-setup.exe.sig",
+      "name": "DataPyn-Tauri-1.4.4-windows-x86_64-setup.exe.sig",
       "size": 444
     },
     {
-      "browser_download_url": "https://github.com/natharuc/datapyn/releases/download/tauri-v1.4.3/DataPyn-Tauri-1.4.3-windows-x86_64.zip",
-      "name": "DataPyn-Tauri-1.4.3-windows-x86_64.zip",
-      "size": 216137318
+      "browser_download_url": "https://github.com/natharuc/datapyn/releases/download/tauri-v1.4.4/DataPyn-Tauri-1.4.4-windows-x86_64.zip",
+      "name": "DataPyn-Tauri-1.4.4-windows-x86_64.zip",
+      "size": 216138825
     },
     {
-      "browser_download_url": "https://github.com/natharuc/datapyn/releases/download/tauri-v1.4.3/latest.json",
+      "browser_download_url": "https://github.com/natharuc/datapyn/releases/download/tauri-v1.4.4/latest.json",
       "name": "latest.json",
-      "size": 2859
+      "size": 3387
     },
     {
-      "browser_download_url": "https://github.com/natharuc/datapyn/releases/download/tauri-v1.4.3/SHA256SUMS.txt",
+      "browser_download_url": "https://github.com/natharuc/datapyn/releases/download/tauri-v1.4.4/SHA256SUMS.txt",
       "name": "SHA256SUMS.txt",
       "size": 1171
     }
   ],
   "draft": false,
-  "html_url": "https://github.com/natharuc/datapyn/releases/tag/tauri-v1.4.3",
+  "html_url": "https://github.com/natharuc/datapyn/releases/tag/tauri-v1.4.4",
   "prerelease": false,
-  "published_at": "2026-12-29T13:26:31Z",
-  "tag_name": "tauri-v1.4.3"
+  "published_at": "2026-12-29T22:54:22Z",
+  "tag_name": "tauri-v1.4.4"
 }
